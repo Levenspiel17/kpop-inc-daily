@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>K-POP INC. DAILY</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f2ede4;
+      --ink: #121215;
+      --ink-muted: #5c5a55;
+      --ink-faint: #8c8880;
+      --rule: #e2dbd0;
+      --rule-strong: #121215;
+      --accent: #d91e5b;
+      --accent-soft: rgba(217, 30, 91, 0.09);
+      --gold: #9a6b12;
+      --gold-soft: rgba(154, 107, 18, 0.1);
+      --shadow: 0 10px 30px rgba(18, 18, 21, 0.06);
+      --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+      --font-label: 'Barlow Condensed', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0d10;
+        --surface: #15151a;
+        --surface-alt: #1d1d24;
+        --ink: #f3f0e8;
+        --ink-muted: #aba69c;
+        --ink-faint: #736f68;
+        --rule: #282832;
+        --rule-strong: #f3f0e8;
+        --accent: #ff3b7f;
+        --accent-soft: rgba(255, 59, 127, 0.14);
+        --gold: #e0b354;
+        --gold-soft: rgba(224, 179, 84, 0.14);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Ticker / Edition Strip */
+    .edition-bar {
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .edition-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Masthead */
+    .masthead {
+      padding: 22px 0 18px;
+      border-bottom: 3px double var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 8vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      margin: 0;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .masthead-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .masthead-tagline {
+      font-family: var(--font-label);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-label);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Main Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-top: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    /* Cover Card */
+    .cover-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .cover-art {
+      position: relative;
+      background: linear-gradient(135deg, #16141c 0%, #2c1425 55%, #4a1530 100%);
+      color: #fff;
+      padding: 24px 22px 20px;
+      overflow: hidden;
+    }
+
+    .cover-art svg.bg-wave {
+      position: absolute;
+      right: -20px;
+      top: -10px;
+      width: 240px;
+      height: 240px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-label);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ff7aa8;
+      margin-bottom: 10px;
+    }
+
+    .cover-headline {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 5.2vw, 36px);
+      line-height: 1.14;
+      margin: 0 0 12px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-dek {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.84);
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface-alt);
+    }
+
+    .metric-cell {
+      padding: 13px 12px;
+      text-align: center;
+      border-right: 1px solid var(--rule);
+    }
+    .metric-cell:last-child { border-right: none; }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .metric-lbl {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+    }
+
+    .story-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .story-text {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .ko-brief {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 14px 0;
+    }
+
+    .ko-brief strong {
+      color: var(--ink);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+    }
+
+    /* Secondary Dispatch Cards */
+    .dispatch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .dispatch-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .dispatch-kicker {
+      font-family: var(--font-label);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .dispatch-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    /* Sidebar / Book Feature & Creator Desk */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .book-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .book-cover-mock {
+      background: linear-gradient(145deg, #161822, #2b1d2e);
+      color: #faf7f2;
+      border-radius: 10px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+    }
+
+    .book-cover-series {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ff7aa8;
+    }
+
+    .book-cover-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 8px 0;
+    }
+
+    .book-cover-author {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .book-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .desk-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .desk-title {
+      font-family: var(--font-label);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .desk-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .promo-box {
+      background: var(--surface);
+      border: 1px dashed var(--rule-strong);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="edition-bar">
+      <span class="edition-live"><span class="pulse-dot"></span> VOL. 01 · DEC 09, 2026</span>
+      <span>SEOUL · GLOBAL EDITION</span>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-top">
+        <h1 class="brand-title">K-POP <span>INC.</span> DAILY</h1>
+      </div>
+      <div class="masthead-sub">
+        <span class="masthead-tagline">Soft Power, Fandom Economics &amp; Global Culture</span>
+        <span>Curated by Levenspiel ESP</span>
+      </div>
+    </header>
+
+    <div class="filter-row" role="tablist" aria-label="Categories">
+      <button class="chip active" data-cat="all">All Dispatches</button>
+      <button class="chip" data-cat="touring">Touring &amp; Economy</button>
+      <button class="chip" data-cat="charts">Charts &amp; Fandom</button>
+      <button class="chip" data-cat="events">Events &amp; Culture</button>
+    </div>
+
+    <main class="grid">
+      <section id="feed-col">
+        <!-- Cover Story -->
+        <article class="cover-card" data-category="touring">
+          <div class="cover-art">
+            <svg class="bg-wave" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="88" stroke="white" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <circle cx="100" cy="100" r="62" stroke="#ff7aa8" stroke-width="1.5"/>
+              <circle cx="100" cy="100" r="34" stroke="white" stroke-width="1.2"/>
+              <path d="M12 100 Q 56 40, 100 100 T 188 100" stroke="#ff7aa8" stroke-width="2" fill="none"/>
+            </svg>
+            <div class="kicker">ISSUE #01 · COVER STORY · TOURING &amp; ECONOMY</div>
+            <h2 class="cover-headline">Why a $586M K-Pop Tour Is Really a Geopolitical Case Study</h2>
+            <p class="cover-dek">Billboard's 2026 Boxscore and Bandsintown data prove K-pop stadiums are no longer just concerts—they are cross-border soft power engines.</p>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell">
+              <div class="metric-val">$586.3M</div>
+              <div class="metric-lbl">BTS Boxscore #1</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">+210%</div>
+              <div class="metric-lbl">2026 K-Pop Clicks</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">997 mi</div>
+              <div class="metric-lbl">Avg. Fan Travel</div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="story-meta">
+              <span>PUBLISHED DEC 09, 2026</span>
+              <span>3 MIN READ</span>
+            </div>
+            <p class="story-text">
+              Billboard's 2026 year-end Boxscore charts just delivered a watershed number: BTS's <em>ARIRANG</em> World Tour grossed <strong>$586.3 million</strong> in the tracking year alone (and $777.4M across 65 shows so far), making it the #1 tour globally ahead of every Western pop act.
+            </p>
+            <p class="story-text">
+              On the same day, Bandsintown's 2026 High Notes report revealed that K-pop ticket clicks surged <strong>210%</strong> year-over-year, with international concertgoers traveling an average of 997 miles. When millions of fans cross borders for a Korean-language cultural event, it validates Joseph Nye's soft power thesis at industrial scale: culture becomes tourism, city branding, and diplomatic gravity.
+            </p>
+
+            <div class="ko-brief">
+              <strong>🇰🇷 핵심 요약:</strong> BTS 'ARIRANG' 월드투어가 2026년 빌보드 연말 투어 1위($586.3M)를 기록했고, 올해 K-POP 티켓 클릭이 210% 급증했습니다. 은석 님 책의 핵심 논지("콘서트가 관광과 국가 브랜딩을 견인한다")를 그대로 증명하는 오늘 자 커버 스토리입니다.
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="focusPromo('promo-1')">✍️ X 스레드 초안 보기</button>
+              <a class="btn btn-ghost" href="https://www.billboard.com/pro/bts-year-end-boxscore-charts-record-breaking-tour/" target="_blank" rel="noopener">Billboard 원문 ↗</a>
+              <button class="btn btn-ghost" id="mark-1" onclick="toggleDone('issue-1')">✓ 발행 체크</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Dispatch -->
+        <div class="dispatch-list">
+          <article class="dispatch-card" data-category="charts">
+            <div class="dispatch-kicker">DISPATCH #02 · CHARTS &amp; FANDOM</div>
+            <h3 class="dispatch-title">5 Weeks on Billboard 200: How Next-Gen Girl Groups Keep the Flywheel Spinning</h3>
+            <div class="story-meta">
+              <span>DEC 09, 2026 · THE KOREA TIMES / BILLBOARD</span>
+            </div>
+            <p class="story-text">
+              Soft power doesn't survive on one legacy group—it requires generational renewal. Today, ILLIT's fifth EP <em>BREAK EVEN</em> marked <strong>5 consecutive weeks</strong> on the Billboard 200 (the longest 2026 run by any K-pop girl group), jumping 39 spots to No. 139 while holding No. 1 on Apple Music Korea and No. 3 in Japan.
+            </p>
+            <div class="ko-brief">
+              <strong>🇰🇷 핵심 요약:</strong> 아일릿(ILLIT)의 미니 5집이 2026년 K-POP 걸그룹 최장 기록인 빌보드 200 5주 연속 진입을 달성했습니다. 특정 스타 한 팀이 아니라 차세대 그룹으로 이어지는 한류 시스템의 지속력을 보여줍니다.
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="focusPromo('promo-2')">✍️ X 한 줄 글 보기</button>
+              <a class="btn btn-ghost" href="https://www.koreatimes.co.kr/entertainment/k-pop/20261209/illit-scores-k-pop-girl-groups-longest-billboard-200-run-of-2026" target="_blank" rel="noopener">Korea Times 원문 ↗</a>
+            </div>
+          </article>
+
+          <!-- Events & Korean Culture Radar -->
+          <article class="dispatch-card" data-category="events">
+            <div class="dispatch-kicker">EVENTS &amp; CULTURE RADAR · DOMESTIC &amp; GLOBAL</div>
+            <h3 class="dispatch-title">December 2026 K-Pop &amp; Korean Culture Calendar</h3>
+            <div class="story-meta">
+              <span>UPDATED DEC 09, 2026 · SEOUL · TOKYO · GOYANG</span>
+            </div>
+            <p class="story-text">
+              <strong>🌏 Global &amp; K-Pop Year-End Stages</strong><br/>
+              • <strong>Dec 12–13 (Tokyo):</strong> <em>Music Bank Global Festival in Japan</em> @ Japan National Stadium (aespa, ATEEZ, RIIZE, Stray Kids, IVE, LE SSERAFIM).<br/>
+              • <strong>Dec 18 (Seoul):</strong> <em>2026 KBS Song Festival</em> @ KBS Arena (7 PM KST).<br/>
+              • <strong>Dec 24–25 (Goyang):</strong> <em>2026 SBS Gayo Daejeon 30th</em> @ KINTEX (BoA, SHINee, IVE, Stray Kids, ENHYPEN).
+            </p>
+            <p class="story-text">
+              <strong>🇰🇷 Seoul Winter Culture &amp; Hallyu Festivals</strong><br/>
+              • <strong>Dec 11 – Jan 31 (Seoul):</strong> <em>2026 Seoul Winter Festival</em> — Gwanghwamun Light &amp; Christmas Market, Cheonggyecheon Lantern Festival, Seoul Light DDP (Free).<br/>
+              • <strong>Dec 29 – Jan 1 (DDP):</strong> <em>SeoulCon</em> — Global influencer expo featuring K-pop concerts &amp; K-dance competitions.<br/>
+              • <strong>Dec 12–13 (Seoul):</strong> <em>ONEWE Season Live</em> (YES24 Live Hall) &amp; <em>Davichi</em> (KSPO DOME).
+            </p>
+            <div class="ko-brief">
+              <strong>🇰🇷 국내·국외 행사 요약:</strong> 이번 주말 도쿄 뮤직뱅크 글로벌 페스티벌(12/12~13)과 서울윈터페스티벌(12/11 개막·광화문/청계천/DDP 무료)을 시작으로, 18일 KBS 가요대축제, 24~25일 일산 킨텍스 SBS 가요대전, 연말 DDP 서울콘까지 굵직한 일정이 이어집니다.
+            </div>
+            <div class="ko-brief" style="border-left-color: var(--gold); background: var(--gold-soft);">
+              <strong>📖 Behind the Stage:</strong> Traveling to Seoul or Tokyo for these stages? Discover how Korea turned concerts into tourism &amp; diplomatic gravity in <em>Soft Power Case Study : K-POP INC.</em> → <a href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener"><strong>Read on Kindle ↗</strong></a>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-ghost" href="https://news.seoul.go.kr/culture/archives/535603" target="_blank" rel="noopener">서울윈터페스티벌 안내 ↗</a>
+              <a class="btn btn-ghost" href="https://www.kculture-insider.com/2026/11/kpop-year-end-shows-2026.html" target="_blank" rel="noopener">연말 K-POP 일정 ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="book-card">
+          <span class="book-badge">Featured Book · Amazon Kindle · ★ 5.0</span>
+          <img src="book-ad.png" alt="Soft Power Case Study : K-POP INC. by Levenspiel ESP" style="width: 100%; border-radius: 12px; display: block; margin-bottom: 14px; border: 1px solid var(--rule);" />
+          <h3 style="font-family: var(--font-display); font-size: 20px; margin: 0 0 8px; line-height: 1.2;">Soft Power Case Study : K-POP INC.</h3>
+          <p class="book-desc">
+            <strong>How does a small nation turn pop music into diplomatic and economic gravity?</strong><br/>
+            Applying Joseph Nye's soft power theory, <em>K-POP INC.</em> (107p) dissects the complete playbook—from BoA's 2001 Oricon debut and Psy's viral tipping point to BTS &amp; BLACKPINK's stadium diplomacy, Stray Kids &amp; NewJeans' digital-first fandoms, and even virtual acts like <em>K-POP Demon Hunters</em>. Essential reading for music pros, marketers, and culture observers.
+          </p>
+          <a class="btn btn-primary" style="width: 100%;" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Amazon Kindle에서 보기 ↗</a>
+        </div>
+
+        <div class="book-card" style="background: var(--surface-alt);">
+          <span class="book-badge">Inside the Book · Daily Excerpt #01</span>
+          <h4 style="font-family: var(--font-display); font-size: 18px; margin: 0 0 8px;">Fandoms as Economic &amp; Diplomatic Actors</h4>
+          <p class="book-desc" style="margin-bottom: 10px;">
+            "Music videos turned into advertisements for national branding. Concerts became catalysts for tourism. Fandom activism became aligned with global social movements—proving nations in the 21st century gain influence by winning hearts and imaginations."
+          </p>
+          <div style="font-size: 12px; color: var(--ink-faint); font-family: var(--font-mono);">FROM SOFT POWER CASE STUDY : K-POP INC.</div>
+        </div>
+
+        <div class="desk-card" id="promo-desk">
+          <h4 class="desk-title">✍️ 오늘의 SNS · 커뮤니티 복붙용 포스트</h4>
+          <p class="desk-note">아래 박스 텍스트를 길게 눌러 복사한 뒤, X·링크드인·레딧에 바로 올려 보세요.</p>
+          <div class="promo-box" id="promo-1">BTS just topped Billboard's 2026 Year-End Top Tours with $586.3M, while K-pop ticket clicks jumped 210% (avg. 997 miles traveled).
+
+Stadium tours aren't just music—they're soft power infrastructure.
+
+More in Soft Power Case Study: K-POP INC.
+https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M</div>
+          <div class="promo-box" id="promo-2" style="display:none;">Soft power isn't a one-hit miracle—it's a repeatable system. ILLIT's "BREAK EVEN" just hit 5 straight weeks on the Billboard 200 (longest 2026 run by a K-pop girl group).
+
+Read the full framework in K-POP INC.:
+https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M</div>
+          <div class="promo-box" id="promo-reddit">[Analysis] K-pop ticket clicks jumped 210% in 2026—and fans are flying an average of 997 miles for international shows
+
+Billboard's 2026 Boxscore and Bandsintown's High Notes report just dropped some wild numbers: BTS's ARIRANG tour grossed $586.3M (#1 globally), and 10.8% of concert trips this year were cross-border.
+
+What's fascinating is how stadium touring has evolved from entertainment into full-scale city branding and tourism infrastructure—a textbook case of Joseph Nye's "soft power" in action.
+
+(For anyone into the business &amp; cultural strategy side of K-pop, I wrote a short 107p Kindle case study on how this flywheel was built from BoA to 5th-gen groups: https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M)</div>
+          <a class="btn btn-ghost" style="width: 100%;" href="prompt:K-POP 매거진 오늘 기사 SNS 톤을 조금 더 바꾸거나 새 이슈를 추가해 줘">💬 피클에게 톤 수정/추가 요청하기</a>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>NEXT DISPATCH: TOMORROW 10:30 AM KST</span>
+      <span>ASIN B0FR4BPQ6M · K-POP INC. DAILY</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">클립보드에 복사되었어요!</div>
+
+  <script>
+    // Category filtering
+    const chips = document.querySelectorAll('.chip');
+    const articles = document.querySelectorAll('[data-category]');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        articles.forEach(el => {
+          el.style.display = (cat === 'all' || el.dataset.category === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Persist posted state per issue
+    const markBtn = document.getElementById('mark-1');
+    function syncMark() {
+      const done = localStorage.getItem('posted_issue_1') === '1';
+      markBtn.textContent = done ? '✅ 발행 완료됨' : '✓ 발행 체크';
+    }
+    function toggleDone(id) {
+      const key = 'posted_' + id;
+      const next = localStorage.getItem(key) === '1' ? '0' : '1';
+      localStorage.setItem(key, next);
+      syncMark();
+    }
+    syncMark();
+
+    // Copy helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function focusPromo(id) {
+      document.getElementById('promo-1').style.display = id === 'promo-1' ? 'block' : 'none';
+      document.getElementById('promo-2').style.display = id === 'promo-2' ? 'block' : 'none';
+      document.getElementById('promo-desk').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+</body>
+</html>
