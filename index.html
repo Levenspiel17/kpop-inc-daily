@@ -2912,7 +2912,7 @@
     </div>
     <div class="iss-head">
       <div class="iss-eyebrow">Archive · Issue #01 – #08 · Dec 9 – 16, 2026</div>
-      <h1 class="iss-title">Every issue, <em>in full</em>.</h1>
+      <h2 class="iss-title">Every issue, <em>in full</em>.</h2>
       <p class="iss-sub">Eight daily editions. Open any issue to read the cover story in the drawer, or jump into the full editorial layout — dispatches, Korean briefs, the events radar and the PDF edition — below.</p>
       <div class="iss-grid">
 
@@ -3661,7 +3661,13 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeStory(); closeEvent(); }
+      if (e.key === 'Escape') { closeStory(); closeEvent(); return; }
+      if (currentView !== 'shorts') return;
+      if (document.querySelector('#drawer.open') || document.querySelector('#evm.open')) return;
+      const slides = $$('.s-slide');
+      const cur = Math.round(feed.scrollTop / feed.clientHeight);
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goSlide(cur + 1); }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goSlide(cur - 1); }
     });
 
     function fmtIssueDate(date) {
