@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>K-POP INC. DAILY — viewport check</title>
+<style>
+  body { margin:0; background:#1a1a1f; font-family: ui-monospace, monospace; display:flex; gap:24px; padding:20px; }
+  figure { margin:0; }
+  figcaption { color:#bbb; font-size:11px; margin-bottom:8px; letter-spacing:.08em; }
+  iframe { border:1px solid #444; background:#000; display:block; }
+</style>
+</head>
+<body>
+  <figure><figcaption>390 × 844 — iPhone width</figcaption>
+    <iframe id="a" width="390" height="844"></iframe></figure>
+  <figure><figcaption>430 × 900 — large phone</figcaption>
+    <iframe id="b" width="430" height="900"></iframe></figure>
+  <figure><figcaption>820 × 900 — tablet</figcaption>
+    <iframe id="c" width="820" height="900"></iframe></figure>
+<script>
+  var v = (location.hash || '#shorts').replace('#','');
+  ['a','b','c'].forEach(function(id){
+    document.getElementById(id).src = './?frame=' + Math.random().toString(36).slice(2) + '#' + v;
+  });
+</script>
+</body>
+</html>
