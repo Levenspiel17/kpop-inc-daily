@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>K-POP INC. DAILY</title>
-  <meta name="description" content="Issue #08 · The Exported Machine — HITS Daily Double calls K-pop's star-making machinery “eminently exportable”; a Korean ministry's study of 201,288 foreign articles shows what happens where it's installed. Plus the 107-page Kindle case study, Soft Power Case Study : K-POP INC." />
-  <meta name="theme-color" content="#121215" />
+  <meta name="description" content="Issue #08 · The Exported Machine — HITS Daily Double calls K-pop's star-making machinery “eminently exportable”; a Korean ministry's study of 201,288 foreign articles shows what happens where it's installed. Plus the 107-page Kindle case study, Soft Power Case Study : K-POP INC., and a global K-pop &amp; K-culture calendar for Dec 2026 – Jun 2027." />
+  <meta name="theme-color" content="#0b0b0e" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="K-POP INC. DAILY" />
   <meta property="og:url" content="https://levenspiel17.github.io/kpop-inc-daily/" />
@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://levenspiel17.github.io/kpop-inc-daily/promo/issue-08-cover-card.png" />
   <meta name="twitter:image:alt" content="K-POP INC. DAILY Issue #08 cover card — They Didn’t Export the Songs. They Exported the Factory." />
   <style>
+
     :root {
       --bg: #faf7f2;
       --surface: #ffffff;
@@ -749,10 +750,2089 @@
         margin: 0 auto;
       }
     }
+  
+  </style>
+  <style>
+    /* =====================================================================
+       V2 — Shorts feed + Global Calendar layer (sits on top of the editorial
+       stylesheet above, which still dresses the Issues archive verbatim)
+       ===================================================================== */
+    :root {
+      --s-bg: #08080b;
+      --s-bg-2: #101017;
+      --s-ink: #f6f2ea;
+      --s-muted: #a29d93;
+      --s-faint: #6f6b64;
+      --s-line: rgba(246, 242, 234, 0.12);
+      --s-line-2: rgba(246, 242, 234, 0.22);
+      --s-accent: #ff3b7f;
+      --s-gold: #e6bd6a;
+      --s-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+      --s-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --s-label: 'Barlow Condensed', 'Pretendard', sans-serif;
+      --s-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --nav-h: 58px;
+    }
+
+    body.v2 {
+      background: var(--s-bg);
+      color: var(--s-ink);
+      padding-bottom: 0;
+    }
+
+    body.v2[data-view="shorts"] {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* ---------------- top navigation ---------------- */
+    .v2nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      padding-top: env(safe-area-inset-top);
+      background: linear-gradient(to bottom, rgba(8, 8, 11, 0.92), rgba(8, 8, 11, 0.55) 70%, rgba(8, 8, 11, 0));
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid rgba(246, 242, 234, 0.06);
+    }
+
+    .v2nav-brand {
+      font-family: var(--s-serif);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--s-ink);
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+
+    .v2nav-brand em {
+      color: var(--s-accent);
+      font-style: italic;
+    }
+
+    .v2nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      background: rgba(246, 242, 234, 0.06);
+      border: 1px solid rgba(246, 242, 234, 0.1);
+      border-radius: 999px;
+      padding: 3px;
+      min-width: 0;
+    }
+
+    .v2nav-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(246, 242, 234, 0.62);
+      font-family: var(--s-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .v2nav-tab:hover {
+      color: #fff;
+    }
+
+    .v2nav-tab[aria-selected="true"] {
+      background: var(--s-accent);
+      color: #14040a;
+      box-shadow: 0 6px 18px rgba(255, 59, 127, 0.35);
+    }
+
+    .v2nav-tab .only-wide {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .v2nav-tab .only-wide {
+        display: inline;
+      }
+
+      .v2nav-tab {
+        font-size: 12.5px;
+        padding: 8px 16px;
+      }
+
+      .v2nav-brand {
+        font-size: 18px;
+      }
+    }
+
+    .v2nav-book {
+      display: none;
+      font-family: var(--s-label);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--s-gold);
+      text-decoration: none;
+      border: 1px solid rgba(230, 189, 106, 0.35);
+      border-radius: 999px;
+      padding: 7px 13px;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    @media (min-width: 1080px) {
+      .v2nav-book {
+        display: inline-block;
+      }
+    }
+
+    /* ---------------- shorts feed ---------------- */
+    .s-feed {
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior-y: contain;
+    }
+
+    .s-feed::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s-slide {
+      position: relative;
+      height: 100dvh;
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: calc(var(--nav-h) + env(safe-area-inset-top) + 10px) 0 calc(18px + env(safe-area-inset-bottom));
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--s-bg);
+    }
+
+    /* per-issue art */
+    .s-art {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .s-art::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(58% 46% at 78% 8%, hsla(var(--hue), 92%, 58%, 0.30), transparent 62%),
+        radial-gradient(48% 42% at 12% 92%, hsla(calc(var(--hue) + 42), 80%, 52%, 0.20), transparent 66%),
+        linear-gradient(168deg, #0c0c12 0%, #08080b 46%, #0a0a10 100%);
+      filter: saturate(115%);
+    }
+
+    .s-art .s-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(246, 242, 234, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 242, 234, 0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(70% 60% at 60% 20%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(70% 60% at 60% 20%, #000 20%, transparent 78%);
+      opacity: 0.75;
+    }
+
+    .s-art .s-ring {
+      position: absolute;
+      right: -18%;
+      top: 4%;
+      width: min(74vw, 560px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid hsla(var(--hue), 90%, 70%, 0.28);
+      box-shadow:
+        0 0 0 44px hsla(var(--hue), 90%, 60%, 0.05),
+        0 0 0 92px hsla(var(--hue), 90%, 60%, 0.035),
+        inset 0 0 120px hsla(var(--hue), 90%, 60%, 0.09);
+    }
+
+    .s-art .s-ghost {
+      position: absolute;
+      right: -2%;
+      bottom: -12%;
+      font-family: var(--s-serif);
+      font-size: clamp(220px, 46vw, 520px);
+      line-height: 0.72;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(246, 242, 234, 0.1);
+      user-select: none;
+    }
+
+    .s-inner {
+      position: relative;
+      z-index: 2;
+      grid-row: 1 / -1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .s-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-right: 62px;
+    }
+
+    .s-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--s-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: hsla(var(--hue), 90%, 78%, 0.95);
+      border: 1px solid hsla(var(--hue), 90%, 62%, 0.42);
+      background: hsla(var(--hue), 90%, 55%, 0.12);
+      border-radius: 999px;
+      padding: 5px 11px;
+      white-space: nowrap;
+    }
+
+    .s-badge b {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .s-badge i {
+      color: hsla(var(--hue), 90%, 72%, 0.6);
+      font-style: normal;
+    }
+
+    .s-cat {
+      font-family: var(--s-label);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+    }
+
+    .s-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: auto;
+      min-height: 0;
+    }
+
+    .s-copy {
+      padding-right: 56px;
+      min-width: 0;
+    }
+
+    .s-head {
+      font-family: var(--s-serif);
+      font-weight: 700;
+      font-size: clamp(29px, 8.4vw, 46px);
+      line-height: 1.03;
+      letter-spacing: -0.022em;
+      margin: 0 0 10px;
+      max-width: 20ch;
+      text-wrap: balance;
+    }
+
+    .s-dek {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: rgba(246, 242, 234, 0.74);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-width: 46ch;
+    }
+
+    .s-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin: 16px 0 14px;
+      border-top: 1px solid var(--s-line);
+      border-bottom: 1px solid var(--s-line);
+      background: var(--s-line);
+    }
+
+    .s-metric {
+      background: rgba(8, 8, 11, 0.55);
+      padding: 9px 8px 8px;
+      min-width: 0;
+    }
+
+    .s-metric:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    .s-metric:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+
+    .s-mv {
+      display: block;
+      font-family: var(--s-serif);
+      font-size: clamp(19px, 5.4vw, 26px);
+      line-height: 1;
+      color: #fff;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .s-ml {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--s-label);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+      line-height: 1.25;
+    }
+
+    .s-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .s-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--s-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--s-accent);
+      color: #17030b;
+      box-shadow: 0 10px 30px rgba(255, 59, 127, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .s-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(255, 59, 127, 0.38);
+    }
+
+    .s-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .s-hint {
+      font-family: var(--s-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .s-hint .s-chev {
+      display: inline-block;
+      animation: s-bob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes s-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* desktop side panel */
+    .s-panel {
+      display: none;
+    }
+
+    /* right action rail */
+    .s-rail {
+      position: absolute;
+      right: 8px;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .s-act {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(246, 242, 234, 0.82);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: var(--s-sans);
+      font-size: 9px;
+      letter-spacing: 0.02em;
+      padding: 0;
+      width: 48px;
+      text-decoration: none;
+    }
+
+    .s-act .s-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(246, 242, 234, 0.08);
+      border: 1px solid rgba(246, 242, 234, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.18s ease, transform 0.15s ease, color 0.18s ease;
+    }
+
+    .s-act:hover .s-ico {
+      background: rgba(246, 242, 234, 0.16);
+    }
+
+    .s-act:active .s-ico {
+      transform: scale(0.92);
+    }
+
+    .s-act svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .s-act[aria-pressed="true"] {
+      color: #fff;
+    }
+
+    .s-act[aria-pressed="true"] .s-ico {
+      background: rgba(255, 59, 127, 0.9);
+      border-color: rgba(255, 59, 127, 0.9);
+      color: #17030b;
+      box-shadow: 0 8px 22px rgba(255, 59, 127, 0.4);
+    }
+
+    .s-act[aria-pressed="true"] .s-ico svg {
+      fill: currentColor;
+    }
+
+    .s-act .s-act-n {
+      font-family: var(--s-mono);
+      font-size: 9px;
+      color: var(--s-faint);
+      letter-spacing: 0.02em;
+    }
+
+    /* progress */
+    .s-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(6px + env(safe-area-inset-bottom));
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .s-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(246, 242, 234, 0.22);
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+
+    .s-dot.on {
+      width: 16px;
+      border-radius: 3px;
+      background: var(--s-accent);
+    }
+
+    /* final slide (book) */
+    .s-slide.is-book .s-art::before {
+      background:
+        radial-gradient(60% 50% at 76% 10%, rgba(230, 189, 106, 0.24), transparent 62%),
+        radial-gradient(46% 40% at 8% 96%, rgba(255, 59, 127, 0.16), transparent 66%),
+        linear-gradient(168deg, #0c0c12 0%, #08080b 50%, #0a0a10 100%);
+    }
+
+    .s-bookcover {
+      width: 122px;
+      border-radius: 8px;
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .s-slide {
+        padding: calc(var(--nav-h) + env(safe-area-inset-top) + 22px) 0 calc(34px + env(safe-area-inset-bottom));
+      }
+
+      .s-inner {
+        padding: 0 68px 0 56px;
+        gap: 24px;
+      }
+
+      .s-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(300px, 0.72fr);
+        align-items: end;
+        gap: 52px;
+      }
+
+      .s-copy {
+        padding-right: 0;
+      }
+
+      .s-head {
+        font-size: clamp(44px, 4.4vw, 68px);
+        max-width: 18ch;
+        margin-bottom: 16px;
+      }
+
+      .s-dek {
+        font-size: 15.5px;
+        -webkit-line-clamp: 4;
+        max-width: 52ch;
+      }
+
+      .s-metrics {
+        margin: 22px 0 22px;
+      }
+
+      .s-metric {
+        padding: 13px 12px 12px;
+      }
+
+      .s-mv {
+        font-size: clamp(24px, 2.2vw, 32px);
+      }
+
+      .s-ml {
+        font-size: 10.5px;
+      }
+
+      .s-panel {
+        display: block;
+        border: 1px solid var(--s-line);
+        border-radius: 14px;
+        padding: 22px 22px 18px;
+        background: linear-gradient(160deg, rgba(246, 242, 234, 0.055), rgba(246, 242, 234, 0.015));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .s-panel-num {
+        font-family: var(--s-serif);
+        font-size: 62px;
+        line-height: 0.9;
+        color: hsla(var(--hue), 90%, 72%, 0.95);
+        letter-spacing: -0.03em;
+      }
+
+      .s-panel-k {
+        font-family: var(--s-mono);
+        font-size: 9.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--s-faint);
+        margin-bottom: 12px;
+      }
+
+      .s-panel-date {
+        font-family: var(--s-label);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(246, 242, 234, 0.66);
+        margin: 6px 0 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--s-line);
+      }
+
+      .s-panel-list {
+        list-style: none;
+        margin: 0 0 16px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .s-panel-list li {
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: rgba(246, 242, 234, 0.8);
+        padding-left: 13px;
+        position: relative;
+      }
+
+      .s-panel-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: hsla(var(--hue), 90%, 62%, 0.9);
+      }
+
+      .s-panel-book {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        text-decoration: none;
+        color: var(--s-gold);
+        border-top: 1px solid var(--s-line);
+        padding-top: 14px;
+        font-family: var(--s-label);
+        font-size: 12.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .s-rail {
+        right: 20px;
+        bottom: 50%;
+        transform: translateY(50%);
+      }
+
+      .s-top {
+        padding-right: 70px;
+      }
+
+      .s-badge {
+        font-size: 11.5px;
+        padding: 6px 13px;
+      }
+    }
+
+    /* ---------------- issues archive shell ---------------- */
+    .v2view[hidden] {
+      display: none !important;
+    }
+
+    #view-issues {
+      background: var(--bg);
+      color: var(--ink);
+      padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
+    }
+
+    #view-issues .wrap {
+      padding-top: 18px;
+    }
+
+    .iss-head {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 26px 18px 4px;
+    }
+
+    .iss-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .iss-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 40px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+
+    .iss-title em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .iss-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+
+    .iss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .iss-card {
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 15px 15px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .iss-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: hsl(var(--hue, 344), 85%, 55%);
+    }
+
+    .iss-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .iss-card-top b {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .iss-card h3 {
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .iss-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .iss-card-metrics {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+      border-top: 1px dashed var(--rule);
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    .iss-card-metrics b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .iss-card-acts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .iss-card-acts button,
+    .iss-card-acts a {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      background: var(--surface-alt);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .iss-card-acts button {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ---------------- global calendar ---------------- */
+    #view-calendar {
+      min-height: 100dvh;
+      padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
+      background:
+        radial-gradient(60% 40% at 85% -4%, rgba(255, 59, 127, 0.16), transparent 62%),
+        radial-gradient(52% 42% at 4% 6%, rgba(230, 189, 106, 0.1), transparent 60%),
+        #08080b;
+      color: var(--s-ink);
+    }
+
+    .c-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 16px calc(60px + env(safe-area-inset-bottom));
+    }
+
+    .c-eyebrow {
+      font-family: var(--s-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      margin-bottom: 12px;
+    }
+
+    .c-title {
+      font-family: var(--s-serif);
+      font-size: clamp(28px, 6vw, 46px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      max-width: 22ch;
+    }
+
+    .c-title em {
+      color: var(--s-accent);
+      font-style: italic;
+    }
+
+    .c-sub {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(246, 242, 234, 0.66);
+      margin: 0 0 22px;
+      max-width: 70ch;
+    }
+
+    .c-sub b {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .c-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 0 18px;
+      border-top: 1px solid var(--s-line);
+      border-bottom: 1px solid var(--s-line);
+      margin-bottom: 20px;
+    }
+
+    .c-frow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .c-flabel {
+      font-family: var(--s-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+      width: 100%;
+      margin-bottom: -2px;
+    }
+
+    @media (min-width: 860px) {
+      .c-flabel {
+        width: 74px;
+        margin: 0;
+      }
+    }
+
+    .c-chip {
+      appearance: none;
+      cursor: pointer;
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      background: rgba(246, 242, 234, 0.04);
+      color: rgba(246, 242, 234, 0.72);
+      font-family: var(--s-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .c-chip:hover {
+      color: #fff;
+      border-color: rgba(246, 242, 234, 0.3);
+    }
+
+    .c-chip[aria-pressed="true"] {
+      background: var(--s-accent);
+      border-color: var(--s-accent);
+      color: #17030b;
+      font-weight: 700;
+    }
+
+    .c-chip .c-cnt {
+      font-family: var(--s-mono);
+      font-size: 9.5px;
+      opacity: 0.65;
+      margin-left: 5px;
+    }
+
+    .c-viewtoggle {
+      margin-left: auto;
+      display: inline-flex;
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      background: rgba(246, 242, 234, 0.04);
+    }
+
+    .c-viewtoggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(246, 242, 234, 0.6);
+      font-family: var(--s-label);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .c-viewtoggle button[aria-pressed="true"] {
+      background: rgba(246, 242, 234, 0.92);
+      color: #0b0b0e;
+      font-weight: 700;
+    }
+
+    .c-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .c-body {
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+        gap: 28px;
+      }
+    }
+
+    .c-mhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .c-mtitle {
+      font-family: var(--s-serif);
+      font-size: clamp(20px, 3.4vw, 27px);
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .c-mtitle span {
+      font-family: var(--s-mono);
+      font-size: 11px;
+      color: var(--s-faint);
+      letter-spacing: 0.08em;
+      margin-left: 8px;
+    }
+
+    .c-mnav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .c-mnav button {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 242, 234, 0.18);
+      background: rgba(246, 242, 234, 0.05);
+      color: var(--s-ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .c-mnav button:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .c-mnav svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .c-dow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .c-dow span {
+      text-align: center;
+      font-family: var(--s-label);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+      padding: 4px 0;
+    }
+
+    .c-dow span:first-child {
+      color: rgba(255, 59, 127, 0.72);
+    }
+
+    .c-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .c-cell {
+      appearance: none;
+      border: 1px solid rgba(246, 242, 234, 0.07);
+      background: rgba(246, 242, 234, 0.022);
+      border-radius: 9px;
+      min-height: 62px;
+      padding: 5px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--s-ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: var(--s-sans);
+    }
+
+    .c-cell:hover {
+      background: rgba(246, 242, 234, 0.07);
+      border-color: rgba(246, 242, 234, 0.18);
+    }
+
+    .c-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .c-cell.has {
+      background: linear-gradient(180deg, rgba(246, 242, 234, 0.06), rgba(246, 242, 234, 0.02));
+    }
+
+    .c-cell.sel {
+      border-color: var(--s-accent);
+      box-shadow: 0 0 0 1px var(--s-accent) inset;
+      background: rgba(255, 59, 127, 0.12);
+    }
+
+    .c-cell.today .c-dnum {
+      color: var(--s-accent);
+      font-weight: 700;
+    }
+
+    .c-dnum {
+      font-family: var(--s-mono);
+      font-size: 11px;
+      color: rgba(246, 242, 234, 0.78);
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .c-dots {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    .c-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .c-dot.tour { background: #ff3b7f; }
+    .c-dot.release { background: #63d2ff; }
+    .c-dot.culture { background: #e6bd6a; }
+    .c-dot.award { background: #b18cff; }
+
+    .c-mini {
+      font-family: var(--s-mono);
+      font-size: 8px;
+      color: var(--s-faint);
+      line-height: 1.1;
+      text-align: center;
+      overflow: hidden;
+      max-height: 20px;
+    }
+
+    .c-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-family: var(--s-label);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+    }
+
+    .c-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .c-day {
+      border: 1px solid var(--s-line);
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(246, 242, 234, 0.05), rgba(246, 242, 234, 0.015));
+      padding: 16px 16px 14px;
+      position: static;
+    }
+
+    @media (min-width: 980px) {
+      .c-day {
+        position: sticky;
+        top: calc(var(--nav-h) + 16px);
+        max-height: calc(100dvh - var(--nav-h) - 40px);
+        overflow-y: auto;
+      }
+    }
+
+    .c-dayk {
+      font-family: var(--s-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      margin-bottom: 6px;
+    }
+
+    .c-daytitle {
+      font-family: var(--s-serif);
+      font-size: 21px;
+      line-height: 1.1;
+      margin: 0 0 4px;
+    }
+
+    .c-daymeta {
+      font-size: 11.5px;
+      color: var(--s-faint);
+      margin-bottom: 12px;
+    }
+
+    .c-ev {
+      border-top: 1px solid var(--s-line);
+      padding: 11px 0 4px;
+    }
+
+    .c-ev:first-of-type {
+      border-top: 0;
+    }
+
+    .c-ev-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .c-ev-cat {
+      font-family: var(--s-label);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+    }
+
+    .c-ev-cat.tour { color: #ff6f9d; }
+    .c-ev-cat.release { color: #7fdcff; }
+    .c-ev-cat.culture { color: #e6bd6a; }
+    .c-ev-cat.award { color: #c3a9ff; }
+
+    .c-ev-date {
+      font-family: var(--s-mono);
+      font-size: 9.5px;
+      color: var(--s-faint);
+      letter-spacing: 0.04em;
+    }
+
+    .c-ev-t {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 3px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .c-ev-t:hover {
+      color: var(--s-accent);
+    }
+
+    .c-ev-where {
+      font-size: 11.5px;
+      color: rgba(246, 242, 234, 0.6);
+      margin: 0 0 4px;
+    }
+
+    .c-ev-note {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: rgba(246, 242, 234, 0.52);
+      margin: 0;
+    }
+
+    .c-empty {
+      font-size: 12.5px;
+      color: var(--s-faint);
+      line-height: 1.6;
+      padding: 14px 0;
+      border-top: 1px solid var(--s-line);
+    }
+
+    /* timeline */
+    .c-tl-month {
+      margin-bottom: 26px;
+    }
+
+    .c-tl-h {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      border-bottom: 1px solid var(--s-line-2);
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+    }
+
+    .c-tl-h h3 {
+      font-family: var(--s-serif);
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .c-tl-h span {
+      font-family: var(--s-mono);
+      font-size: 10px;
+      color: var(--s-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .c-tl-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(246, 242, 234, 0.06);
+      cursor: pointer;
+      align-items: start;
+    }
+
+    .c-tl-row:hover {
+      background: rgba(246, 242, 234, 0.035);
+    }
+
+    .c-tl-date {
+      font-family: var(--s-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: rgba(246, 242, 234, 0.62);
+      padding-top: 3px;
+    }
+
+    .c-tl-date b {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+      letter-spacing: 0;
+    }
+
+    .c-tl-body {
+      min-width: 0;
+    }
+
+    .c-tl-t {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 3px;
+    }
+
+    .c-tl-meta {
+      font-size: 11px;
+      color: var(--s-faint);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .c-note {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--s-line);
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--s-faint);
+    }
+
+    .c-note a {
+      color: rgba(246, 242, 234, 0.72);
+    }
+
+    /* ---------------- story drawer ---------------- */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      background: rgba(4, 4, 6, 0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer-sheet {
+      position: absolute;
+      inset: auto 0 0 0;
+      max-height: 92dvh;
+      background: #0c0c11;
+      border-top: 1px solid rgba(246, 242, 234, 0.16);
+      border-radius: 18px 18px 0 0;
+      overflow-y: auto;
+      padding: 20px 18px calc(30px + env(safe-area-inset-bottom));
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.6);
+      animation: sheet-up 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+      color: var(--s-ink);
+    }
+
+    @keyframes sheet-up {
+      from { transform: translateY(26px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (min-width: 860px) {
+      .drawer-sheet {
+        position: relative;
+        inset: auto;
+        margin: 6vh auto 0;
+        max-width: 780px;
+        max-height: 88dvh;
+        border-radius: 16px;
+        border: 1px solid rgba(246, 242, 234, 0.16);
+        padding: 30px 34px 34px;
+      }
+    }
+
+    .d-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 242, 234, 0.2);
+      background: rgba(246, 242, 234, 0.08);
+      color: var(--s-ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 3;
+    }
+
+    .d-close svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .d-badge {
+      font-family: var(--s-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      margin-bottom: 8px;
+    }
+
+    .d-head {
+      font-family: var(--s-serif);
+      font-size: clamp(24px, 4.6vw, 36px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      max-width: 26ch;
+    }
+
+    .d-dek {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(246, 242, 234, 0.74);
+      margin: 0 0 16px;
+    }
+
+    .d-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(246, 242, 234, 0.12);
+      border: 1px solid rgba(246, 242, 234, 0.12);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .d-metric {
+      background: #0c0c11;
+      padding: 11px 10px;
+    }
+
+    .d-metric b {
+      display: block;
+      font-family: var(--s-serif);
+      font-size: 19px;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .d-metric span {
+      font-family: var(--s-label);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--s-faint);
+      line-height: 1.2;
+      display: block;
+    }
+
+    .d-body p {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: rgba(246, 242, 234, 0.8);
+      margin: 0 0 14px;
+    }
+
+    .d-body p strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .d-ko {
+      border-left: 3px solid var(--s-accent);
+      background: rgba(255, 59, 127, 0.08);
+      border-radius: 0 8px 8px 0;
+      padding: 13px 14px;
+      font-size: 12.5px;
+      line-height: 1.72;
+      color: rgba(246, 242, 234, 0.86);
+      margin: 18px 0;
+    }
+
+    .d-ko strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .d-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 6px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(246, 242, 234, 0.12);
+    }
+
+    .d-links a,
+    .d-links button {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--s-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(246, 242, 234, 0.18);
+      background: rgba(246, 242, 234, 0.05);
+      color: rgba(246, 242, 234, 0.86);
+      text-decoration: none;
+    }
+
+    .d-links a:hover,
+    .d-links button:hover {
+      border-color: var(--s-accent);
+      color: #fff;
+    }
+
+    /* event modal */
+    .evm {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      display: none;
+      background: rgba(4, 4, 6, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .evm.open {
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .evm-card {
+      width: min(460px, 100%);
+      background: #0e0e14;
+      border: 1px solid rgba(246, 242, 234, 0.18);
+      border-radius: 16px;
+      padding: 22px 20px 18px;
+      color: var(--s-ink);
+      max-height: 86dvh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .evm-k {
+      font-family: var(--s-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      margin-bottom: 8px;
+    }
+
+    .evm-t {
+      font-family: var(--s-serif);
+      font-size: 22px;
+      line-height: 1.12;
+      margin: 0 0 10px;
+    }
+
+    .evm-row {
+      font-size: 12.5px;
+      color: rgba(246, 242, 234, 0.7);
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .evm-row b {
+      color: var(--s-faint);
+      font-family: var(--s-label);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      min-width: 62px;
+      padding-top: 2px;
+    }
+
+    .evm-note {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(246, 242, 234, 0.62);
+      margin: 12px 0 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(246, 242, 234, 0.12);
+    }
+
+    .evm-acts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .evm-acts button,
+    .evm-acts a {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--s-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 9px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(246, 242, 234, 0.18);
+      background: rgba(246, 242, 234, 0.06);
+      color: var(--s-ink);
+      text-decoration: none;
+    }
+
+    .evm-acts button.primary {
+      background: var(--s-accent);
+      border-color: var(--s-accent);
+      color: #17030b;
+    }
+
+    .v2-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      background: rgba(246, 242, 234, 0.95);
+      color: #0b0b0e;
+      font-family: var(--s-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 86vw;
+      text-align: center;
+    }
+
+    .v2-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .s-feed { scroll-behavior: auto; }
+      .s-hint .s-chev { animation: none; }
+      .drawer-sheet { animation: none; }
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
+<body class="v2" data-view="shorts">
+  <nav class="v2nav" aria-label="K-POP INC. DAILY">
+    <a class="v2nav-brand" href="#shorts">K-POP <em>INC.</em> DAILY</a>
+    <div class="v2nav-tabs" role="tablist" aria-label="Sections">
+      <button class="v2nav-tab" role="tab" data-go="shorts" aria-selected="true" aria-controls="view-shorts">For You<span class="only-wide"> (Shorts)</span></button>
+      <button class="v2nav-tab" role="tab" data-go="issues" aria-selected="false" aria-controls="view-issues">Issues<span class="only-wide"> (Archive)</span></button>
+      <button class="v2nav-tab" role="tab" data-go="calendar" aria-selected="false" aria-controls="view-calendar">Calendar</button>
+    </div>
+    <a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>  </nav>
+
+  <!-- ============================ SHORTS FEED ============================ -->
+  <section id="view-shorts" class="v2view" aria-label="For You — shorts feed">
+    <div class="s-feed" id="sFeed">
+
+      <article class="s-slide" data-issue="08" data-idx="0" style="--hue:344">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">08</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #08</b><i>·</i>DEC 16, 2026</span>
+            <span class="s-cat">COVER STORY · THE EXPORTED MACHINE</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">They Didn't Export the Songs. They Exported the Factory.</h2>
+              <p class="s-dek">On Dec 13 an American trade paper wrote that K-pop's star-making machinery was "eminently exportable." Two days later a Korean ministry published the other half of the receipt: a study of 201,288 foreign articles finding that the audience has moved from watching to eating, buying, travelling and studying. One document describes a product. The other describes what happens in the country that installs it.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">₩3.67T</span><span class="s-ml">HYBE Revenue · Jan–Sep</span></div><div class="s-metric"><span class="s-mv">~75%</span><span class="s-ml">Earned Outside Korea · H1</span></div><div class="s-metric"><span class="s-mv">23</span><span class="s-ml">India Audition Cities</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="08">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 1/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 08 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">08</div>
+              <div class="s-panel-date">16 December 2026</div>
+              <ul class="s-panel-list"><li>The Group That Tours While It Waits</li><li>A 35-City Tour With No Middle East and No India</li><li>December 2026 – June 2027 K-Pop &amp; Korean Culture Calendar</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="08" aria-pressed="false" aria-label="Like issue 08"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="08" aria-pressed="false" aria-label="Save issue 08"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="08" aria-label="Share issue 08"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="08" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="07" data-idx="1" style="--hue:268">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">07</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #07</b><i>·</i>DEC 15, 2026</span>
+            <span class="s-cat">COVER STORY · THE PERMIT</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">Seven Nights at the Stadium Japan Rations.</h2>
+              <p class="s-dek">Japan National Stadium seats 67,750 and, under noise rules, hands out only so many concert nights a year. On Dec 14, BTS took seven of them for one tour — more than any act has held, and nearly twice the previous record of four. In a market where the calendar is the bottleneck, the number that matters is not how many fans you can draw. It is how many nights you are allowed to have.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">7</span><span class="s-ml">National Stadium Nights</span></div><div class="s-metric"><span class="s-mv">770K</span><span class="s-ml">Japan Attendance, Projected</span></div><div class="s-metric"><span class="s-mv">95</span><span class="s-ml">Shows · 35 Cities</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="07">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 2/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 07 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">07</div>
+              <div class="s-panel-date">15 December 2026</div>
+              <ul class="s-panel-list"><li>On Dec 14, BTS posted nine dates to Weverse and closed a year.</li><li>The first number worth knowing is not the attendance.</li><li>Then the arithmetic, which the company had ready.</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="07" aria-pressed="false" aria-label="Like issue 07"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="07" aria-pressed="false" aria-label="Save issue 07"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="07" aria-label="Share issue 07"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="07" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="06" data-idx="2" style="--hue:20">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">06</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #06</b><i>·</i>DEC 14, 2026</span>
+            <span class="s-cat">COVER STORY · YEAR TWENTY</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">Nine Years to the Day, the Dome Filled Again.</h2>
+              <p class="s-dek">On Dec 13, 2017, BIGBANG closed a Tokyo Dome run and told the room they would meet again. On Dec 13, 2026 — twenty years after their debut, as a trio, with no Korean label behind the name — they walked back onto the same stage for the first of three nights. Japan is where K-pop's soft power was first deposited abroad. Two decades on, it is still paying out.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">20</span><span class="s-ml">Years Since Debut</span></div><div class="s-metric"><span class="s-mv">10</span><span class="s-ml">Japan Dome Nights</span></div><div class="s-metric"><span class="s-mv">$61.4M</span><span class="s-ml">Boxscore, 8 Shows</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="06">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 3/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 06 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">06</div>
+              <div class="s-panel-date">14 December 2026</div>
+              <ul class="s-panel-list"><li>Tokyo Dome, Sunday, Dec 13.</li><li>The set was a career, not a comeback single.</li><li>Then the structure behind it.</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="06" aria-pressed="false" aria-label="Like issue 06"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="06" aria-pressed="false" aria-label="Save issue 06"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="06" aria-label="Share issue 06"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="06" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="05" data-idx="3" style="--hue:200">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">05</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #05</b><i>·</i>DEC 13, 2026</span>
+            <span class="s-cat">COVER STORY · THE PODIUM</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">A K-Pop Group Took the UN Podium. It Didn't Talk About Korea.</h2>
+              <p class="s-dek">On Dec 11, TOMORROW X TOGETHER opened UNICEF's 80th-anniversary ceremony in the General Assembly Hall: five minutes of English, about 800 people in the room, and a warning that child mortality may rise again as aid budgets are cut. Eight years after BTS became the first K-pop act to speak there, the invitation has changed shape — the artist arrives not as a guest asking to be heard, but as a partner with a campaign, a grant, and a message the institution needed.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">80</span><span class="s-ml">UNICEF Years</span></div><div class="s-metric"><span class="s-mv">~800</span><span class="s-ml">In the Hall</span></div><div class="s-metric"><span class="s-mv">$1.4M</span><span class="s-ml">Label Grant</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="05">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 4/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 05 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">05</div>
+              <div class="s-panel-date">13 December 2026</div>
+              <ul class="s-panel-list"><li>Just after 10 a.m.</li><li>Soobin began with 1946 — "world leaders chose to come together to protect children.</li><li>There is machinery behind the appearance, which is what separates it from a celebrity visit.</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="05" aria-pressed="false" aria-label="Like issue 05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="05" aria-pressed="false" aria-label="Save issue 05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="05" aria-label="Share issue 05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="05" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="04" data-idx="4" style="--hue:170">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">04</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #04</b><i>·</i>DEC 12, 2026</span>
+            <span class="s-cat">COVER STORY · WHO OWNS THE SONG</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">IU Erased 33 Million Followers. The Tour Route Is the Announcement.</h2>
+              <p class="s-dek">On Dec 11 the archive of @dlwlrma went blank — posts, profile photo, following list, and a bio that now reads "Unknown Person" — one day after she told fans a sixth full-length album arrives in 2027. What she kept says more: 19 shows in 10 cities that open at Bangkok's Rajamangala National Stadium, make her the first Korean female soloist to headline Tokyo Dome alone, and never cross to North America.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">33.36M</span><span class="s-ml">Followers Erased</span></div><div class="s-metric"><span class="s-mv">19 / 10</span><span class="s-ml">Shows / Cities</span></div><div class="s-metric"><span class="s-mv">55,000</span><span class="s-ml">Tokyo Dome Seats</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="04">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 5/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 04 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">04</div>
+              <div class="s-panel-date">12 December 2026</div>
+              <ul class="s-panel-list"><li>Sometime before 8 a.m.</li><li>What is not speculation: the day before the wipe, in a video for Melon's year-end campaign, IU said her new full-lengt…</li><li>Here is what she kept.</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="04" aria-pressed="false" aria-label="Like issue 04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="04" aria-pressed="false" aria-label="Save issue 04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="04" aria-label="Share issue 04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="04" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="03" data-idx="5" style="--hue:315">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">03</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #03</b><i>·</i>DEC 11, 2026</span>
+            <span class="s-cat">COVER STORY · FANDOM & INDUSTRY</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">Who Owns NewJeans? The Label Kept the Name. The Members Kept the Audience.</h2>
+              <p class="s-dek">The group returns in the first half of 2027 as a duo — Haerin and Hyein on an EP cut from song camps in Copenhagen, London and Los Angeles. Minji acts, Hanni goes solo, Danielle is out, and the New York Times reports the other two spent a year asking to be let in.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">2</span><span class="s-ml">Members on the EP</span></div><div class="s-metric"><span class="s-mv">3 yrs</span><span class="s-ml">Since 'Supernatural'</span></div><div class="s-metric"><span class="s-mv">₩33.1B</span><span class="s-ml">Damages Sought</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="03">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 6/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 03 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">03</div>
+              <div class="s-panel-date">11 December 2026</div>
+              <ul class="s-panel-list"><li>On Dec 8, through Weverse, ADOR announced what a two-year contract war had finally produced: Haerin and Hyein will ret…</li><li>On Dec 10, OSEN reported the shape of it: an EP of about five tracks, sourced at three overseas song camps — Copenhage…</li><li>The same week, the New York Times reported that people close to Minji and Hanni said both had spent the past year repe…</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="03" aria-pressed="false" aria-label="Like issue 03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="03" aria-pressed="false" aria-label="Save issue 03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="03" aria-label="Share issue 03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="03" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="02" data-idx="6" style="--hue:40">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">02</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #02</b><i>·</i>DEC 10, 2026</span>
+            <span class="s-cat">COVER STORY · CULTURE & POLICY</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">K-Pop's Real Export Was Never the Album. It's the Alphabet.</h2>
+              <p class="s-dek">3,133 schools in 52 countries now teach Korean — 356 more than last year. The ministry credits K-pop; the numbers show what a hit song becomes once a country builds institutions behind it.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">3,133</span><span class="s-ml">Schools Abroad</span></div><div class="s-metric"><span class="s-mv">52</span><span class="s-ml">Countries</span></div><div class="s-metric"><span class="s-mv">257K</span><span class="s-ml">Students (+9%)</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="02">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 7/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 02 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">02</div>
+              <div class="s-panel-date">10 December 2026</div>
+              <ul class="s-panel-list"><li>Korea's Education Ministry reported Wednesday that 3,133 elementary, middle and high schools in 52 countries taught Ko…</li><li>The curve is the story.</li><li>This is the layer the soft power conversation keeps underselling.</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="02" aria-pressed="false" aria-label="Like issue 02"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="02" aria-pressed="false" aria-label="Save issue 02"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="02" aria-label="Share issue 02"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="02" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide" data-issue="01" data-idx="7" style="--hue:220">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div><div class="s-ghost">01</div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>ISSUE #01</b><i>·</i>DEC 9, 2026</span>
+            <span class="s-cat">COVER STORY · TOURING & ECONOMY</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <h2 class="s-head">Why a $586M K-Pop Tour Is Really a Geopolitical Case Study</h2>
+              <p class="s-dek">Billboard's 2026 Boxscore and Bandsintown data prove K-pop stadiums are no longer just concerts—they are cross-border soft power engines.</p>
+              <div class="s-metrics"><div class="s-metric"><span class="s-mv">$586.3M</span><span class="s-ml">BTS Boxscore #1</span></div><div class="s-metric"><span class="s-mv">+210%</span><span class="s-ml">2026 K-Pop Clicks</span></div><div class="s-metric"><span class="s-mv">997 mi</span><span class="s-ml">Avg. Fan Travel</span></div></div>
+              <div class="s-cta">
+                <button class="s-btn" data-open="01">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
+                <span class="s-hint"><span class="s-chev">↑</span> swipe · 8/9</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="Issue 01 highlights">
+              <div class="s-panel-k">In this issue</div>
+              <div class="s-panel-num">01</div>
+              <div class="s-panel-date">9 December 2026</div>
+              <ul class="s-panel-list"><li>Billboard's 2026 year-end Boxscore charts just delivered a watershed number: BTS's ARIRANG World Tour grossed $586.3 m…</li><li>On the same day, Bandsintown's 2026 High Notes report revealed that K-pop ticket clicks surged 210% year-over-year, wi…</li></ul>
+              <a class="s-panel-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">From the book · Kindle <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-like="01" aria-pressed="false" aria-label="Like issue 01"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.5-1.35C5.4 14.4 2.7 11.9 2.7 8.8 2.7 6.3 4.6 4.4 7.1 4.4c1.5 0 2.9.7 3.9 1.9 1-1.2 2.4-1.9 3.9-1.9 2.5 0 4.4 1.9 4.4 4.4 0 3.1-2.7 5.6-7.8 10.15L12 20.3z"/></svg><span class="s-act-n">Like</span></button>
+          <button class="s-act" data-save="01" aria-pressed="false" aria-label="Save issue 01"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 20.5v-16a1 1 0 0 1 1-1z"/></svg><span class="s-act-n">Save</span></button>
+          <button class="s-act" data-share="01" aria-label="Share issue 01"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3.5M12 3.5L7.5 8M12 3.5L16.5 8M5 13v6.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V13"/></svg><span class="s-act-n">Share</span></button>
+          <button class="s-act" data-tocal="01" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener" aria-label="The book on Amazon Kindle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Book</span></a>
+        </div>
+      </article>
+      <article class="s-slide is-book" data-issue="book" data-idx="8" style="--hue:38">
+        <div class="s-art" aria-hidden="true"><div class="s-grid"></div><div class="s-ring"></div></div>
+        <div class="s-inner">
+          <div class="s-top">
+            <span class="s-badge"><b>THE BOOK</b><i>·</i>107 PAGES · 2025</span>
+            <span class="s-cat">SOFT POWER CASE STUDY</span>
+          </div>
+          <div class="s-main">
+            <div class="s-copy">
+              <img class="s-bookcover" src="book-ad.png" alt="Soft Power Case Study : K-POP INC. by Levenspiel ESP" loading="lazy" />
+              <h2 class="s-head">Soft Power Case Study : K-POP INC.</h2>
+              <p class="s-dek">From BoA's 2001 Oricon debut and Psy's viral tipping point to BTS &amp; BLACKPINK's stadium diplomacy and the 2026 export machine — how a small nation turned pop music into diplomatic and economic gravity. By Levenspiel ESP.</p>
+              <div class="s-metrics">
+                <div class="s-metric"><span class="s-mv">107</span><span class="s-ml">Pages</span></div>
+                <div class="s-metric"><span class="s-mv">2001</span><span class="s-ml">Where it starts</span></div>
+                <div class="s-metric"><span class="s-mv">2026</span><span class="s-ml">Where it lands</span></div>
+              </div>
+              <div class="s-cta">
+                <a class="s-btn" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Read on Amazon Kindle <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></a>
+                <span class="s-hint"><span class="s-chev">↺</span> back to issues</span>
+              </div>
+            </div>
+            <aside class="s-panel" aria-label="The book">
+              <div class="s-panel-k">Also in this feed</div>
+              <div class="s-panel-num">8</div>
+              <div class="s-panel-date">Daily issues · Dec 9–16, 2026</div>
+              <ul class="s-panel-list">
+                <li>Every issue from #01 to #08 is kept in the archive, in its original full layout.</li>
+                <li>The global calendar holds 159 dated K-pop and K-culture events through June 2027.</li>
+                <li>Each calendar entry links to the announcement it came from.</li>
+              </ul>
+              <a class="s-panel-book" href="https://levenspiel17.github.io/kpop-inc-daily/" target="_blank" rel="noopener">Free web edition <span>↗</span></a>
+            </aside>
+          </div>
+        </div>
+        <div class="s-rail">
+          <button class="s-act" data-tocal="book" aria-label="Open the global calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg><span class="s-act-n">Calendar</span></button>
+          <a class="s-act" href="#issues" aria-label="Issues archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8h5.6c1.3 0 2.4 1 2.4 2.3v12.4c0-1.1-.9-2-2-2H4V4.8zM20 4.8h-5.6c-1.3 0-2.4 1-2.4 2.3v12.4c0-1.1.9-2 2-2H20V4.8z"/></svg><span class="s-act-n">Issues</span></a>
+          <a class="s-act" href="https://x.com/KpopIncDaily" target="_blank" rel="noopener" aria-label="Follow on X">𝕏<span class="s-act-n">Follow</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ ISSUES ============================ -->
+  <section id="view-issues" class="v2view" hidden aria-label="Issues archive">
+    <div class="wrap">
+
     <div class="edition-bar">
       <span class="edition-live"><span class="pulse-dot"></span> VOL. 01 · ISSUE #08 · DEC 16, 2026</span>
       <span>SEOUL · GLOBAL EDITION</span>
@@ -774,8 +2854,97 @@
       <span>📖 <strong>The story behind Issue #08:</strong> 《Soft Power Case Study : K-POP INC.》 — 107 pages on Korea's export machine.</span>
       <span class="bb-cta">Read on Amazon Kindle ↗</span>
     </a>
+    </div>
+    <div class="iss-head">
+      <div class="iss-eyebrow">Archive · Issue #01 – #08 · Dec 9 – 16, 2026</div>
+      <h1 class="iss-title">Every issue, <em>in full</em>.</h1>
+      <p class="iss-sub">Eight daily editions. Open any issue to read the cover story in the drawer, or jump into the full editorial layout — dispatches, Korean briefs, the events radar and the PDF edition — below.</p>
+      <div class="iss-grid">
 
-    <div class="filter-row" role="tablist" aria-label="Categories">
+        <article class="iss-card" style="--hue:344">
+          <div class="iss-card-top"><b>ISSUE #08</b><span>DEC 16, 2026</span></div>
+          <h3>They Didn't Export the Songs. They Exported the Factory.</h3>
+          <p>On Dec 13 an American trade paper wrote that K-pop's star-making machinery was "eminently exportable." Two days later a Korean ministry published the other half of the receipt: a study of 20…</p>
+          <div class="iss-card-metrics"><b>₩3.67T</b> HYBE Revenue · Jan–Sep · <b>~75%</b> Earned Outside Korea · H1 · <b>23</b> India Audition Cities</div>
+          <div class="iss-card-acts">
+            <button data-open="08">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-16.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:268">
+          <div class="iss-card-top"><b>ISSUE #07</b><span>DEC 15, 2026</span></div>
+          <h3>Seven Nights at the Stadium Japan Rations.</h3>
+          <p>Japan National Stadium seats 67,750 and, under noise rules, hands out only so many concert nights a year. On Dec 14, BTS took seven of them for one tour — more than any act has held, and nea…</p>
+          <div class="iss-card-metrics"><b>7</b> National Stadium Nights · <b>770K</b> Japan Attendance, Projected · <b>95</b> Shows · 35 Cities</div>
+          <div class="iss-card-acts">
+            <button data-open="07">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-15.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:20">
+          <div class="iss-card-top"><b>ISSUE #06</b><span>DEC 14, 2026</span></div>
+          <h3>Nine Years to the Day, the Dome Filled Again.</h3>
+          <p>On Dec 13, 2017, BIGBANG closed a Tokyo Dome run and told the room they would meet again. On Dec 13, 2026 — twenty years after their debut, as a trio, with no Korean label behind the name — …</p>
+          <div class="iss-card-metrics"><b>20</b> Years Since Debut · <b>10</b> Japan Dome Nights · <b>$61.4M</b> Boxscore, 8 Shows</div>
+          <div class="iss-card-acts">
+            <button data-open="06">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-14.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:200">
+          <div class="iss-card-top"><b>ISSUE #05</b><span>DEC 13, 2026</span></div>
+          <h3>A K-Pop Group Took the UN Podium. It Didn't Talk About Korea.</h3>
+          <p>On Dec 11, TOMORROW X TOGETHER opened UNICEF's 80th-anniversary ceremony in the General Assembly Hall: five minutes of English, about 800 people in the room, and a warning that child mortali…</p>
+          <div class="iss-card-metrics"><b>80</b> UNICEF Years · <b>~800</b> In the Hall · <b>$1.4M</b> Label Grant</div>
+          <div class="iss-card-acts">
+            <button data-open="05">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-13.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:170">
+          <div class="iss-card-top"><b>ISSUE #04</b><span>DEC 12, 2026</span></div>
+          <h3>IU Erased 33 Million Followers. The Tour Route Is the Announcement.</h3>
+          <p>On Dec 11 the archive of @dlwlrma went blank — posts, profile photo, following list, and a bio that now reads "Unknown Person" — one day after she told fans a sixth full-length album arrives…</p>
+          <div class="iss-card-metrics"><b>33.36M</b> Followers Erased · <b>19 / 10</b> Shows / Cities · <b>55,000</b> Tokyo Dome Seats</div>
+          <div class="iss-card-acts">
+            <button data-open="04">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-12.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:315">
+          <div class="iss-card-top"><b>ISSUE #03</b><span>DEC 11, 2026</span></div>
+          <h3>Who Owns NewJeans? The Label Kept the Name. The Members Kept the Audience.</h3>
+          <p>The group returns in the first half of 2027 as a duo — Haerin and Hyein on an EP cut from song camps in Copenhagen, London and Los Angeles. Minji acts, Hanni goes solo, Danielle is out, and …</p>
+          <div class="iss-card-metrics"><b>2</b> Members on the EP · <b>3 yrs</b> Since 'Supernatural' · <b>₩33.1B</b> Damages Sought</div>
+          <div class="iss-card-acts">
+            <button data-open="03">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-11.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:40">
+          <div class="iss-card-top"><b>ISSUE #02</b><span>DEC 10, 2026</span></div>
+          <h3>K-Pop's Real Export Was Never the Album. It's the Alphabet.</h3>
+          <p>3,133 schools in 52 countries now teach Korean — 356 more than last year. The ministry credits K-pop; the numbers show what a hit song becomes once a country builds institutions behind it.</p>
+          <div class="iss-card-metrics"><b>3,133</b> Schools Abroad · <b>52</b> Countries · <b>257K</b> Students (+9%)</div>
+          <div class="iss-card-acts">
+            <button data-open="02">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-10.pdf" download>PDF</a>
+          </div>
+        </article>
+        <article class="iss-card" style="--hue:220">
+          <div class="iss-card-top"><b>ISSUE #01</b><span>DEC 9, 2026</span></div>
+          <h3>Why a $586M K-Pop Tour Is Really a Geopolitical Case Study</h3>
+          <p>Billboard's 2026 Boxscore and Bandsintown data prove K-pop stadiums are no longer just concerts—they are cross-border soft power engines.</p>
+          <div class="iss-card-metrics"><b>$586.3M</b> BTS Boxscore #1 · <b>+210%</b> 2026 K-Pop Clicks · <b>997 mi</b> Avg. Fan Travel</div>
+          <div class="iss-card-acts">
+            <button data-open="01">Read story</button>
+            <a href="K-POP-INC-DAILY-2026-12-09.pdf" download>PDF</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="wrap">
+<div class="filter-row" role="tablist" aria-label="Categories">
       <button class="chip active" data-cat="all">All Dispatches</button>
       <button class="chip" data-cat="culture">Culture &amp; Policy</button>
       <button class="chip" data-cat="charts">Charts &amp; Industry</button>
@@ -1162,11 +3331,590 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
       <span class="x-follow">FOLLOW <a href="https://x.com/KpopIncDaily" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.3 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L7.1 3.8H5.3l12.5 16.3Z"/></svg>@KpopIncDaily</a></span>
       <span><a href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">KINDLE BOOK: SOFT POWER CASE STUDY : K-POP INC. ↗</a> · ASIN B0FR4BPQ6M · K-POP INC. DAILY · ISSUE #08</span>
     </footer>
+    </div>
+  </section>
+
+  <!-- ============================ CALENDAR ============================ -->
+  <section id="view-calendar" class="v2view" hidden aria-label="Global K-culture calendar">
+    <div class="c-wrap">
+      <div class="c-eyebrow">Global Calendar · Dec 2026 – Jun 2027</div>
+      <h1 class="c-title">The whole calendar, <em>one screen</em>.</h1>
+      <p class="c-sub">K-pop comebacks, world tours, fan meetings, festivals, awards and K-culture expos across <b>Korea, Japan, Asia-Pacific, the Americas and Europe</b> — <b id="cTotal">159</b> dated entries, each with a source. Pick a day in the month grid or scan the timeline.</p>
+
+      <div class="c-filters">
+        <div class="c-frow" data-group="region">
+          <span class="c-flabel">Region</span>
+          <button class="c-chip" data-region="all" aria-pressed="true">All Regions</button>
+          <button class="c-chip" data-region="kr" aria-pressed="false">Korea</button>
+          <button class="c-chip" data-region="na" aria-pressed="false">North America</button>
+          <button class="c-chip" data-region="eu" aria-pressed="false">Europe</button>
+          <button class="c-chip" data-region="asia" aria-pressed="false">Japan / Asia</button>
+          <button class="c-chip" data-region="gl" aria-pressed="false">Global / Online</button>
+        </div>
+        <div class="c-frow" data-group="cat">
+          <span class="c-flabel">Category</span>
+          <button class="c-chip" data-cat="all" aria-pressed="true">All Kinds</button>
+          <button class="c-chip" data-cat="tour" aria-pressed="false">Tour / Concert</button>
+          <button class="c-chip" data-cat="release" aria-pressed="false">Comeback / Release</button>
+          <button class="c-chip" data-cat="culture" aria-pressed="false">K-Culture / Expo</button>
+          <button class="c-chip" data-cat="award" aria-pressed="false">Awards / Festival</button>
+        </div>
+        <div class="c-frow">
+          <div class="c-viewtoggle" role="group" aria-label="View">
+            <button data-cview="month" aria-pressed="true">Month</button>
+            <button data-cview="list" aria-pressed="false">Timeline</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-body" id="cBody">
+        <div class="c-month">
+          <div class="c-mhead">
+            <h2 class="c-mtitle" id="cMonthLabel">December 2026<span id="cMonthCount"></span></h2>
+            <div class="c-mnav">
+              <button id="cPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button id="cNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="c-dow" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="c-grid" id="cGrid" role="grid" aria-label="Month calendar"></div>
+          <div class="c-legend">
+            <span><i class="c-dot tour"></i>Tour / Concert</span>
+            <span><i class="c-dot release"></i>Comeback</span>
+            <span><i class="i c-dot culture"></i>K-Culture</span>
+            <span><i class="c-dot award"></i>Awards / Festival</span>
+            <span>North America = 미주(중남미 포함) · Japan / Asia = 아시아·오세아니아</span>
+          </div>
+        </div>
+        <aside class="c-day" id="cDay">
+          <div class="c-dayk">Selected day</div>
+          <h3 class="c-daytitle" id="cDayTitle">—</h3>
+          <div class="c-daymeta" id="cDayMeta">날짜를 선택하면 그날의 일정이 나옵니다.</div>
+          <div id="cDayList"></div>
+        </aside>
+      </div>
+
+      <div id="cTimeline" hidden></div>
+
+      <div class="c-note">
+        <strong style="color:rgba(246,242,234,.8)">Sources.</strong>
+        Dates and venues were checked against each event's announcement as compiled by
+        <a href="https://kpopcal.com/korea-trip" target="_blank" rel="noopener">K-Pop Calendar</a> (kpopcal.com, month pages for Dec 2026 – Mar 2027),
+        <a href="https://weverse.io/weversezone/notice/40124" target="_blank" rel="noopener">Weverse notices</a>,
+        <a href="https://entbrief.com/music/golden-disc-awards-2027/" target="_blank" rel="noopener">Golden Disc Awards coverage</a>,
+        <a href="https://www.k-expo.org/overview" target="_blank" rel="noopener">Korea Expo</a>,
+        <a href="https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html" target="_blank" rel="noopener">K-Culture Insider's 2027 tour desk</a>
+        and the primary sources linked inside Issue #08. Schedules change: re-check the artist or promoter before booking travel.
+        Times are local to each city unless marked KST.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STORY DRAWER ============================ -->
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dHead">
+    <div class="drawer-sheet">
+      <button class="d-close" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div id="dContent"></div>
+    </div>
   </div>
+
+  <!-- ============================ EVENT MODAL ============================ -->
+  <div class="evm" id="evm" role="dialog" aria-modal="true" aria-labelledby="evmT">
+    <div class="evm-card" id="evmCard"></div>
+  </div>
+
+  <div class="v2-toast" id="v2toast"></div>
 
   <div class="toast" id="toast">클립보드에 복사되었어요!</div>
 
   <script>
+    const ISSUES = [{"num":"08","date":"2026-12-16","pdf":"K-POP-INC-DAILY-2026-12-16.pdf","kicker":"ISSUE #08 · COVER STORY · THE EXPORTED MACHINE","headline":"They Didn't Export the Songs. They Exported the Factory.","dek":"On Dec 13 an American trade paper wrote that K-pop's star-making machinery was \"eminently exportable.\" Two days later a Korean ministry published the other half of the receipt: a study of 201,288 foreign articles finding that the audience has moved from watching to eating, buying, travelling and studying. One document describes a product. The other describes what happens in the country that installs it.","metrics":[{"v":"₩3.67T","l":"HYBE Revenue · Jan–Sep"},{"v":"~75%","l":"Earned Outside Korea · H1"},{"v":"23","l":"India Audition Cities"}],"paras":["On Dec 13, HITS Daily Double published its year-end Near Truths column, and in the middle of a paragraph about Interscope Capitol it handed the Korean music industry the sentence it has spent a decade trying to earn. \"HYBE Chairman Bang Si-Hyuk and his team, it should be said, solidified their standing as a global force in 2026, proving that K-pop's star-making machinery was eminently exportable — as demonstrated by KATSEYE's 1b+ streams for 'Gabriela' and Latin lads Santos Bravos.\" HITS has covered the record business from Los Angeles since 1986, and its year-end review is a tour of the American majors' own year: Columbia's Ron Perry, Atlantic's Elliot Grainge, Interscope Capitol's John Janick, Republic's Monte Lipman. A Korean company appears in it not as a curiosity from a distant market but as one of the operators whose year is worth grading.","The receipts sit in the same paragraph. BTS finished 2026 at No. 8 on the US year-to-date album ranking with nearly 2 million units of activity — between Olivia Rodrigo at No. 3, Drake at No. 5 and Taylor Swift at No. 9 — and its record-shattering tour was produced by Live Nation rather than routed around it. But the export the column names is not the act. It is the process. KATSEYE, assembled through a global audition and built with Korean training and production practice, took \"Gabriela\" past a billion streams and, inside two years of debut, collected two nominations for the 68th Grammy Awards and a Billboard 200 No. 1 with August's EP WILD. Santos Bravos, a five-piece Latin boy band found the same way and debuted in October 2025, won its first award at the Spotify Podcast Awards in Mexico City in May. Neither group is Korean. Both are the product.","The company's own language caught up years ago. Bang told the Kwanhun Forum in March 2023 that K-pop needed a global entertainment company the way the semiconductor market has Samsung and the car market has Hyundai, and four months later, in a conversation with Janick, put the harder version: for K-pop to become truly mainstream it has to become \"just pop\", without the K. HYBE 2.0, announced in August 2024, turned that into structure — multi-home, multi-genre, with creative autonomy left to individual labels so that a group can be built out of a local market's own talent rather than exported into it. The results now show up on the income statement and on the map: ₩3.674 trillion in revenue through the third quarter, roughly three-quarters of first-half revenue earned outside Korea, and a second-quarter gap with Warner Music Group — the world's third-largest music company — narrowed by more than 30% in a single year. Japan runs through YX Labels with &TEAM and aoen, and a tender offer for KeyHolder, operator of SKE48 and holder of half of Nogizaka46's stake, is open until Jan 6. Latin America produced Santos Bravos. India is the next examination: HYBE India was set up last year, a girl-group audition opened in March, and by September in-person auditions had reached 23 cities.","Now set a government document beside the trade column, because the other half of this export is invisible from Los Angeles. On Dec 15 the Ministry of Culture, Sports and Tourism published a five-year study of how foreign media write about Korean culture, produced by running a large language model over 201,288 articles from 135 outlets in 26 countries between Jan 1, 2022 and Oct 10, 2026. The finding the ministry led with is not about volume. It is about what the coverage says people do next. Stories describing Korean pop culture's pull toward visiting Korea, buying Korean products, eating Korean food or learning Korean rose from 6.4 per 1,000 culture articles in 2022 to 12.3 in 2026 — roughly double in five years. Within that, coverage tied to travel to Korea grew 3.4-fold, from 2 to 6.8 per 1,000, the largest jump of any category, and coverage tied to buying Korean products went from 1.8 to 3.2. Across the period, animation and character IP coverage grew 7.7-fold, beauty 2.2-fold, tourism 1.9-fold, and a diversity index measuring how evenly coverage spreads across 18 cultural fields climbed from 73.8 to 82.1.","The vocabulary is doing the same work as the factory. Articles using \"K-\" outside K-pop and K-drama rose from 2.3% to 3.8% — K-zombie, K-comic, K-food — and \"K-everything\", a phrase that appeared 13 times in the four years from 2022 through 2025, appeared 42 times in 2026 alone, after CNN aired a documentary of that name with Daniel Dae Kim in May. K-pop itself still carries about a third of all annual culture coverage, and carried it even while BTS was entirely absent for military service: from December 2022 to June 2025, K-pop stories averaged 872 a month, above the 709 of the group's preceding active period. Of the 108,895 articles carrying a value judgment, 72.4% were positive, and that held through the Itaewon crowd crush and the December 2023 martial-law crisis — the ministry's point being that affection for the culture survived the news about the country. Squid Game remains the most-mentioned work of the five years with 8,626 mentions, ahead of KPop Demon Hunters at 3,648 and Parasite at 3,004.","The national variation is where the two documents finally meet. Each press corps imported the part of Korea it is equipped to consume: British outlets covered Korean art at 5.4 times the average, German outlets literature at 6.2 times, French outlets film at 4.7 times, Taiwanese outlets fashion at 2.4 times, Vietnamese outlets tourism at 4.2 times, Hong Kong outlets fashion at 4.1 times. That is what a successful export looks like at the receiving end — not one wave washing over everyone, but a menu each market orders from in its own language. Which is the case for calling this a machine rather than a hit. Hits are consumed where they land. A machine is installed, and then it produces locally: a Latin boy band's first trophy in Mexico City, a Japan-localised group on Kohaku, a girl-group audition running through 23 Indian cities, a world tour whose promoter is the biggest in the business rather than a foreign guest of it. The old question about Korean soft power was whether the world would listen. The new one is whether the world will run the equipment, and on what terms. Two things travel at different speeds: the method now crosses borders by itself, while the calendar does not. That is the subject of today's third dispatch — a 35-city tour with no Middle East and no India."],"ko":"🇰🇷 핵심 요약: 미국 음악산업지 히츠 데일리 더블(HITS Daily Double)이 13일(현지) 연말 결산 칼럼 '니어 트루스'에서 \"K-팝의 스타 제작 시스템은 탁월한 수출품이었다(K-pop's star-making machinery was eminently exportable)\"고 평가하며 방시혁 하이브 의장과 하이브를 글로벌 세력으로 꼽았습니다. 근거는 캣츠아이 '가브리엘라' 10억 회 이상 스트리밍과 라틴 보이그룹 산토스 브라보스, 방탄소년단의 미국 누적 앨범 8위(약 200만 유닛)입니다. 캣츠아이는 데뷔 2년 안에 제68회 그래미 2개 부문 후보·EP 'WILD'로 빌보드 200 1위, 산토스 브라보스는 지난해 10월 데뷔해 올해 5월 멕시코시티 스포티파이 팟캐스트 어워즈에서 첫 상을 받았습니다. 하이브는 2023년 관훈포럼(\"반도체에 삼성, 자동차에 현대가 있듯\")과 같은 해 8월 존 재닉과의 대담(\"K를 뗀 '그냥 팝'이 돼야\")으로 이 방향을 예고했고, 2024년 8월 '하이브 2.0'의 멀티 홈·멀티 장르 전략으로 제도화했습니다. 올해 3분기까지 누적 매출 3조 6,740억 원, 상반기 매출의 약 4분의 3이 해외, 2분기 워너뮤직그룹과의 매출 격차는 1년 새 30% 이상 축소입니다. 일본은 YX 레이블즈(앤팀·아오엔)와 키홀더 인수(공개매수 1월 6일까지), 라틴은 산토스 브라보스, 다음 시험대는 인도 — 하이브 인디아 설립 후 3월 시작한 걸그룹 오디션이 9월 23개 도시 대면 심사로 확대됐습니다. 같은 주 문체부가 낸 '2022~2026 케이-컬처 외신보도 분석'은 수출의 반대편을 보여줍니다. 2022년 1월~2026년 10월 26개국 135개 매체 기사 20만 1,288건을 LLM으로 분석한 결과, 한국 대중문화 관심이 방한 관광·제품 구매·한식·한국어 학습으로 이어졌다고 쓴 기사가 1,000건당 6.4건에서 12.3건으로 약 두 배 늘었습니다. 방한 관광 연계는 2건→6.8건(3.4배)으로 증가 폭이 가장 컸고, 제품 소비 연계는 1.8→3.2건입니다. 5년 새 애니메이션·캐릭터 IP 보도 비중 7.7배, 뷰티 2.2배, 관광 1.9배, 18개 분야 다양성 지수는 73.8→82.1점입니다. K-팝·K-드라마 외 'K-' 접두어 기사 비중은 2.3%→3.8%, 'K-에브리싱'은 2022~2025년 누적 13건에서 2026년 한 해 42건으로 늘었습니다(5월 CNN 다큐가 계기). K-팝은 연간 문화 보도량의 3분의 1을 차지하고, 방탄소년단 군 복무 공백기(2022년 12월~2025년 6월)에도 월평균 872건으로 직전 활동기(709건)보다 많았습니다. 가치 판단 기사 10만 8,895건 중 72.4%가 긍정적이었고, 최다 언급 작품은 '오징어 게임'(8,626건)·'케이팝 데몬 헌터스'(3,648건)·'기생충'(3,004건)입니다. 영국은 미술 5.4배, 독일은 문학 6.2배, 프랑스는 영화 4.7배, 대만은 패션 2.4배·관광 2.0배, 베트남은 관광 4.2배, 홍콩은 패션 4.1배로 각국이 자기 언어로 한국을 소비합니다. 결론은 이것입니다 — 히트는 도착한 곳에서 소비되지만, 기계는 설치된 뒤 현지에서 생산합니다. 다만 방법은 국경을 스스로 넘지만 '달력'은 넘지 않습니다. 그래서 오늘의 3면은 중동과 인도가 빠진 35개 도시 투어입니다.","links":[{"href":"https://www.hitsdailydouble.com/news/near-truths/near-truths-2026-in-review-revving-higher-2026-12-13","label":"HITS Daily Double — Near Truths ↗"},{"href":"https://www.newsis.com/view/NISX20261216_0003910540","label":"뉴시스 (하이브 조명) ↗"},{"href":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793743","label":"문체부 보도자료 (외신보도 분석) ↗"}],"meta":"PUBLISHED DEC 16, 2026\n              7 MIN READ","dispatches":["The Group That Tours While It Waits","A 35-City Tour With No Middle East and No India","December 2026 – June 2027 K-Pop & Korean Culture Calendar","Also on the Wire"]},{"num":"07","date":"2026-12-15","pdf":"K-POP-INC-DAILY-2026-12-15.pdf","kicker":"ISSUE #07 · COVER STORY · THE PERMIT","headline":"Seven Nights at the Stadium Japan Rations.","dek":"Japan National Stadium seats 67,750 and, under noise rules, hands out only so many concert nights a year. On Dec 14, BTS took seven of them for one tour — more than any act has held, and nearly twice the previous record of four. In a market where the calendar is the bottleneck, the number that matters is not how many fans you can draw. It is how many nights you are allowed to have.","metrics":[{"v":"7","l":"National Stadium Nights"},{"v":"770K","l":"Japan Attendance, Projected"},{"v":"95","l":"Shows · 35 Cities"}],"paras":["On Dec 14, BTS posted nine dates to Weverse and closed a year. Two nights at Sapporo Dome on March 27 and 28, 2027 — the group's first concert in Hokkaido since the 2017 WINGS Tour Japan Edition — then seven at MUFG Stadium, the Japan National Stadium, on April 8, 10, 11, 24, 25, 27 and 28. Doors 15:00, show 18:00 for six of them; the last, April 28, doors 13:00 and show 16:00. BIGHIT MUSIC's line was exact: no artist has played seven shows at that stadium on a single tour. The previous record was four — set by Arashi in 2010, matched by Mrs. GREEN APPLE this July. So the benchmark is not other K-pop acts. It is a 1999-debut boy band and a three-piece rock band: the two acts that define what a stadium act is in Japan.","The first number worth knowing is not the attendance. It is 67,750 — the permanent seats at the National Stadium, the main venue of the 2020 Olympics, which with temporary seating and a centre stage can hold up to 80,000. Under noise and neighbourhood regulation the stadium's concert calendar is rationed: only so many permits a year, in the middle of a city that has two Olympics in its history and a limited tolerance for the noise. That single constraint explains most of what happened in Japan this year. TWICE became the first foreign act to play the venue in April, three shows and 240,000 people. Stray Kids followed in August with two shows and 140,000. Both were events precisely because the room is hard to get. Seven nights is not a bigger version of that. It is a claim on a fixed annual pool — which means that for a fortnight next April, the largest stage in the world's second-largest music market belongs to one Korean group, in a calendar the stadium is not free to expand.","Then the arithmetic, which the company had ready. BIGHIT expects about 660,000 across the nine new shows; add the 110,000 from two Tokyo Dome nights in April and the tour's Japan total reaches roughly 770,000, the group's own record in the country. The wider ledger is already written. ARIRANG opened at Goyang Stadium on April 9, runs 35 cities and, by the label's own count, 95 shows — a handful of outlets published 97 — and closes in Tokyo on April 28. It passed ₩1 trillion in ticket revenue in November by Pollstar's tally, and finished 2026 as the highest-grossing tour on earth: $771.46 million, 3.82 million tickets, 62 reported shows, and the first Korean act to top both Billboard's and Pollstar's year-end touring charts. HYBE's stock rose more than 8% on the day. The market read the announcement as revenue, because it was.","What the announcement did not include was a price. Getting into these rooms is not a queue; it is a stack of memberships, and the first rung is an album. From Jan 7, Japanese fan-club members who bought the CD of ARIRANG can enter a lottery for the nine shows, with results Jan 29–Feb 1. The general Japanese fan-club lottery opens Jan 27; the mobile fan club runs Feb 10–15; Weverse's global ARMY membership takes entries Feb 15–18; Lawson Ticket's pre-request closes Feb 25–28, with results on Mar 4. Read the ladder again. The album is not merchandise attached to a tour. It is the access key. A fan who wants a seat in April is being asked, in December, to prove they bought the record — which is exactly what a market does when demand is guaranteed and the constraint is allocation.","Which is why the same morning's other Japan story belongs in the same paragraph. Yonhap's read on the year found the ledger pointing the opposite way underneath the peak: album exports to Japan up 12.0% in January–October to $78.9 million, and ARIRANG No. 1 on Billboard Japan's annual Hot Albums with 777,340 CD sales — and yet only four K-pop songs in the Hot 100 for the year, down from nine in 2023, six in 2024 and seven in 2025. One K-pop act on Kohaku Uta Gassen, NHK's year-end show, alongside HYBE's Japan-localised &TEAM. Korean acts played 254 concerts in Japan in the first half, 70.6% of the year before, drawing 2.15 million people, 82.4%; bookers describe a market where selling 2,000–3,000 seats has become hard work. The top has never been higher and the middle is thinning, and even the top has holes: the 35-city routing carries no Indian date, and Indian fans spent the announcement day asking for one.","That is a mature market seen from inside, and it changes what the record means. In the first decade of the Korean wave, soft power was measured by reach — how many countries had heard the song. In the second, it is measured by position: how much of the calendar, the canon and the premium tier an act can hold. Seven nights is not a popularity statistic but an allocation statistic, and what is being allocated is public infrastructure with a hard limit on it. A group that can take seven of the nights that stadium is permitted to give in a year is operating at a layer where the competitor is no longer another group. It is the calendar — and the only remaining benchmarks are a band that debuted in 1999 and a rock trio from 2013. The permit is the product. The 770,000 follows from it."],"ko":"🇰🇷 핵심 요약: 방탄소년단이 14일 위버스를 통해 월드투어 '아리랑'의 일본 추가 공연 9회를 발표했습니다. 2027년 3월 27~28일 삿포로 다이와하우스 프레미스트 돔(삿포로돔, 2017년 윙스 투어 이후 10년 만), 이어 4월 8·10·11·24·25·27·28일 도쿄 MUFG 스타디움(일본 국립경기장) 7회입니다. 단일 투어로 이 경기장에서 7회 공연하는 첫 아티스트이며, 종전 최다는 2010년 아라시와 올해 7월 미세스 그린 애플의 4회였습니다. 국립경기장은 상설 6만 7,750석(임시석·중앙 무대 설치 시 최대 8만 명) 규모로, 소음·주변 환경 규제 때문에 연간 공연 허가 횟수가 제한됩니다. 올해 4월 트와이스가 해외 아티스트 최초로 3회·24만 명, 8월 스트레이 키즈가 2회·14만 명을 동원했습니다. 빅히트뮤직은 추가 9회에 약 66만 명, 4월 도쿄돔 2회 11만 명을 더해 일본 누적 약 77만 명을 전망했습니다(자체 최다). 투어는 4월 9일 고양종합운동장에서 시작해 35개 도시·95회(일부 매체는 97회로 보도)로 2027년 4월 28일 도쿄에서 끝나며, 11월 기준 티켓 매출 1조 원을 넘었습니다. 폴스타 기준 7억 7,146만 달러·382만 장·62회로 빌보드와 폴스타 연말 투어 차트 1위(한국 가수 최초)이고, 발표 당일 하이브 주가는 8%대 급등했습니다. 관건은 '들어가는 방법'입니다. 가격은 아직 공개되지 않았고, 1월 7일부터 일본 팬클럽 회원 중 '아리랑' CD 구매자를 대상으로 한 추첨이 시작됩니다(결과 1/29~2/1). 이후 일본 팬클럽(1/27), 모바일 팬클럽(2/10~15), 위버스 글로벌 아미(2/15~18), 로손 티켓(2/25~28), 결과 3/4로 이어집니다. 앨범이 곧 입장권인 구조입니다. 같은 날 연합뉴스가 짚은 반대쪽 숫자도 함께 봐야 합니다 — 대일 음반 수출은 1~10월 7,893만 달러로 12.0% 늘고 '아리랑'이 빌보드 재팬 연간 핫 앨범 1위(77만 7,340장)인데, 핫 100에 든 K-POP 곡은 4곡으로 2023년 9곡·2024년 6곡·2025년 7곡에서 줄었고 홍백가합전 K-POP 가수는 아일릿 한 팀입니다. 상반기 한국 가수 일본 공연은 254회(전년 동기 70.6%), 관객 214만 9,737명(82.4%)입니다. 정상은 사상 최고, 중간층은 얇아지는 시장입니다.","links":[{"href":"https://prtimes.jp/main/html/rd/p/000000767.000045862.html","label":"HYBE Japan 공식 발표 (PR TIMES) ↗"},{"href":"https://www.yna.co.kr/view/AKR20261214015000005","label":"연합뉴스 (국립경기장 7회) ↗"},{"href":"https://www.koreajoongangdaily.com/entertainment/bts-adds-nine-japan-concerts-to-wrap-up-arirang-world-tour/13020765","label":"Korea JoongAng Daily ↗"}],"meta":"PUBLISHED DEC 15, 2026\n              6 MIN READ"},{"num":"06","date":"2026-12-14","pdf":"K-POP-INC-DAILY-2026-12-14.pdf","kicker":"ISSUE #06 · COVER STORY · YEAR TWENTY","headline":"Nine Years to the Day, the Dome Filled Again.","dek":"On Dec 13, 2017, BIGBANG closed a Tokyo Dome run and told the room they would meet again. On Dec 13, 2026 — twenty years after their debut, as a trio, with no Korean label behind the name — they walked back onto the same stage for the first of three nights. Japan is where K-pop's soft power was first deposited abroad. Two decades on, it is still paying out.","metrics":[{"v":"20","l":"Years Since Debut"},{"v":"10","l":"Japan Dome Nights"},{"v":"$61.4M","l":"Boxscore, 8 Shows"}],"paras":["Tokyo Dome, Sunday, Dec 13. Doors at 15:00, show at 17:00 JST; the lights went down at 17:10 and came up again around 20:10 — three hours and 31 songs. The house was full, roughly the dome's 55,000 concert capacity. Daesung took the microphone early and noted that nine years ago to the day, on that same stage, they had promised to meet again. The phrase fans kept posting afterwards was \"welcome home.\" The last time BIGBANG played Tokyo Dome was Dec 13, 2017 — the closing night of the Last Dance run, the tour they played before the members' military service, and the last time all five of them stood on that stage.","The set was a career, not a comeback single. Fantastic Baby, Hands Up, Tonight, Blue, Loser, If You, Bad Boy, Bae Bae, Haru Haru, Lies — then a solo block each: Daesung's Universe and Wings, Taeyang's Bad and Ringa Linga and Live Fast Die Slow, G-Dragon's Power, Crayon, Crooked — then Bang Bang Bang, Stupid Liar, Sober, We Like 2 Party and Home Sweet Home. What matters is the encore. It opened with My Heaven, then Koe wo Kikasete, then Gara Gara Go!! — Japanese-language songs from 2009, performed by a Korean group for a Japanese audience that has been singing them for seventeen years — and closed on Still Life, the 2022 single recorded with T.O.P., whose voice is still in the track. Nobody in that room needed a translation, and nobody needed the hits re-explained. Japan is not a market these songs are sold into. It is a second home market, with its own discography, its own decade of hits, and its own idea of what the group is.","Then the structure behind it. Last Dance was a farewell to a five-member group; since then Seungri retired from the industry in March 2019 over the Burning Sun scandal, and T.O.P ended his YG contract in 2022 and confirmed in May 2023 that he had withdrawn from the group. What tours now is G-Dragon, Taeyang and Daesung — three solo careers at three different companies (The Black Label, R&D, Galaxy Corporation), with no Korean label managing the name at all; YG's artist profile for the group disappeared in January 2024. G-Dragon described the mechanics in August: \"Because it was our 20th anniversary, we had been working on the lineup internally for about one or two years, but the companies became different... we had to pass it back to each company and gather feedback, so it took a long time.\" A group with no company, then, is running the largest tour of its career — a world tour that opened at Goyang Stadium in August and runs to Los Angeles in March 2027, with ten dome nights in Japan: Osaka's three (150,000 people), Nagoya's two (90,000), Tokyo's three, and Fukuoka's two on Dec 26–27.","The arithmetic is where the nostalgia argument dies. Billboard's year-end Boxscore ranks BIGBANG seventh among K-pop tours of 2026 — $61.4 million and 306,000 tickets across eight reported shows, for the Oct 2025–Sep 2026 window. That is $7.7 million a show and about 38,000 a night, against TOMORROW X TOGETHER's $53 million over 20 shows and ENHYPEN's $41.3 million over 21. G-Dragon's own Übermensch tour sits third on the same list, at $33.8 million over nine shows: the family business is on the chart twice. Nor is the market infinitely deep. YG released held-back equipment seats on Dec 12, sold same-day S seats at ¥24,000 in cash at Gate 33 before Monday's show, closed the official face-value resale window the night before — and by the morning of night two the secondary market had more S seats offered than wanted. Ten dome nights, not fifteen. That is what a mature run looks like from the inside: demand deep enough to fill the room three times, thin enough that the last percent of seats needs a same-day counter. Twenty years buys you a dome. It does not buy you a sell-out that never has to be managed. What cannot be bought is the language. A Japanese crowd can carry an encore in Japanese because the group spent two decades releasing records in it, and the dome fills in year twenty because those records became the audience's own. Soft power is not a wave that breaks on a foreign shore; it is a deposit that pays out on a twenty-year schedule — and this month, in Tokyo, it paid."],"ko":"🇰🇷 핵심 요약: 13일(일) 도쿄돔에서 열린 빅뱅(지드래곤·태양·대성)의 20주년 월드투어 'XX : COSMOS' 일본 공연 첫날은 17시 10분 시작해 약 20시 10분 끝났습니다. 3시간, 31곡, 5만 5천석 규모의 만원 관중이었습니다. 대성은 무대에서 \"9년 전 오늘, 이 자리에서 또 만나자고 했다\"는 취지의 이야기를 꺼냈고, 공연 후 팬들이 가장 많이 남긴 말은 '돌아와 줘서 고마워(おかえり)'였습니다. 빅뱅이 도쿄돔에 선 것은 2017년 12월 13일 'LAST DANCE' 투어 마지막 날 이후 정확히 9년 만입니다. 앙코르는 일본어곡이었습니다 — 2009년 'My Heaven', '목소리를 들려줘(声をきかせて)', '가라가라 GO!!'에 이어 2022년 'Still Life'. 일본은 한국 노래를 수출하는 시장이 아니라 자국어 레퍼토리를 가진 '두 번째 고향 시장'이라는 뜻입니다. 구조도 달라졌습니다. 승리는 2019년 은퇴했고 탑은 2023년 탈퇴를 확인했으며, 세 멤버는 각각 다른 회사(더블랙레이블·R&D·갤럭시코퍼레이션)에 속해 그룹을 관리하는 국내 소속사가 없습니다. 그런데도 빌보드 연말 박스스코어 K-POP 투어 7위 — 8회 공연 61,400만 달러·30만 6천 장, 회당 770만 달러입니다. 도쿄돔 사흘은 장비석 해제분(12일)과 당일권(S석 2만 4천 엔·현금, 33번 게이트)으로 마지막 좌석을 채웠고, 2일차 아침 재판매 시장에는 파는 사람이 더 많았습니다. 20년이 만든 것은 '매진'이 아니라 '관리 가능한 매진'입니다.","links":[{"href":"https://ygex.jp/en/bigbang/20th-anniv/","label":"BIGBANG 20th Official (YGEX) ↗"},{"href":"https://www.billboard.com/lists/top-10-k-pop-tours-2026/","label":"Billboard Boxscore (No.7 · $61.4M) ↗"},{"href":"https://metropolisjapan.com/events/bigbang-tokyo-dome-2026/","label":"Metropolis Japan (Tokyo dates) ↗"}],"meta":"PUBLISHED DEC 14, 2026\n              6 MIN READ"},{"num":"05","date":"2026-12-13","pdf":"K-POP-INC-DAILY-2026-12-13.pdf","kicker":"ISSUE #05 · COVER STORY · THE PODIUM","headline":"A K-Pop Group Took the UN Podium. It Didn't Talk About Korea.","dek":"On Dec 11, TOMORROW X TOGETHER opened UNICEF's 80th-anniversary ceremony in the General Assembly Hall: five minutes of English, about 800 people in the room, and a warning that child mortality may rise again as aid budgets are cut. Eight years after BTS became the first K-pop act to speak there, the invitation has changed shape — the artist arrives not as a guest asking to be heard, but as a partner with a campaign, a grant, and a message the institution needed.","metrics":[{"v":"80","l":"UNICEF Years"},{"v":"~800","l":"In the Hall"},{"v":"$1.4M","l":"Label Grant"}],"paras":["Just after 10 a.m. on Dec 11, a child MC introduced the next speakers at the United Nations General Assembly Hall and the room broke into cheers and applause. Phones went up. The five members of TOMORROW X TOGETHER — Soobin, Yeonjun, Beomgyu, Taehyun and Hueningkai — walked to the podium and, in English, opened UNICEF80: Choose a Future for Children, the ceremony marking 80 years since the 1946 General Assembly resolution that created the agency. About 800 people were in the hall: General Assembly President Khalilur Rahman, government and UN officials, UNICEF goodwill ambassadors, and children. The group was not there as Korea's representatives. It was there as UNICEF's global partner for child and adolescent mental health.","Soobin began with 1946 — \"world leaders chose to come together to protect children. Simply because they were children\" — then turned to the present. \"Much of that progress is at risk,\" he said. \"From funding cuts to the growing pressures young people face in their everyday lives, child mortality may go up, breaking the decades-long trend.\" The argument was institutional rather than sentimental: children are not the beneficiaries of adult decisions but participants in them, already \"creating, connecting, challenging ideas,\" and they \"need the adults in the room to listen, and, importantly, to act.\" Yeonjun took the second half — first to the young people in the hall, \"Your voices matter, your ideas matter, and your feelings matter,\" then to the adults: \"We know there are times when life can feel overwhelming, and we have learned that opening up and sharing how we feel can give us comfort and strength.\" The line the Korean press carried was the plainest one: \"Asking for help is a sign of strength, not weakness.\" He closed by asking the room, plainly, to invest in children.","There is machinery behind the appearance, which is what separates it from a celebrity visit. TXT became UNICEF's partner for youth mental health in September 2025; the Together for Tomorrow campaign followed about seven months later, built to lower the stigma around adolescent mental health and push young people toward help. BIGHIT MUSIC, the group's label, pledged a $1.4 million grant to UNICEF's global mental-health programmes. So a Korean agency is underwriting part of a UN agency's core work at the exact moment that agency is warning the room about cuts — and a pop group is the delivery vehicle for the message. The catalog fits, which matters: TXT have sold adolescence as their subject since their 2019 debut, so the campaign does not read as a borrowed cause. Their most recent release, PERFECT STORM, was No. 19 on the Billboard 200 this week after debuting at No. 3.","Put it beside Sept 24, 2018, when BTS became the first K-pop act to address the UN, at the launch of Generation Unlimited, on the back of the Love Myself campaign they had started with UNICEF the previous November. That speech was autobiographical — a 24-year-old from Ilsan describing what it felt like to lose his own name and telling the room to \"speak yourself\" — and its force came from an idol speaking as a young person rather than for a country. Eight years later the assignment is harder and much less flattering: explain a funding shortfall, name a mortality trend, hand over a cheque. That is what soft power looks like when it matures. The first stage is being invited; the second is being needed, and being able to say in the room that the thing you care about is underfunded. A year in which Billboard ranked BTS's tour the biggest of 2026 at $586.3 million buys attention. A $1.4 million grant, delivered in the right room on the right morning, buys standing — and standing is the only part of this that cannot be bought with a fandom alone."],"ko":"🇰🇷 핵심 요약: 11일(현지시간) 미국 뉴욕 유엔본부 총회장에서 열린 유니세프 창립 80주년 기념식 'UNICEF80: Choose a Future for Children'에서 투모로우바이투게더(수빈·연준·범규·태현·휴닝카이)가 영어로 약 5분간 개회 연설을 했습니다. 유엔총회 의장 칼릴루르 라만을 비롯해 각국 정부·유엔 관계자, 유니세프 친선대사, 청소년 등 800여 명이 참석한 자리였고, 이들은 '한국의 대표'가 아니라 유니세프의 아동·청소년 마음건강 글로벌 파트너 자격으로 무대에 섰습니다. 수빈은 1946년 총회 결의로 시작된 80년의 성과가 \"지원 삭감과 청소년이 겪는 일상의 압박\"으로 위협받고 있다며 \"아동 사망률이 다시 높아질 수 있다\"고 경고했고, 연준은 \"도움을 요청하는 것은 나약함이 아니라 용기\"라며 어른들에게 \"아이들의 목소리를 듣고 투자해 달라\"고 요청했습니다. 이 자리가 사진 한 장이 아닌 이유는 뒤의 구조입니다. TXT는 2025년 9월 유니세프 마음건강 파트너가 됐고, 약 7개월 뒤 '투게더 포 투모로우' 캠페인이 시작됐으며, 소속사 빅히트뮤직이 유니세프 마음건강 사업에 140만 달러를 기부하기로 약속했습니다. 2018년 9월 24일 방탄소년단이 처음 유엔 연단에 서 '내 이야기를 들어 달라'고 했던 것과 비교하면, 8년 만에 과제가 바뀐 셈입니다 — 초대받는 것이 1단계라면, 필요한 존재가 되는 것이 2단계입니다.","links":[{"href":"https://www.billboard.com/music/music-news/txt-speech-united-nations-unicef-80th-anniversary-event-1236404158/","label":"Billboard (UN speech · $1.4M) ↗"},{"href":"https://www.koreajoongangdaily.com/entertainment/tomorrow-x-together-urges-world-leaders-to-take-action-for-children-in-speech-at-united-nations/13019609","label":"Korea JoongAng Daily ↗"},{"href":"https://en.yna.co.kr/view/AKR20261212005000072","label":"연합뉴스 (현장·발언) ↗"}],"meta":"PUBLISHED DEC 13, 2026\n              5 MIN READ"},{"num":"04","date":"2026-12-12","pdf":"K-POP-INC-DAILY-2026-12-12.pdf","kicker":"ISSUE #04 · COVER STORY · WHO OWNS THE SONG","headline":"IU Erased 33 Million Followers. The Tour Route Is the Announcement.","dek":"On Dec 11 the archive of @dlwlrma went blank — posts, profile photo, following list, and a bio that now reads \"Unknown Person\" — one day after she told fans a sixth full-length album arrives in 2027. What she kept says more: 19 shows in 10 cities that open at Bangkok's Rajamangala National Stadium, make her the first Korean female soloist to headline Tokyo Dome alone, and never cross to North America.","metrics":[{"v":"33.36M","l":"Followers Erased"},{"v":"19 / 10","l":"Shows / Cities"},{"v":"55,000","l":"Tokyo Dome Seats"}],"paras":["Sometime before 8 a.m. Seoul time on Dec 11, IU's Instagram went empty. Every post on an account with 33.36 million followers was gone, along with the profile photo; the following list sat at zero; the bio held two words, Unknown Person. Her X, YouTube and TikTok accounts were left exactly as they were. Neither IU nor her agency, EDAM Entertainment, has explained the change — every outlet that covered it labelled the album-promotion theory as speculation, and fans read a further hint into the first letters of a message she had left them on Dec 9, which are said to spell out \"let's archive.\"","What is not speculation: the day before the wipe, in a video for Melon's year-end campaign, IU said her new full-length album would arrive \"soon in 2027.\" It would be her sixth, and her first since LILAC in March 2021. It was supposed to come out this year, alongside a September concert at Goyang Stadium, until a worsening of her patulous Eustachian tube condition in July pushed both; a pre-release single landed in September instead. So the wipe is not a stunt about reach. It is a performer deciding that the archive of her audience is the one thing she can afford to delete.","Here is what she kept. The 2027 IU World Tour runs 19 shows across 10 cities, Asia and Australia only: Bangkok's Rajamangala National Stadium on Jan 16–17, then Bulacan (Jan 30–31), Kaohsiung (Feb 13–14), Sydney (Feb 27), Singapore (Mar 6–7), Kuala Lumpur (Mar 27–28), Tokyo Dome on Apr 7–8, Taipei Dome (Apr 17–18), Hong Kong (Apr 24–25) and Jakarta International Stadium (May 8–9). Rain was the first Korean solo artist to headline Tokyo Dome, in 2007; KARA were the first girl group, in 2013; IU is the first Korean female soloist to do it under her own name. No North American dates are listed. No Korean dates either — she has said those, including the finale, come in the fall.","Put that beside 2024, when her H.E.R. tour played US arenas and closed with two nights at Seoul World Cup Stadium, and the shape of the export has moved. The West is now a distribution channel; Asia is the room. Bangkok, Taipei and Jakarta are where a Korean soloist can fill forty-odd thousand seats on a Saturday without an English-language single, and Tokyo Dome still functions as the credential that converts a regional tour into a domestic headline. That is soft power measured the only way it can be measured honestly — not in mentions, but in the routing: which cities will sell, on which nights, for whom. And the wipe is the same argument in miniature. A follower count is rented from a platform that can show it to you and take it away; a dome date is a contract. One of those she had 33 million of, and threw away to make you look at the other."],"ko":"🇰🇷 핵심 요약: 11일 아이유의 인스타그램(팔로워 3,336만)에서 게시물·프로필 사진·팔로우 목록이 모두 사라지고 소개글만 'Unknown Person'으로 남았습니다. X·유튜브·틱톡은 그대로 둔 '인스타만의 리셋'이었고, 소속사 이담엔터테인먼트는 별도 입장을 내지 않았습니다. 하루 전 멜론 연말 캠페인에서 \"2027년 곧 나올 정규 6집\"을 예고한 직후라 컴백 준비라는 관측이 나왔지만 확인된 것은 아닙니다. 확실한 것은 투어입니다. 2027 월드투어는 1월 16~17일 방콕 라자망갈라 국립경기장에서 시작해 불라칸·가오슝·시드니·싱가포르·쿠알라룸푸르·도쿄돔(4/7~8)·타이베이돔·홍콩·자카르타까지 10개 도시 19회, 북미 일정은 없습니다. 한국 여성 솔로 가수 최초의 도쿄돔 단독 공연이 이 노선의 이정표이고, 2024년 H.E.R. 투어가 미국 아레나를 돌고 서울월드컵경기장에서 끝났던 것과 비교하면 '수출 지도'가 바뀐 것이 오늘의 진짜 뉴스입니다.","links":[{"href":"https://en.koreaportal.com/articles/55046/20261211/iu-instagram-deleted-unknown-person-bio-2027-album.htm","label":"Korea Portal (wipe · tour) ↗"},{"href":"https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome","label":"Korea Times (Tokyo Dome) ↗"}],"meta":"PUBLISHED DEC 12, 2026\n              5 MIN READ"},{"num":"03","date":"2026-12-11","pdf":"K-POP-INC-DAILY-2026-12-11.pdf","kicker":"ISSUE #03 · COVER STORY · FANDOM & INDUSTRY","headline":"Who Owns NewJeans? The Label Kept the Name. The Members Kept the Audience.","dek":"The group returns in the first half of 2027 as a duo — Haerin and Hyein on an EP cut from song camps in Copenhagen, London and Los Angeles. Minji acts, Hanni goes solo, Danielle is out, and the New York Times reports the other two spent a year asking to be let in.","metrics":[{"v":"2","l":"Members on the EP"},{"v":"3 yrs","l":"Since 'Supernatural'"},{"v":"₩33.1B","l":"Damages Sought"}],"paras":["On Dec 8, through Weverse, ADOR announced what a two-year contract war had finally produced: Haerin and Hyein will return with a new NewJeans album in the first half of 2027 — the group's first release since Supernatural in June 2024. Minji moves into acting. Hanni continues as a solo singer. All four remaining members, the notice said, leave \"open the possibility of future activities together as NewJeans.\"","On Dec 10, OSEN reported the shape of it: an EP of about five tracks, sourced at three overseas song camps — Copenhagen, London and Los Angeles — with both members in the room from pre-production rather than handed finished songs. Danielle, the fifth member, had her contract terminated in late December 2025; ADOR's suit against her, former CEO Min Hee-jin and Danielle's mother seeks roughly ₩33.1 billion and was at its eighth hearing on Dec 10, where the agency argued that producers are replaceable, citing aespa's run after Lee Soo-man's departure.","The same week, the New York Times reported that people close to Minji and Hanni said both had spent the past year repeatedly asking ADOR to be included in NewJeans' music and promotions; the reason they are not on the record has not been confirmed, and HYBE declined to comment beyond its statement. Human rights lawyer Kim Doo-na told the Times the case \"shows that even famous K-pop artists are in a vulnerable position when dealing with their agency.\" Fans answered with a hashtag campaign, NewJeans is five, and the industry answered with silence — which is itself the story.","Because the fight was never about songs. A label's balance sheet carries a group name as an asset; a fandom carries five people. Both were true at once, and what shipped this week is the template for settling it: keep the trademark, split the careers, leave the reunion as an option. That is efficient, and it is the least soft thing in soft power — the part of K-pop that travels furthest, a fandom that will stream, fly and defend, attaches to people rather than to a company, and people can be reassembled, subtracted, or put on a different stage."],"ko":"🇰🇷 핵심 요약: 어도어가 8일 위버스로 뉴진스의 새 앨범(2027년 상반기)에 해린·혜인만 참여하고, 민지는 연기·하니는 솔로로 간다고 알렸습니다. 10일 OSEN은 신보가 약 5곡짜리 EP이며 코펜하겐·런던·LA 송캠프에서 곡을 모았다고 보도했습니다. 같은 주 뉴욕타임스는 민지·하니가 1년간 팀 활동 참여를 거듭 요청했다는 측근 증언을 전했고, 팬덤은 '뉴진스는 다섯' 해시태그로 반응했습니다. 이름은 회사에, 관객은 사람에게 남는 구조 — 은석 님 책의 '팬덤은 경제이자 정치 행위자'라는 장과 정면으로 맞닿은 사건입니다.","links":[{"href":"https://en.yna.co.kr/view/AEN20261208005651315","label":"Yonhap 원문 ↗"},{"href":"https://biz.chosun.com/en/en-entertainment/2026/12/10/Y3XXQN4VU5GFXLBZABS5E5IXHM/","label":"OSEN (EP · 송캠프) ↗"}],"meta":"PUBLISHED DEC 11, 2026\n              4 MIN READ"},{"num":"02","date":"2026-12-10","pdf":"K-POP-INC-DAILY-2026-12-10.pdf","kicker":"ISSUE #02 · COVER STORY · CULTURE & POLICY","headline":"K-Pop's Real Export Was Never the Album. It's the Alphabet.","dek":"3,133 schools in 52 countries now teach Korean — 356 more than last year. The ministry credits K-pop; the numbers show what a hit song becomes once a country builds institutions behind it.","metrics":[{"v":"3,133","l":"Schools Abroad"},{"v":"52","l":"Countries"},{"v":"257K","l":"Students (+9%)"}],"paras":["Korea's Education Ministry reported Wednesday that 3,133 elementary, middle and high schools in 52 countries taught Korean this year — 356 more than last year (+12.8%) — with the number of students learning the language abroad also rising about 9% to more than 257,000.","The curve is the story. It took 14 years for overseas schools with Korean classes to reach 1,000, only 10 more to double to 2,000, and just three years to pass 3,000. And adoption is no longer optional enrichment — it is being written into national systems: Sri Lanka added Korean to its GCE A-Level subject list (214 → 295 schools), Vietnam now accepts TOPIK scores in place of the foreign-language elective on its national high school exam, and Brazil's education ministry added Korean to its free MEC Idiomas platform as its third language after English and Spanish. The ministry credits interest in Korean pop culture, and targets 70 countries by 2030.","This is the layer the soft power conversation keeps underselling. A hit song buys attention; a national curriculum builds a constituency that outlives the fandom — teachers, textbooks, exam credits, and students who go on to read, watch and buy in Korean for the next forty years. Attention decays. Timetables don't. K-pop opened the door; the alphabet is what stays in the room."],"ko":"🇰🇷 핵심 요약: 교육부가 9일 “해외 52개국 3,133개 초·중·고에서 한국어 수업이 열린다(전년 대비 356개↑, 12.8%)”고 발표했습니다. 1,000개까지 14년, 2,000개까지 10년, 3,000개 돌파는 3년 — 확산이 임계점을 넘으면 빨라진다는 걸 보여주는 숫자입니다. 스리랑카·베트남·브라질처럼 입시·국가 교육 과정에 들어간 사례까지, 은석 님 책의 ‘문화 확산이 제도로 굳어진다’는 논지와 맞닿은 오늘의 커버입니다.","links":[{"href":"https://www.koreajoongangdaily.com/korea/over-3000-schools-in-52-countries-now-teach-korean/13014332","label":"Korea JoongAng Daily 원문 ↗"}],"meta":"PUBLISHED DEC 10, 2026\n              4 MIN READ"},{"num":"01","date":"2026-12-09","pdf":"K-POP-INC-DAILY-2026-12-09.pdf","kicker":"ISSUE #01 · COVER STORY · TOURING & ECONOMY","headline":"Why a $586M K-Pop Tour Is Really a Geopolitical Case Study","dek":"Billboard's 2026 Boxscore and Bandsintown data prove K-pop stadiums are no longer just concerts—they are cross-border soft power engines.","metrics":[{"v":"$586.3M","l":"BTS Boxscore #1"},{"v":"+210%","l":"2026 K-Pop Clicks"},{"v":"997 mi","l":"Avg. Fan Travel"}],"paras":["Billboard's 2026 year-end Boxscore charts just delivered a watershed number: BTS's ARIRANG World Tour grossed $586.3 million in the tracking year alone (and $777.4M across 65 shows so far), making it the #1 tour globally ahead of every Western pop act.","On the same day, Bandsintown's 2026 High Notes report revealed that K-pop ticket clicks surged 210% year-over-year, with international concertgoers traveling an average of 997 miles. When millions of fans cross borders for a Korean-language cultural event, it validates Joseph Nye's soft power thesis at industrial scale: culture becomes tourism, city branding, and diplomatic gravity."],"ko":"🇰🇷 핵심 요약: BTS 'ARIRANG' 월드투어가 2026년 빌보드 연말 투어 1위($586.3M)를 기록했고, 올해 K-POP 티켓 클릭이 210% 급증했습니다. 은석 님 책의 핵심 논지(\"콘서트가 관광과 국가 브랜딩을 견인한다\")를 그대로 증명하는 오늘 자 커버 스토리입니다.","links":[{"href":"https://www.billboard.com/pro/bts-year-end-boxscore-charts-record-breaking-tour/","label":"Billboard 원문 ↗"}],"meta":"PUBLISHED DEC 09, 2026\n              3 MIN READ"}];
+    const EVENTS = [{"d":"2026-12-01","e":"2026-12-31","t":"BTS THE CITY — SINGAPORE","c":"Singapore","cy":"SG","r":"asia","k":"culture","n":"투어가 도시를 바꾼 사례 — 위버스 고 스탬프 랠리 14개 미션, 주얼창이 아미 '마당'(12/22~24), 경기장 지붕 조명, 가든스 바이 더 베이 라이트쇼","s":"https://weverse.io/bts/notice/40721"},{"d":"2026-12-11","e":"2027-01-31","t":"Seoul Winter Festa 'Fantasia Seoul' + 서울빛초롱축제","c":"Seoul","cy":"KR","r":"kr","k":"culture","n":"광화문·청계천·서울광장·DDP·뚝섬한강공원. 청계천 등축제는 매일 18:00~23:00, 무료","s":"https://kpopcal.com/event/2026-12-11-2026-seoul-winter-festa"},{"d":"2026-12-17","e":"","t":"Stray Kids 'SKZ-REPLAY 2026 Pt.2' 발매","c":"Seoul / Global","cy":"KR","r":"kr","k":"release","n":"21곡, 타이틀 'Irreplaceable' · 14:00 KST. 리노 첫 솔로 프로모션은 연말 시작","s":"https://www.mk.co.kr/en/musics/12235228"},{"d":"2026-12-17","e":"2026-12-22","t":"BTS 'ARIRANG' World Tour — Singapore","c":"National Stadium, Singapore","cy":"SG","r":"asia","k":"tour","n":"12/17·19·20·22 4회, 19:00 SGT. 일본·한국 밖 아시아 최장 체류","s":"https://kpopcal.com/event/2026-12-17-bts-arirang-world-tour-singapore"},{"d":"2026-12-18","e":"","t":"2026 KBS 가요대축제 'PLAYVERSE'","c":"KBS Arena, Seoul","cy":"KR","r":"kr","k":"award","n":"19:00 KST KBS2 생중계 · 28팀(김재중·CL·마마무·TXT·NMIXX·A2O 3팀). MC 추영우·방지민","s":"https://kpopcal.com/event/2026-12-18-2026-kbs-gayo-daechukje-global-festival"},{"d":"2026-12-23","e":"2027-02-13","t":"Korea Grand Sale 2027","c":"전국","cy":"KR","r":"kr","k":"culture","n":"외국인 방문객 대상 53일 쇼핑·숙박·체험 프로모션","s":"https://kpopcal.com/event/2026-12-23-korea-grand-sale-2027"},{"d":"2026-12-23","e":"2026-12-27","t":"ILLIT LIVE 'PRESS START❤' ENCORE in JAPAN","c":"LaLa arena TOKYO-BAY, Chiba","cy":"JP","r":"asia","k":"tour","n":"4회 공연 · ¥15,000 지정석 / ¥26,000 VIP(사운드체크 포함)","s":"https://www.kpopcal.com/ko/calendar/2026/12"},{"d":"2026-12-24","e":"2026-12-25","t":"2026 SBS 가요대전 (30주년)","c":"KINTEX Hall 1, Goyang","cy":"KR","r":"kr","k":"award","n":"30년 만의 첫 이틀 개최 · 44팀. 24일 보아·유노윤호·NCT127·TXT·IVE·NMIXX, 25일 샤이니·CL·스트레이키즈·ATEEZ·ITZY","s":"https://kpopcal.com/event/2026-12-24-2026-sbs-gayo-daejeon-winter"},{"d":"2026-12-24","e":"2026-12-27","t":"THE BOYZ 'ZENERATION Ⅲ'","c":"KSPO Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"세븐에이트 레코즈 이적 후 첫 완전체 공연 (9인)","s":"https://kpopcal.com/event/2026-12-24-the-boyz-solo-concert-zeneration-iii"},{"d":"2026-12-24","e":"2026-12-27","t":"Seoul Illustration Fair V.22","c":"COEX Hall C, Seoul","cy":"KR","r":"kr","k":"culture","n":"10:00~18:00 · 성인 ₩15,000 / 청소년 ₩9,000","s":"https://kpopcal.com/event/2026-12-24-seoul-illustration-fair-v-22"},{"d":"2026-12-26","e":"2026-12-27","t":"BIGBANG 'XX : COSMOS' — Fukuoka (Japan finale)","c":"Mizuho PayPay Dome, Fukuoka","cy":"JP","r":"asia","k":"tour","n":"일본 10회 돔 공연의 마지막 이틀","s":"https://www.kpopcal.com/ko/calendar/2026/12"},{"d":"2026-12-30","e":"","t":"영화 '신병: 귀신 들린 군 병원' 개봉","c":"전국 극장","cy":"KR","r":"kr","k":"culture","n":"드라마 '신병' 극장판 — 트와이스 정연 출연","s":"https://kpopcal.com/event/2026-12-30-sinbyeong-the-movie-haunted-military-hospital-new-recruit"},{"d":"2026-12-31","e":"","t":"2026 MBC 가요대제전 'SHOUT OUT'","c":"MBC, Seoul","cy":"KR","r":"kr","k":"award","n":"20:50 KST · 민호·카리나·도훈 진행","s":"https://kpopcal.com/event/2026-12-31-2026-mbc-gayo-daejejeon"},{"d":"2026-12-31","e":"","t":"NHK 홍백가합전 — ILLIT · &TEAM 출연","c":"NHK, Tokyo","cy":"JP","r":"asia","k":"award","n":"일본 연말 최대 가요 프로그램, 한국 아티스트 2팀 무대","s":"https://www.kpopcal.com/ko/calendar/2026/12"},{"d":"2027-01-01","e":"2027-01-02","t":"Stray Kids 'RUN IT SEOUL SPECIAL'","c":"Gocheok Sky Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"2027 투어의 시작 — 서울 2회","s":"https://kpopcal.com/event/2027-01-01-stray-kids-run-it-seoul-special-gocheok-sky-dome"},{"d":"2027-01-02","e":"2027-01-03","t":"MAMAMOO '4WARD' Finale","c":"Ticketlink Live Arena, Seoul","cy":"KR","r":"kr","k":"tour","n":"18개국을 돈 월드투어의 앙코르 피날레","s":"https://kpopcal.com/event/2027-01-02-mamamoo-4ward-world-tour-seoul-encore-finale"},{"d":"2027-01-04","e":"","t":"IU 정규 6집 'Unknown Person'","c":"Global","cy":"KR","r":"kr","k":"release","n":"18:00 KST · 'LILAC' 이후 첫 정규. 같은 날 투어 포스터 공개","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-04","e":"","t":"Super Junior-D&E 정규 2집 'THE 15/15 Part 1'","c":"Global","cy":"KR","r":"kr","k":"release","n":"더블 타이틀 'Face Check' · 'SALT & PEPPER' · 18:00 KST","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-06","e":"","t":"NouerA 미니 'TOAST'","c":"Global","cy":"KR","r":"kr","k":"release","n":"18:00 KST 발매 + 같은 날 컴백 쇼케이스","s":"https://www.etnews.com/20261214000084"},{"d":"2027-01-07","e":"2027-01-08","t":"TXT 'STEAL THE WIND' — Tokyo Dome","c":"Tokyo Dome, Tokyo","cy":"JP","r":"asia","k":"tour","n":"일본 3개 돔 투어의 시작 (도쿄→오사카→나고야)","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-08","e":"2027-01-10","t":"BABYMONSTER 'CHOOM' — Hong Kong","c":"AsiaWorld-Arena, Hong Kong","cy":"HK","r":"asia","k":"tour","n":"아시아 구간 홍콩 3회","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-09","e":"2027-01-10","t":"제41회 골든디스크어워즈 — 하노이","c":"VEC 야외 특설무대, Hanoi","cy":"VN","r":"asia","k":"award","n":"베트남 첫 개최 · 20:00 KST(현지 18:00) · MC 성시경·문가영 · ABEMA 전세계 무료 생중계","s":"https://entbrief.com/music/golden-disc-awards-2027/"},{"d":"2027-01-09","e":"2027-01-10","t":"EXO-KASE 'SILENT CITY' 팬콘서트 — Seoul","c":"Korea Univ. Hwajeong Tiger Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"카이·세훈 유닛 팬콘 투어 개막 · VIP ₩165,000 / ₩143,000 (1인 2매)","s":"https://kpopcal.com/event/2027-01-09-exo-kase-silent-city-fan-concert-seoul"},{"d":"2027-01-09","e":"2027-01-31","t":"2027 화천산천어축제","c":"Hwacheon, Gangwon","cy":"KR","r":"kr","k":"culture","n":"겨울 대표 지역 축제 — 외국인 방문객 비중이 큰 행사","s":"https://kpopcal.com/event/2027-01-09-2027-hwacheon-sancheoneo-ice-festival"},{"d":"2027-01-09","e":"","t":"BIGBANG 'XX : COSMOS' — Kuala Lumpur","c":"TM Stadium Nasional, Kuala Lumpur","cy":"MY","r":"asia","k":"tour","n":"20주년 투어 아시아 구간","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-09","e":"2027-01-10","t":"BOYNEXTDOOR 'KNOCK ON Vol.2' — Taipei","c":"NTSU Arena, Taipei","cy":"TW","r":"asia","k":"tour","n":"대만 2회 — 이후 홍콩·싱가포르·방콕","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-09","e":"","t":"차우민 팬미팅 'WRITTEN BY:TAKE 3'","c":"Cube Convention Center, Seoul","cy":"KR","r":"kr","k":"tour","n":"팬미팅 · 저스트엔터테인먼트","s":"https://k-poptoday.com/month/2027-01"},{"d":"2027-01-14","e":"","t":"aespa 'SYNK : COMPLæXITY' — Manchester","c":"AO Arena, Manchester","cy":"GB","r":"eu","k":"tour","n":"유럽·영국 9개 아레나 구간 개막 (Live Nation)","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-15","e":"2027-01-16","t":"NCT WISH 'INTO THE WISH : Face Our WISH' — Seoul","c":"Gocheok Sky Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"서울 3회(1/14~16) · 1/14 추가 회차","s":"https://kpopcal.com/event/2027-01-14-nct-wish-2nd-concert-tour-into-the-wish-face-our-wish-seoul"},{"d":"2027-01-15","e":"2027-01-17","t":"태연 'F.L.Y.' — Seoul","c":"KSPO Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"서울 3회 · 이후 마카오·방콕·홍콩·타이베이·도쿄","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-16","e":"","t":"디 어워즈 2027 (D Awards)","c":"Namdong Gymnasium, Incheon","cy":"KR","r":"kr","k":"award","n":"파리 개최 취소 → 인천 남동체육관으로 변경 · TXT·피원하모니·WayV·최예나, 지효 호스트","s":"https://kpopcal.com/ko/event/2027-01-16-the-awards-d-awards-2027-in-paris"},{"d":"2027-01-16","e":"2027-01-17","t":"IU 2027 World Tour — Bangkok (개막)","c":"Rajamangala National Stadium, Bangkok","cy":"TH","r":"asia","k":"tour","n":"10개 도시 19회 투어의 시작 — 라자망갈라 스타디움","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-16","e":"2027-01-17","t":"Stray Kids 'RUN IT' — Bangkok","c":"Impact Arena, Bangkok","cy":"TH","r":"asia","k":"tour","n":"아시아 구간 방콕 2회","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-16","e":"","t":"aespa — London The O2","c":"The O2, London","cy":"GB","r":"eu","k":"tour","n":"영국 단독 공연 · AXS 판매","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-16","e":"","t":"김우석 팬미팅 'Nice to WOO You'","c":"XSCALA, Seoul","cy":"KR","r":"kr","k":"tour","n":"팬미팅 · 에일리언컴퍼니","s":"https://k-poptoday.com/month/2027-01"},{"d":"2027-01-16","e":"","t":"문별 팬미팅 in Hong Kong","c":"Regal Airport Hotel Grand Ballroom, Hong Kong","cy":"HK","r":"asia","k":"tour","n":"팬미팅 · RBW","s":"https://k-poptoday.com/month/2027-01"},{"d":"2027-01-18","e":"","t":"ZEROBASEONE 새 앨범","c":"Global","cy":"KR","r":"kr","k":"release","n":"5월 'Ascend-' 이후 8개월 만의 완전체 — 발매일은 2026 MAMA 무대에서 공개","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-19","e":"","t":"aespa — Amsterdam Ziggo Dome","c":"Ziggo Dome, Amsterdam","cy":"NL","r":"eu","k":"tour","n":"유럽 아레나 구간","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-20","e":"","t":"xikers 일본 싱글 3집 'JOY!'","c":"Japan","cy":"JP","r":"asia","k":"release","n":"일본 3번째 싱글 · 선주문 11/18 시작","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-22","e":"","t":"aespa — Stockholm Avicii Arena","c":"Avicii Arena, Stockholm","cy":"SE","r":"eu","k":"tour","n":"북유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-22","e":"2027-01-24","t":"ATEEZ 2027 World Tour 'ZERO TO ALL' — Incheon (개막)","c":"NAVER Arena at INSPIRE, Incheon","cy":"KR","r":"kr","k":"tour","n":"투어 개막 3회 → 도쿄·고베 → 유럽(4월) → 북미(7~8월) → 남미(9월)","s":"https://kpopcal.com/event/2027-01-22-ateez-2027-world-tour-zero-to-all-incheon"},{"d":"2027-01-23","e":"","t":"ENHYPEN 'BLOOD SAGA' — Jakarta","c":"Jakarta International Stadium, Jakarta","cy":"ID","r":"asia","k":"tour","n":"4번째 월드투어 아시아 구간","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-24","e":"","t":"aespa — Copenhagen Royal Arena","c":"Royal Arena, Copenhagen","cy":"DK","r":"eu","k":"tour","n":"북유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-26","e":"","t":"aespa — Berlin Uber Arena","c":"Uber Arena, Berlin","cy":"DE","r":"eu","k":"tour","n":"독일 단독 공연","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-27","e":"","t":"KATSEYE 'THE WILDWORLD TOUR' — Yokohama (아시아·오세아니아 개막)","c":"Yokohama Arena, Yokohama","cy":"JP","r":"asia","k":"tour","n":"HYBE·Geffen 글로벌 걸그룹의 첫 아시아 투어 시작","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-28","e":"2027-01-31","t":"K-Illustration Fair Seoul 2027","c":"COEX Hall D, Seoul","cy":"KR","r":"kr","k":"culture","n":"11:00~18:00 · 현장 ₩12,000 / 사전 ₩9,000","s":"https://kpopcal.com/event/2027-01-28-k-illustration-fair-seoul-2027"},{"d":"2027-01-29","e":"2027-01-31","t":"제34회 한터뮤직어워즈 + H-CON 2027","c":"KINTEX, Goyang","cy":"KR","r":"kr","k":"award","n":"시상식과 3일 음악산업 페스티벌 동시 개최","s":"https://kpopcal.com/event/2027-01-29-34th-hanteo-music-awards-hma-2026"},{"d":"2027-01-29","e":"2027-01-31","t":"IVE 'SHOW WHAT I AM' 앙코르 — Seoul","c":"KSPO Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"팬클럽 선예매 12/16~17 · 일반 예매 12/18 (멜론티켓)","s":"https://kpopcal.com/event/2027-01-29-ive-show-what-i-am-world-tour-encore-seoul-kspo-dome"},{"d":"2027-01-29","e":"","t":"aespa — Milan Unipol Dome","c":"Unipol Dome, Milan","cy":"IT","r":"eu","k":"tour","n":"이탈리아 단독 공연 — 공연장 명칭은 소스별로 다름","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-29","e":"2027-01-30","t":"KATSEYE — Manila","c":"SM Mall of Asia Arena, Pasay","cy":"PH","r":"asia","k":"tour","n":"필리핀 2회","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-30","e":"2027-01-31","t":"IU — Bulacan","c":"Philippine Sports Stadium, Bulacan","cy":"PH","r":"asia","k":"tour","n":"필리핀 스포츠 스타디움 2회","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-30","e":"2027-01-31","t":"SEVENTEEN JxJ 'Journey Into [Dreaming]' — Busan","c":"BEXCO, Busan","cy":"KR","r":"kr","k":"tour","n":"정한·조슈아 유닛 — 타이베이(1/9~10)에 이은 국내 공연","s":"https://kpopcal.com/event/2027-01-30-seventeen-s-jxj-jeonghan-x-joshua-journey-into-dreaming"},{"d":"2027-01-30","e":"2027-01-31","t":"태연 — Macau Galaxy Arena","c":"Galaxy Arena, Macau","cy":"MO","r":"asia","k":"tour","n":"마카오 2회","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-01-31","e":"","t":"aespa — Barcelona Palau Sant Jordi","c":"Palau Sant Jordi, Barcelona","cy":"ES","r":"eu","k":"tour","n":"유럽 구간 마지막 직전 도시 (파리 2/2)","s":"https://www.kpopcal.com/ko/calendar/2027/1"},{"d":"2027-02-01","e":"","t":"KATSEYE — Hong Kong","c":"AsiaWorld-Arena, Hong Kong","cy":"HK","r":"asia","k":"tour","n":"아시아·태평양 구간","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-02","e":"","t":"aespa — Paris Accor Arena (유럽 피날레)","c":"Accor Arena, Paris","cy":"FR","r":"eu","k":"tour","n":"유럽·영국 9개 도시 구간의 마지막 공연","s":"https://www.kpopcal.com/ko/event/2027-02-02-aespa-synk-complaexity-tour-paris"},{"d":"2027-02-02","e":"2027-02-03","t":"ATEEZ — Tokyo Yoyogi","c":"Yoyogi National Stadium, Tokyo","cy":"JP","r":"asia","k":"tour","n":"일본 구간 개막","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-04","e":"","t":"KATSEYE — Seoul KSPO Dome","c":"KSPO Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"위버스 선예매 11/10 · 일반 11/12 (서울은 마스터카드 선예매 없음)","s":"https://kpopcal.com/event/2027-02-04-katseye-the-wildworld-tour-asia-pacific-leg-seoul"},{"d":"2027-02-05","e":"2027-02-07","t":"ZEROBASEONE 'INTO THE V' — Seoul (개막)","c":"Seoul","cy":"KR","r":"kr","k":"tour","n":"1/18 새 앨범 후 첫 월드투어 — 10개 도시 14회","s":"https://kpopcal.com/event/2027-02-05-zerobaseone-into-the-v-world-tour-seoul"},{"d":"2027-02-05","e":"","t":"영화 'TWICE: THIS IS FOR… YOU' 전 세계 개봉","c":"Worldwide","cy":"—","r":"gl","k":"culture","n":"O2 아레나 공연 실황 · IMAX 상영 포함, 폴 더그데일·해나 럭스 데이비스 공동 연출","s":"https://kpopcal.com/event/2027-02-05-twice-this-is-for-you-concert-film-worldwide-theatrical"},{"d":"2027-02-06","e":"2027-02-07","t":"LAPOSTA 2027 — Kyocera Dome Osaka","c":"Kyocera Dome Osaka, Osaka","cy":"JP","r":"asia","k":"award","n":"JO1·INI·DXTEEN·ME:I·IS:SUE·KO1KEYZ 합동 페스티벌","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-06","e":"2027-02-07","t":"ENHYPEN 'BLOOD SAGA' — Fukuoka","c":"Mizuho PayPay Dome, Fukuoka","cy":"JP","r":"asia","k":"tour","n":"첫 4개 돔 투어 — 후쿠오카 2회","s":"https://kpopcal.com/event/2027-02-06-enhypen-blood-saga-world-tour-fukuoka"},{"d":"2027-02-06","e":"2027-02-07","t":"&TEAM 'Mark on You' — Aichi","c":"IG Arena, Aichi","cy":"JP","r":"asia","k":"tour","n":"2026-10~2027-03 일본 전국 투어","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-07","e":"","t":"KATSEYE — Cebu","c":"SM Seaside Cebu Arena, Cebu","cy":"PH","r":"asia","k":"tour","n":"마스터카드 선예매 대상 도시","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-09","e":"","t":"태민 'LiMiNaL' — Taipei Arena","c":"Taipei Arena, Taipei","cy":"TW","r":"asia","k":"tour","n":"앨범 'PHASE 1 : Soft Violence' 동반 투어","s":"https://kpopcal.com/event/2027-02-09-taemin-liminal-world-tour-taipei"},{"d":"2027-02-10","e":"2027-02-13","t":"BTS 'ARIRANG' — Melbourne (2/10·12·13)","c":"Marvel Stadium, Melbourne","cy":"AU","r":"asia","k":"tour","n":"360도 중앙 무대 · 선예매 수요로 3회차 추가","s":"https://kpopcal.com/event/2027-02-10-bts-arirang-world-tour-melbourne"},{"d":"2027-02-10","e":"","t":"KATSEYE — Singapore","c":"Singapore Indoor Stadium, Singapore","cy":"SG","r":"asia","k":"tour","n":"UOB 카드 선예매 · 일반 11/13","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-10","e":"2027-02-11","t":"XG — Tokyo Dome","c":"Tokyo Dome, Tokyo","cy":"JP","r":"asia","k":"tour","n":"도쿄돔 2회","s":"https://kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-12","e":"","t":"KATSEYE — Bangkok","c":"Impact Arena, Bangkok","cy":"TH","r":"asia","k":"tour","n":"아시아 구간","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-13","e":"","t":"ATEEZ — Kobe","c":"Glion Arena Kobe, Kobe","cy":"JP","r":"asia","k":"tour","n":"일본 구간 2회 (2/13~14)","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-13","e":"2027-02-14","t":"IU — Kaohsiung","c":"Kaohsiung National Stadium, Kaohsiung","cy":"TW","r":"asia","k":"tour","n":"대만 스타디움 2회","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-13","e":"","t":"ZEROBASEONE — Kaohsiung","c":"Kaohsiung, Taiwan","cy":"TW","r":"asia","k":"tour","n":"서울 개막에 이은 첫 해외 일정","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-13","e":"2027-02-14","t":"EXO-KASE 'SILENT CITY' — Bangkok","c":"Thunder Dome, Bangkok","cy":"TH","r":"asia","k":"tour","n":"팬콘 투어 방콕 2회","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-13","e":"","t":"NCT WISH — Manila","c":"Smart Araneta Coliseum, Manila","cy":"PH","r":"asia","k":"tour","n":"아시아 투어 마닐라","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-14","e":"","t":"KATSEYE — Taoyuan","c":"Taoyuan Arena, Taoyuan","cy":"TW","r":"asia","k":"tour","n":"대만 단독 공연","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-19","e":"2027-02-20","t":"ENHYPEN 'BLOOD SAGA' — Kyocera Dome Osaka","c":"Kyocera Dome Osaka, Osaka","cy":"JP","r":"asia","k":"tour","n":"일본 돔 2회 → 유럽으로","s":"https://kpopcal.com/event/2027-02-19-enhypen-blood-saga-world-tour-osaka"},{"d":"2027-02-20","e":"2027-02-21","t":"BTS 'ARIRANG' — Sydney","c":"Accor Stadium, Sydney","cy":"AU","r":"asia","k":"tour","n":"호주 구간 마무리 2회","s":"https://kpopcal.com/event/2027-02-20-bts-arirang-world-tour-sydney"},{"d":"2027-02-20","e":"2027-02-21","t":"SEVENTEEN JxJ — Hong Kong","c":"AsiaWorld-Arena, Hong Kong","cy":"HK","r":"asia","k":"tour","n":"부산에 이은 아시아 구간","s":"https://kpopcal.com/event/2027-02-20-seventeen-s-jxj-jeonghan-x-joshua-journey-into-dreaming"},{"d":"2027-02-20","e":"","t":"BIGBANG 'XX : COSMOS' — Manila","c":"SMDC Festival Grounds, Manila","cy":"PH","r":"asia","k":"tour","n":"20주년 투어 아시아 구간","s":"https://kpopcal.com/event/2027-02-20-bigbang-xx-cosmos-world-tour-manila"},{"d":"2027-02-20","e":"2027-02-21","t":"TXT 'STEAL THE WIND' — Nagoya","c":"Vantelin Dome Nagoya, Aichi","cy":"JP","r":"asia","k":"tour","n":"일본 3개 돔 투어 마지막 (도쿄→오사카→나고야)","s":"https://kpopcal.com/event/2027-02-20-tomorrow-x-together-steal-the-wind-world-tour-nagoya"},{"d":"2027-02-20","e":"","t":"EXO-KASE 'SILENT CITY' — Taipei","c":"Nangang Event & Entertainment Center, Taipei","cy":"TW","r":"asia","k":"tour","n":"팬콘 투어 타이베이","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-23","e":"2027-02-25","t":"KATSEYE — Melbourne Rod Laver Arena","c":"Rod Laver Arena, Melbourne","cy":"AU","r":"asia","k":"tour","n":"오세아니아 구간 개막 3회","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-24","e":"","t":"ENHYPEN 'BLOOD SAGA' — Milan","c":"Unipol Dome, Milan","cy":"IT","r":"eu","k":"tour","n":"유럽 구간 개막","s":"https://kpopcal.com/event/2027-02-24-enhypen-blood-saga-world-tour-milan"},{"d":"2027-02-26","e":"","t":"태민 'LiMiNaL' — Melbourne","c":"Melbourne, Australia","cy":"AU","r":"asia","k":"tour","n":"오세아니아 구간","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-26","e":"2027-02-27","t":"제1회 MBN K-POP Music Awards","c":"KSPO Dome, Seoul","cy":"KR","r":"kr","k":"award","n":"MBN이 여는 첫 글로벌 음악 시상식 — 2일간","s":"https://kpopcal.com/event/2027-02-26-the-1st-mbn-k-pop-music-awards"},{"d":"2027-02-26","e":"2027-02-28","t":"BIGBANG 'XX : COSMOS' — Kaohsiung","c":"Kaohsiung National Stadium, Kaohsiung","cy":"TW","r":"asia","k":"tour","n":"대만 스타디움 3회 → LA 피날레","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-26","e":"","t":"지효(트와이스) — Viña del Mar 국제가요제","c":"Viña del Mar, Chile","cy":"CL","r":"na","k":"award","n":"중남미 최대 음악 페스티벌 라인업 — K팝 솔로 아티스트 참여","s":"https://kpopcal.com/event/2027-02-26-twice-s-jihyo-at-vina-del-mar-festival-2027"},{"d":"2027-02-27","e":"","t":"ENHYPEN 'BLOOD SAGA' — Paris","c":"La Défense Arena, Paris","cy":"FR","r":"eu","k":"tour","n":"유럽 최대 실내 공연장","s":"https://kpopcal.com/event/2027-02-27-enhypen-blood-saga-world-tour-paris"},{"d":"2027-02-27","e":"","t":"IU — Sydney ENGIE Stadium","c":"ENGIE Stadium, Sydney","cy":"AU","r":"asia","k":"tour","n":"오세아니아 단독 스타디움 공연","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-27","e":"","t":"ZEROBASEONE — Singapore","c":"Singapore Indoor Stadium, Singapore","cy":"SG","r":"asia","k":"tour","n":"싱가포르 단독 공연","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-27","e":"","t":"D.O. 'DAY OFF' — Tokyo","c":"Keio Arena, Tokyo","cy":"JP","r":"asia","k":"tour","n":"도쿄 2회 (2/27~28)","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-27","e":"2027-02-28","t":"XG — Kyocera Dome Osaka","c":"Kyocera Dome Osaka, Osaka","cy":"JP","r":"asia","k":"tour","n":"도쿄돔에 이은 오사카 돔 2회","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-28","e":"2027-03-01","t":"KATSEYE — Sydney","c":"Sydney, Australia","cy":"AU","r":"asia","k":"tour","n":"오세아니아 구간","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-02-28","e":"","t":"태민 'LiMiNaL' — Sydney","c":"Sydney, Australia","cy":"AU","r":"asia","k":"tour","n":"오세아니아 구간 마무리","s":"https://www.kpopcal.com/ko/calendar/2027/2"},{"d":"2027-03-04","e":"2027-03-07","t":"BTS 'ARIRANG' — Hong Kong (3/4·6·7)","c":"Kai Tak Stadium, Hong Kong","cy":"HK","r":"asia","k":"tour","n":"전석 좌석제 HK$799~3,299 · 사운드체크 VIP 패키지","s":"https://kpopcal.com/event/2027-03-04-bts-arirang-world-tour-hong-kong"},{"d":"2027-03-05","e":"","t":"KATSEYE — Auckland (투어 피날레)","c":"Spark Arena, Auckland","cy":"NZ","r":"asia","k":"tour","n":"요코하마에서 시작한 아시아·오세아니아 구간의 마지막","s":"https://kpopcal.com/event/2027-03-05-katseye-the-wildworld-tour-extension-finale-auckland"},{"d":"2027-03-05","e":"2027-03-06","t":"ENHYPEN 'BLOOD SAGA' — Berlin","c":"Uber Arena, Berlin","cy":"DE","r":"eu","k":"tour","n":"유럽 구간","s":"https://kpopcal.com/event/2027-03-05-enhypen-blood-saga-world-tour-berlin"},{"d":"2027-03-05","e":"2027-03-07","t":"NCT WISH — Kobe","c":"Glion Arena Kobe, Hyogo","cy":"JP","r":"asia","k":"tour","n":"일본 3일 공연","s":"https://kpopcal.com/event/2027-03-05-nct-wish-2nd-concert-tour-into-the-wish-face-our-wish-hyogo"},{"d":"2027-03-06","e":"2027-03-07","t":"aespa 'SYNK : COMPLæXITY' — Tokyo Dome","c":"Tokyo Dome, Tokyo","cy":"JP","r":"asia","k":"tour","n":"일본 4개 돔 공연 중 도쿄 2회 → 오사카 4/3~4","s":"https://kpopcal.com/event/2027-03-06-aespa-synk-complaexity-tour-tokyo-dome"},{"d":"2027-03-06","e":"2027-03-07","t":"Stray Kids 'RUN IT' — Singapore","c":"Singapore Indoor Stadium, Singapore","cy":"SG","r":"asia","k":"tour","n":"S$168~378 · 라이브네이션 싱가포르","s":"https://kpopcal.com/event/2027-03-06-stray-kids-run-it-world-tour-singapore"},{"d":"2027-03-06","e":"2027-03-07","t":"TXT 'STEAL THE WIND' — Kaohsiung","c":"Kaohsiung, Taiwan","cy":"TW","r":"asia","k":"tour","n":"대만 2회","s":"https://kpopcal.com/event/2027-03-06-tomorrow-x-together-steal-the-wind-world-tour-kaohsiung"},{"d":"2027-03-06","e":"2027-03-07","t":"IU — Singapore National Stadium","c":"National Stadium, Singapore","cy":"SG","r":"asia","k":"tour","n":"싱가포르 스타디움 2회","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-03-08","e":"2027-03-09","t":"ENHYPEN 'BLOOD SAGA' — London","c":"The O2, London","cy":"GB","r":"eu","k":"tour","n":"유럽 구간 마지막 (이후 싱가포르 스타디움 3/14)","s":"https://kpopcal.com/event/2027-03-08-enhypen-blood-saga-world-tour-london"},{"d":"2027-03-11","e":"","t":"BABYMONSTER 'CHOOM' — Mexico City","c":"Palacio de los Deportes, Mexico City","cy":"MX","r":"na","k":"tour","n":"중남미 추가 구간 개막","s":"https://kpopcal.com/event/2027-03-11-babymonster-choom-world-tour-mexico-city"},{"d":"2027-03-12","e":"2027-03-28","t":"izna 'WHO DAT GIRL? in JAPAN' — Zepp 4개 도시","c":"Fukuoka · Tokyo · Nagoya · Osaka","cy":"JP","r":"asia","k":"tour","n":"후쿠오카(3/12)·하네다(14)·나고야(27)·난바(28) · 1층 스탠딩 ¥13,000","s":"https://kpopcal.com/event/2027-03-12-izna-concert-tour-who-dat-girl-in-japan-four-zepp-shows"},{"d":"2027-03-12","e":"2027-03-14","t":"ZEROBASEONE 'INTO THE V' — Tokyo Ariake Arena","c":"Ariake Arena, Tokyo","cy":"JP","r":"asia","k":"tour","n":"3회 · 지정석 ¥14,850 / 사운드체크 업그레이드 ¥24,200","s":"https://kpopcal.com/event/2027-03-12-zerobaseone-into-the-v-world-tour-tokyo-ariake-arena"},{"d":"2027-03-13","e":"","t":"BIGBANG 'XX : COSMOS' — LA SoFi Stadium (피날레)","c":"SoFi Stadium, Inglewood, CA","cy":"US","r":"na","k":"tour","n":"20주년 투어의 마지막 공연 · 11/13 일반 예매","s":"https://kpopcal.com/event/2027-03-13-bigbang-xx-cosmos-world-tour-los-angeles-sofi-stadium"},{"d":"2027-03-13","e":"2027-03-14","t":"D.O. 'DAY OFF' — Taipei","c":"Taipei Music Center, Taipei","cy":"TW","r":"asia","k":"tour","n":"타이베이 2회","s":"https://kpopcal.com/event/2027-03-13-d-o-day-off-concert-taipei"},{"d":"2027-03-13","e":"","t":"TXT 'STEAL THE WIND' — Kuala Lumpur","c":"Kuala Lumpur, Malaysia","cy":"MY","r":"asia","k":"tour","n":"쿠알라룸푸르 단독 공연","s":"https://kpopcal.com/event/2027-03-13-tomorrow-x-together-steal-the-wind-world-tour-kuala-lumpur"},{"d":"2027-03-13","e":"2027-03-16","t":"BTS 'ARIRANG' — Bulacan (투어 피날레)","c":"Philippine Sports Stadium, Bocaue","cy":"PH","r":"asia","k":"tour","n":"3/13·14·16 마지막 3회 · ₱7,500~VIP ₱25,000","s":"https://kpopcal.com/event/2027-03-13-bts-arirang-world-tour-bulacan-manila-finale"},{"d":"2027-03-14","e":"","t":"BABYMONSTER 'CHOOM' — Bogotá","c":"El Corazón de Bogotá Arena, Bogotá","cy":"CO","r":"na","k":"tour","n":"중남미 구간","s":"https://kpopcal.com/event/2027-03-14-babymonster-choom-world-tour-bogota"},{"d":"2027-03-14","e":"","t":"ENHYPEN 'BLOOD SAGA' — Singapore National Stadium","c":"National Stadium, Singapore","cy":"SG","r":"asia","k":"tour","n":"투어 마지막 공연","s":"https://kpopcal.com/event/2027-03-14-enhypen-blood-saga-world-tour-singapore"},{"d":"2027-03-16","e":"","t":"BABYMONSTER 'CHOOM' — Santiago","c":"Santiago, Chile","cy":"CL","r":"na","k":"tour","n":"중남미 구간","s":"https://kpopcal.com/event/2027-03-16-babymonster-choom-world-tour-santiago"},{"d":"2027-03-18","e":"2027-03-19","t":"BABYMONSTER 'CHOOM' — São Paulo","c":"Suhai Music Hall, São Paulo","cy":"BR","r":"na","k":"tour","n":"중남미 구간 마무리 → 유럽 3/31 런던","s":"https://kpopcal.com/event/2027-03-18-babymonster-choom-world-tour-sao-paulo"},{"d":"2027-03-20","e":"","t":"태민 'LiMiNaL' — Bangkok","c":"BITEC Live, Bangkok","cy":"TH","r":"asia","k":"tour","n":"아시아 구간","s":"https://kpopcal.com/event/2027-03-20-taemin-liminal-world-tour-bangkok"},{"d":"2027-03-20","e":"","t":"TXT 'STEAL THE WIND' — Jakarta","c":"Jakarta, Indonesia","cy":"ID","r":"asia","k":"tour","n":"아시아 구간 마지막 → 북미 5/4","s":"https://kpopcal.com/event/2027-03-20-tomorrow-x-together-steal-the-wind-world-tour-jakarta"},{"d":"2027-03-20","e":"2027-03-22","t":"&TEAM 'Mark on You' — Fukuoka","c":"Marine Messe Fukuoka Hall B, Fukuoka","cy":"JP","r":"asia","k":"tour","n":"일본 투어 후반","s":"https://kpopcal.com/event/2027-03-20-team-concert-tour-mark-on-you-fukuoka"},{"d":"2027-03-21","e":"","t":"NCT WISH — Aichi","c":"Port Messe Nagoya Hall 1, Aichi","cy":"JP","r":"asia","k":"tour","n":"나고야 2회 (3/21~22)","s":"https://kpopcal.com/event/2027-03-21-nct-wish-2nd-concert-tour-into-the-wish-face-our-wish-aichi"},{"d":"2027-03-21","e":"","t":"EXO-KASE 'SILENT CITY' — Manila","c":"Araneta Coliseum, Quezon City","cy":"PH","r":"asia","k":"tour","n":"아시아 팬콘 투어 마지막 도시","s":"https://kpopcal.com/event/2027-03-21-exo-kase-silent-city-fan-concert-manila"},{"d":"2027-03-26","e":"","t":"RIIZE — Tecate Pa'l Norte 2027","c":"Parque Fundidora, Monterrey","cy":"MX","r":"na","k":"award","n":"라인업 유일의 K팝 아티스트","s":"https://kpopcal.com/event/2027-03-26-riize-at-tecate-pa-l-norte-2027-monterrey"},{"d":"2027-03-27","e":"2027-03-28","t":"Weverse Con Festival India — New Delhi","c":"New Delhi","cy":"IN","r":"asia","k":"award","n":"HYBE India × BookMyShow 첫 인도 개최 · TXT·ENHYPEN·LE SSERAFIM·화사·Eric Nam + 인도 아티스트 5팀","s":"https://weverse.io/weversezone/notice/40124"},{"d":"2027-03-27","e":"2027-03-28","t":"IU — Kuala Lumpur","c":"TM Stadium Nasional, Kuala Lumpur","cy":"MY","r":"asia","k":"tour","n":"말레이시아 스타디움 2회","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-03-27","e":"","t":"태민 'LiMiNaL' — Kuala Lumpur","c":"Kuala Lumpur, Malaysia","cy":"MY","r":"asia","k":"tour","n":"아시아 구간 마무리","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-03-27","e":"2027-03-28","t":"BTS 'ARIRANG' IN JAPAN — Sapporo","c":"Daiwa House PREMIST Dome, Sapporo","cy":"JP","r":"asia","k":"tour","n":"일본 9회 중 삿포로 2회 · 팬클럽 추첨 1/7 시작, 결과 3/4","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-03-27","e":"2027-03-28","t":"NCT WISH — Macau","c":"Galaxy Arena, Macau","cy":"MO","r":"asia","k":"tour","n":"마카오 2회","s":"https://kpopcal.com/event/2027-03-27-nct-wish-2nd-concert-tour-into-the-wish-face-our-wish-macau"},{"d":"2027-03-31","e":"","t":"BABYMONSTER 'CHOOM' — London","c":"OVO Arena Wembley, London","cy":"GB","r":"eu","k":"tour","n":"유럽 구간 개막","s":"https://kpopcal.com/event/2027-03-31-babymonster-choom-world-tour-london"},{"d":"2027-03-31","e":"","t":"ATEEZ 'ZERO TO ALL' — London (유럽 개막)","c":"The O2, London","cy":"GB","r":"eu","k":"tour","n":"유럽 7개 도시 구간 개막","s":"https://kpopcal.com/event/2027-03-31-ateez-2027-world-tour-zero-to-all-london"},{"d":"2027-03-31","e":"","t":"ZEROBASEONE 'INTO THE V' — Seattle","c":"Seattle, WA","cy":"US","r":"na","k":"tour","n":"북미 6개 도시 구간 개막","s":"https://kpopcal.com/event/2027-03-31-zerobaseone-into-the-v-world-tour-seattle"},{"d":"2027-04-02","e":"2027-04-04","t":"2027 코리아 엑스포 도쿄","c":"Pacifico Yokohama Hall D, Yokohama","cy":"JP","r":"asia","k":"culture","n":"120개사·180부스 · K-뷰티·K-푸드·K-콘텐츠·K-투어·K-에듀 (주최 Korea Expo 조직위)","s":"https://www.k-expo.org/overview"},{"d":"2027-04-03","e":"","t":"태연 'F.L.Y.' — Taipei Dome","c":"Taipei Dome, Taipei","cy":"TW","r":"asia","k":"tour","n":"타이베이돔 단독 공연","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-03","e":"2027-04-04","t":"aespa 'SYNK : COMPLæXITY' — Kyocera Dome Osaka","c":"Kyocera Dome Osaka, Osaka","cy":"JP","r":"asia","k":"tour","n":"일본 4개 돔 공연 마무리","s":"https://www.kpopcal.com/ko/calendar/2027/4"},{"d":"2027-04-04","e":"","t":"ATEEZ 'ZERO TO ALL' — Lyon","c":"Lyon, France","cy":"FR","r":"eu","k":"tour","n":"유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-07","e":"","t":"ATEEZ 'ZERO TO ALL' — Berlin","c":"Berlin, Germany","cy":"DE","r":"eu","k":"tour","n":"유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-07","e":"2027-04-08","t":"IU 2027 World Tour — Tokyo Dome","c":"Tokyo Dome, Tokyo","cy":"JP","r":"asia","k":"tour","n":"한국 여성 솔로 아티스트의 도쿄돔 헤드라이너","s":"https://kpopcal.com/ko/calendar/2027/1"},{"d":"2027-04-08","e":"2027-04-10","t":"서울 인디뷰티쇼","c":"Seoul","cy":"KR","r":"kr","k":"culture","n":"K-뷰티 인디브랜드 B2B 전시 — 아시아 최대 규모 인디뷰티 전문展","s":"https://www.exporum.com/portfolio/"},{"d":"2027-04-08","e":"2027-04-28","t":"BTS 'ARIRANG' IN JAPAN — Tokyo National Stadium (7회)","c":"MUFG Stadium, Tokyo","cy":"JP","r":"asia","k":"tour","n":"4/8~28 일본 국립경기장 7회 — 한 투어가 가져간 역대 최다 야간 사용","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-10","e":"","t":"ATEEZ 'ZERO TO ALL' — Kraków","c":"Kraków, Poland","cy":"PL","r":"eu","k":"tour","n":"유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-12","e":"","t":"ATEEZ 'ZERO TO ALL' — Amsterdam","c":"Amsterdam, Netherlands","cy":"NL","r":"eu","k":"tour","n":"유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-15","e":"","t":"ATEEZ 'ZERO TO ALL' — Cologne","c":"Cologne, Germany","cy":"DE","r":"eu","k":"tour","n":"유럽 구간","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-17","e":"","t":"ATEEZ 'ZERO TO ALL' — Antwerp (유럽 피날레)","c":"Antwerp, Belgium","cy":"BE","r":"eu","k":"tour","n":"유럽 7개 도시 마무리 → 북미 7~8월","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-17","e":"2027-04-18","t":"태연 'F.L.Y.' — Tokyo","c":"Keio Arena, Tokyo","cy":"JP","r":"asia","k":"tour","n":"투어 마지막 (아시아 5개 도시)","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-17","e":"2027-04-18","t":"IU — Taipei Dome","c":"Taipei Dome, Taipei","cy":"TW","r":"asia","k":"tour","n":"타이베이돔 2회","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-24","e":"2027-04-25","t":"Stray Kids 'RUN IT' — Nissan Stadium","c":"Nissan Stadium, Kanagawa","cy":"JP","r":"asia","k":"tour","n":"일본 최대 규모 스타디움 2회","s":"https://www.kculture-insider.com/2026/11/stray-kids-run-it-world-tour-2027-dates-presale.html"},{"d":"2027-04-24","e":"2027-04-25","t":"IU — Hong Kong Kai Tak","c":"Kai Tak Stadium, Hong Kong","cy":"HK","r":"asia","k":"tour","n":"홍콩 카이탁 스타디움 2회","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-04-28","e":"","t":"제28회 전주국제영화제","c":"Jeonju, Jeollabuk-do","cy":"KR","r":"kr","k":"culture","n":"K-컬처 영화 축제 — 2027년 일정 확정","s":"https://kpopcal.com/event/2027-04-28-28th-jeonju-international-film-festival-jiff"},{"d":"2027-04-30","e":"","t":"NCT WISH 'INTO THE WISH' — Hong Kong (피날레)","c":"Hong Kong","cy":"HK","r":"asia","k":"tour","n":"두 번째 콘서트 투어 마지막 공연","s":"https://says.com/my/entertainment/nct-wish-is-officially-returning-to-kl-in-april-2027"},{"d":"2027-05-04","e":"","t":"TXT 'STEAL THE WIND' — Tacoma (북미 개막)","c":"Tacoma, WA","cy":"US","r":"na","k":"tour","n":"북미 7개 도시 구간 개막 (5/4~25)","s":"https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html"},{"d":"2027-05-04","e":"2027-05-05","t":"Stray Kids 'RUN IT' — Osaka","c":"Osaka, Japan","cy":"JP","r":"asia","k":"tour","n":"일본 구간 마무리","s":"https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html"},{"d":"2027-05-07","e":"2027-05-09","t":"BABYMONSTER 'CHOOM' — Seoul KSPO Dome (앙코르)","c":"KSPO Dome, Seoul","cy":"KR","r":"kr","k":"tour","n":"잠실실내체육관에서 시작한 투어의 앙코르 — 26개 도시 43회","s":"https://kpopcal.com/event/2027-05-07-babymonster-choom-world-tour-seoul-kspo-dome"},{"d":"2027-05-08","e":"2027-05-09","t":"IU 2027 World Tour — Jakarta (피날레)","c":"Jakarta International Stadium, Jakarta","cy":"ID","r":"asia","k":"tour","n":"10개 도시 19회 투어의 마지막","s":"https://www.kpopcal.com/ko/calendar/2027/3"},{"d":"2027-05-12","e":"","t":"TXT 'STEAL THE WIND' — Mexico City","c":"Mexico City","cy":"MX","r":"na","k":"tour","n":"북미 구간 중 유일한 중남미 도시","s":"https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html"},{"d":"2027-05-16","e":"2027-06-29","t":"Stray Kids 'RUN IT' — 북미 스타디움 15회","c":"Seattle → New Jersey (MetLife)","cy":"US","r":"na","k":"tour","n":"5/16 시애틀 개막 ~ 6/29 메트라이프 스타디움. 한 해 최대 규모 K팝 투어","s":"https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html"},{"d":"2027-05-29","e":"","t":"BOYNEXTDOOR 'KNOCK ON Vol.2' 피날레 — Incheon","c":"Munhak Stadium, Incheon","cy":"KR","r":"kr","k":"tour","n":"타이베이→홍콩→싱가포르→방콕→인천 스타디움","s":"https://kpopcal.com/event/2027-05-29-boynextdoor-knock-on-vol-2-finale-at-incheon-munhak-stadium"},{"d":"2027-06-02","e":"","t":"TXT 'STEAL THE WIND' — Manchester (유럽 개막)","c":"Manchester, UK","cy":"GB","r":"eu","k":"tour","n":"유럽 6개 도시 구간 개막 (6/2~14)","s":"https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html"},{"d":"2027-06-16","e":"2027-06-20","t":"서울국제도서전 2027","c":"COEX Halls A&B, Seoul","cy":"KR","r":"kr","k":"culture","n":"한국출판협회 주최 · 아시아 최대 도서전","s":"https://kpopcal.com/event/2027-06-16-seoul-international-book-fair-2027"},{"d":"2027-06-17","e":"2027-06-19","t":"2027 코리아 엑스포 파리","c":"Paris Expo Porte de Versailles, Pavilion 5","cy":"FR","r":"eu","k":"culture","n":"250개사·500부스 · 2026년 18,700명 방문 · K-콘텐츠·뷰티·푸드·라이프스타일·테크","s":"https://www.k-expo.org/overview"},{"d":"2027-06-19","e":"2027-06-20","t":"TXT 'STEAL THE WIND' — Hong Kong (피날레)","c":"Hong Kong","cy":"HK","r":"asia","k":"tour","n":"25회 투어의 마지막","s":"https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html"},{"d":"2027-01-09","e":"2027-01-10","t":"골든디스크어워즈 — ABEMA 전세계 무료 생중계","c":"Online","cy":"—","r":"gl","k":"award","n":"한일 동시 생중계 · 한국 중계 채널은 추후 발표","s":"https://entbrief.com/music/golden-disc-awards-2027/"},{"d":"2027-02-05","e":"","t":"TWICE 콘서트 필름 — 전 세계 동시 개봉","c":"Online / Cinemas","cy":"—","r":"gl","k":"culture","n":"'This Is For' 런던 O2 실황 · IMAX 상영","s":"https://kpopcal.com/event/2027-02-05-twice-this-is-for-you-concert-film-worldwide-theatrical"}];
+
+    /* ------------------------------------------------------------------ */
+    /* helpers                                                             */
+    /* ------------------------------------------------------------------ */
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MON_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const REGION_LABEL = { kr: 'Korea', asia: 'Japan / Asia', na: 'Americas', eu: 'Europe', gl: 'Global / Online' };
+    const CAT_LABEL = { tour: 'Tour / Concert', release: 'Comeback', culture: 'K-Culture', award: 'Awards / Festival' };
+
+    function toast(msg) {
+      const t = $('#v2toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function iso(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function parseISO(s) {
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function fmtRange(ev) {
+      const a = parseISO(ev.d);
+      const b = ev.e ? parseISO(ev.e) : a;
+      const same = ev.d === (ev.e || ev.d);
+      const head = MON_SHORT[a.getMonth()] + ' ' + a.getDate();
+      if (same) return head + ', ' + a.getFullYear();
+      if (a.getMonth() === b.getMonth()) return head + '–' + b.getDate() + ', ' + a.getFullYear();
+      return head + ' – ' + MON_SHORT[b.getMonth()] + ' ' + b.getDate() + ', ' + b.getFullYear();
+    }
+
+    function store(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* router                                                              */
+    /* ------------------------------------------------------------------ */
+    const VIEWS = { shorts: '#view-shorts', issues: '#view-issues', calendar: '#view-calendar' };
+    let currentView = 'shorts';
+    let feedObserver = null;
+
+    function setView(name, opts) {
+      if (!VIEWS[name]) name = 'shorts';
+      currentView = name;
+      document.body.dataset.view = name;
+      Object.keys(VIEWS).forEach(k => {
+        const el = $(VIEWS[k]);
+        if (el) el.hidden = (k !== name);
+      });
+      $$('.v2nav-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.go === name)));
+      if (name === 'shorts') {
+        document.body.style.overflow = 'hidden';
+        if (opts && opts.slide !== undefined) goSlide(opts.slide);
+      } else {
+        document.body.style.overflow = '';
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      if (name === 'calendar' && !calReady) initCalendar();
+    }
+
+    function goSlide(i) {
+      const slides = $$('.s-slide');
+      if (!slides.length) return;
+      const idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides[idx].scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+
+    function routeFromHash() {
+      const h = (location.hash || '#shorts').replace('#', '');
+      setView(h.split('?')[0] === 'calendar' ? 'calendar' : h.split('?')[0] === 'issues' ? 'issues' : 'shorts');
+    }
+
+    window.addEventListener('hashchange', routeFromHash);
+
+    $$('.v2nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const go = btn.dataset.go;
+        if (location.hash !== '#' + go) location.hash = '#' + go;
+        else setView(go);
+      });
+    });
+
+    /* ------------------------------------------------------------------ */
+    /* shorts: likes, saves, drawer, progress                              */
+    /* ------------------------------------------------------------------ */
+    function syncActions() {
+      $$('[data-like]').forEach(b => {
+        const n = b.dataset.like;
+        const on = read('kpi-like-' + n) === '1';
+        b.setAttribute('aria-pressed', String(on));
+        const cnt = $('.s-act-n', b);
+        if (cnt) cnt.textContent = on ? 'Liked' : 'Like';
+      });
+      $$('[data-save]').forEach(b => {
+        const n = b.dataset.save;
+        const on = read('kpi-save-' + n) === '1';
+        b.setAttribute('aria-pressed', String(on));
+        const cnt = $('.s-act-n', b);
+        if (cnt) cnt.textContent = on ? 'Saved' : 'Save';
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const like = e.target.closest('[data-like]');
+      if (like) {
+        const n = like.dataset.like;
+        const next = read('kpi-like-' + n) === '1' ? '0' : '1';
+        store('kpi-like-' + n, next);
+        syncActions();
+        toast(next === '1' ? '좋아요로 저장했어요' : '좋아요를 취소했어요');
+        return;
+      }
+      const save = e.target.closest('[data-save]');
+      if (save) {
+        const n = save.dataset.save;
+        const next = read('kpi-save-' + n) === '1' ? '0' : '1';
+        store('kpi-save-' + n, next);
+        syncActions();
+        toast(next === '1' ? '이 이슈를 보관했어요' : '보관을 해제했어요');
+        return;
+      }
+      const share = e.target.closest('[data-share]');
+      if (share) {
+        const n = share.dataset.share;
+        const url = location.origin + location.pathname + '#shorts';
+        const text = 'K-POP INC. DAILY · Issue #' + n;
+        if (navigator.share) {
+          navigator.share({ title: text, url }).catch(() => {});
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text + ' — ' + url).then(() => toast('링크를 복사했어요')).catch(() => toast(url));
+          return;
+        }
+        toast(url);
+        return;
+      }
+      const cal = e.target.closest('[data-tocal]');
+      if (cal) {
+        location.hash = '#calendar';
+        setView('calendar');
+        return;
+      }
+      const open = e.target.closest('[data-open]');
+      if (open) {
+        openStory(open.dataset.open);
+        return;
+      }
+      const goIssues = e.target.closest('[data-goissues]');
+      if (goIssues) {
+        closeStory();
+        location.hash = '#issues';
+        setView('issues');
+        return;
+      }
+      if (e.target.closest('#dClose')) closeStory();
+      if (e.target.id === 'drawer') closeStory();
+      if (e.target.id === 'evm') closeEvent();
+      if (e.target.closest('#evmClose')) closeEvent();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeStory(); closeEvent(); }
+    });
+
+    function openStory(num) {
+      const it = ISSUES.find(i => i.num === num);
+      if (!it) return;
+      const paras = it.paras.slice(0, 4).map(p => '<p>' + p + '</p>').join('');
+      const metrics = it.metrics.map(m => '<div class="d-metric"><b>' + m.v + '</b><span>' + m.l + '</span></div>').join('');
+      const links = (it.links || []).slice(0, 4).map(l => '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + ' ↗</a>').join('');
+      $('#dContent').innerHTML =
+        '<div class="d-badge">ISSUE #' + it.num + ' · ' + it.date.replace(/-/g, '.').replace(/^2026\./, 'DEC ') + ' · ' + (it.kicker.split('·').pop() || '').trim() + '</div>' +
+        '<h2 class="d-head" id="dHead">' + it.headline + '</h2>' +
+        '<p class="d-dek">' + it.dek + '</p>' +
+        '<div class="d-metrics">' + metrics + '</div>' +
+        '<div class="d-body">' + paras + '</div>' +
+        (it.ko ? '<div class="d-ko"><strong>🇰🇷 핵심 요약</strong>' + it.ko.replace(/^<strong>[^<]*<\/strong>/, '') + '</div>' : '') +
+        '<div class="d-links">' +
+          '<button class="d-primary" data-goissues>전체 레이아웃에서 보기 →</button>' +
+          '<a href="' + it.pdf + '" download>' + it.pdf + '</a>' + links +
+        '</div>';
+      const d = $('#drawer');
+      d.classList.add('open');
+      d.querySelector('.drawer-sheet').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStory() {
+      const d = $('#drawer');
+      if (!d.classList.contains('open')) return;
+      d.classList.remove('open');
+      document.body.style.overflow = currentView === 'shorts' ? 'hidden' : '';
+    }
+
+    const feed = $('#sFeed');
+    if (feed) {
+      const slides = $$('.s-slide', feed);
+      const dots = $$('.s-dot');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting && en.intersectionRatio > 0.55) {
+            const i = Number(en.target.dataset.idx);
+            dots.forEach((d, k) => d.classList.toggle('on', k === i));
+          }
+        });
+      }, { root: feed, threshold: [0.55] });
+      slides.forEach(s => io.observe(s));
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* calendar                                                            */
+    /* ------------------------------------------------------------------ */
+    let calReady = false;
+    let calMonth = 0;               // index into CAL_MONTHS
+    let selDay = null;
+    let fRegion = 'all';
+    let fCat = 'all';
+    let calView = 'month';
+
+    const CAL_MONTHS = [
+      { y: 2026, m: 11 }, { y: 2027, m: 0 }, { y: 2027, m: 1 }, { y: 2027, m: 2 },
+      { y: 2027, m: 3 }, { y: 2027, m: 4 }, { y: 2027, m: 5 }
+    ];
+
+    function matches(ev) {
+      return (fRegion === 'all' || ev.r === fRegion) && (fCat === 'all' || ev.k === fCat);
+    }
+
+    function eventsOn(isoStr) {
+      return EVENTS.filter(ev => {
+        if (!matches(ev)) return false;
+        const a = ev.d, b = ev.e || ev.d;
+        return isoStr >= a && isoStr <= b;
+      });
+    }
+
+    function initCalendar() {
+      calReady = true;
+      const today = new Date();
+      const t = iso(today);
+      const firstKey = '2026-12-01';
+      const lastKey = '2027-06-30';
+      const anchor = (t >= firstKey && t <= lastKey) ? t : '2026-12-17';
+      const a = parseISO(anchor);
+      const idx = CAL_MONTHS.findIndex(m => m.y === a.getFullYear() && m.m === a.getMonth());
+      calMonth = idx >= 0 ? idx : 0;
+      selDay = anchor;
+      renderAll();
+      bindCal();
+    }
+
+    function bindCal() {
+      $$('.c-chip[data-region]').forEach(b => b.addEventListener('click', () => {
+        fRegion = b.dataset.region;
+        $$('.c-chip[data-region]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        renderAll();
+      }));
+      $$('.c-chip[data-cat]').forEach(b => b.addEventListener('click', () => {
+        fCat = b.dataset.cat;
+        $$('.c-chip[data-cat]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        renderAll();
+      }));
+      $('#cPrev').addEventListener('click', () => { if (calMonth > 0) { calMonth--; renderAll(); } });
+      $('#cNext').addEventListener('click', () => { if (calMonth < CAL_MONTHS.length - 1) { calMonth++; renderAll(); } });
+      $$('[data-cview]').forEach(b => b.addEventListener('click', () => {
+        calView = b.dataset.cview;
+        $$('[data-cview]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        renderAll();
+      }));
+      $('#cGrid').addEventListener('click', (e) => {
+        const cell = e.target.closest('.c-cell');
+        if (!cell || cell.classList.contains('is-empty')) return;
+        selDay = cell.dataset.day;
+        renderAll();
+      });
+      $('#cTimeline').addEventListener('click', (e) => {
+        const row = e.target.closest('[data-evi]');
+        if (row) openEvent(Number(row.dataset.evi));
+      });
+      $('#cDayList').addEventListener('click', (e) => {
+        const t = e.target.closest('[data-evi]');
+        if (t) openEvent(Number(t.dataset.evi));
+      });
+    }
+
+    function renderAll() {
+      const mo = CAL_MONTHS[calMonth];
+      const label = MONTHS[mo.m] + ' ' + mo.y;
+      const inMonth = EVENTS.filter(ev => {
+        if (!matches(ev)) return false;
+        const a = ev.d, b = ev.e || ev.d;
+        const first = iso(new Date(mo.y, mo.m, 1));
+        const last = iso(new Date(mo.y, mo.m + 1, 0));
+        return a <= last && b >= first;
+      });
+      $('#cMonthLabel').innerHTML = label + '<span id="cMonthCount">' + inMonth.length + ' events</span>';
+      $('#cTotal').textContent = EVENTS.filter(matches).length;
+      $('#cPrev').disabled = calMonth === 0;
+      $('#cNext').disabled = calMonth === CAL_MONTHS.length - 1;
+
+      const showMonth = calView === 'month';
+      $('#cBody').hidden = !showMonth;
+      $('#cTimeline').hidden = showMonth;
+      if (showMonth) { renderGrid(mo); renderDay(); }
+      else renderTimeline();
+    }
+
+    function renderGrid(mo) {
+      const g = $('#cGrid');
+      const first = new Date(mo.y, mo.m, 1);
+      const days = new Date(mo.y, mo.m + 1, 0).getDate();
+      const lead = first.getDay();
+      const t = iso(new Date());
+      let html = '';
+      for (let i = 0; i < lead; i++) html += '<button class="c-cell is-empty" tabindex="-1" aria-hidden="true"></button>';
+      for (let d = 1; d <= days; d++) {
+        const key = iso(new Date(mo.y, mo.m, d));
+        const evs = eventsOn(key);
+        const cats = [...new Set(evs.map(e => e.k))];
+        const cls = ['c-cell'];
+        if (evs.length) cls.push('has');
+        if (key === selDay) cls.push('sel');
+        if (key === t) cls.push('today');
+        const dots = cats.slice(0, 4).map(c => '<i class="c-dot ' + c + '"></i>').join('');
+        const mini = evs.length ? '<div class="c-mini">' + evs.length + '</div>' : '';
+        html += '<button class="' + cls.join(' ') + '" data-day="' + key + '" aria-label="' + key + ', ' + evs.length + ' events">' +
+          '<span class="c-dnum">' + d + '</span><div class="c-dots">' + dots + '</div>' + mini + '</button>';
+      }
+      g.innerHTML = html;
+      // pad to complete last row for tidy grid
+      const cells = lead + days;
+      const pad = (7 - (cells % 7)) % 7;
+      for (let i = 0; i < pad; i++) g.insertAdjacentHTML('beforeend', '<button class="c-cell is-empty" tabindex="-1" aria-hidden="true"></button>');
+    }
+
+    function renderDay() {
+      const key = selDay || iso(new Date());
+      const d = parseISO(key);
+      const evs = eventsOn(key).slice().sort((a, b) => a.d.localeCompare(b.d));
+      $('#cDayTitle').textContent = MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+      const dow = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()];
+      $('#cDayMeta').textContent = dow + ' · ' + (evs.length ? evs.length + '개 일정' : '일정 없음');
+      const list = $('#cDayList');
+      if (!evs.length) {
+        list.innerHTML = '<div class="c-empty">이 날짜에는 걸린 일정이 없어요. 점이 찍힌 날짜를 눌러 보세요 — 컴백·투어·전시·시상식이 지역별로 표시됩니다.</div>';
+        return;
+      }
+      list.innerHTML = evs.map(ev => {
+        const i = EVENTS.indexOf(ev);
+        return '<div class="c-ev">' +
+          '<div class="c-ev-top"><span class="c-ev-cat ' + ev.k + '">' + CAT_LABEL[ev.k] + '</span>' +
+          '<span class="c-ev-date">' + fmtRange(ev) + '</span></div>' +
+          '<p class="c-ev-t" data-evi="' + i + '">' + ev.t + '</p>' +
+          '<p class="c-ev-where">' + ev.c + (ev.cy && ev.cy !== '—' ? ' · ' + ev.cy : '') + ' · ' + REGION_LABEL[ev.r] + '</p>' +
+          '<p class="c-ev-note">' + ev.n + '</p>' +
+          '</div>';
+      }).join('');
+    }
+
+    function renderTimeline() {
+      const list = EVENTS.filter(matches).slice().sort((a, b) => a.d.localeCompare(b.d));
+      const byMonth = {};
+      list.forEach(ev => {
+        const k = ev.d.slice(0, 7);
+        (byMonth[k] = byMonth[k] || []).push(ev);
+      });
+      const html = Object.keys(byMonth).sort().map(k => {
+        const [y, m] = k.split('-').map(Number);
+        const rows = byMonth[k].map(ev => {
+          const i = EVENTS.indexOf(ev);
+          const a = parseISO(ev.d);
+          const b = ev.e ? parseISO(ev.e) : null;
+          const dateCell = '<b>' + a.getDate() + '</b>' + (b && ev.e !== ev.d ? (b.getMonth() === a.getMonth() ? '–' + b.getDate() : '–' + MON_SHORT[b.getMonth()] + ' ' + b.getDate()) : MON_SHORT[a.getMonth()]);
+          return '<div class="c-tl-row" data-evi="' + i + '">' +
+            '<div class="c-tl-date">' + dateCell + '</div>' +
+            '<div class="c-tl-body"><p class="c-tl-t">' + ev.t + '</p>' +
+            '<div class="c-tl-meta"><span class="c-ev-cat ' + ev.k + '">' + CAT_LABEL[ev.k] + '</span>' +
+            '<span>' + ev.c + (ev.cy && ev.cy !== '—' ? ' · ' + ev.cy : '') + '</span></div></div></div>';
+        }).join('');
+        return '<div class="c-tl-month"><div class="c-tl-h"><h3>' + MONTHS[m - 1] + ' ' + y + '</h3><span>' + byMonth[k].length + ' events</span></div>' + rows + '</div>';
+      }).join('');
+      $('#cTimeline').innerHTML = list.length ? html : '<div class="c-empty">조건에 맞는 일정이 없습니다. 필터를 바꿔 보세요.</div>';
+    }
+
+    function openEvent(i) {
+      const ev = EVENTS[i];
+      if (!ev) return;
+      const dstr = fmtRange(ev);
+      $('#evmCard').innerHTML =
+        '<div class="evm-k">' + CAT_LABEL[ev.k] + ' · ' + REGION_LABEL[ev.r] + '</div>' +
+        '<h3 class="evm-t" id="evmT">' + ev.t + '</h3>' +
+        '<div class="evm-row"><b>Date</b><span>' + dstr + '</span></div>' +
+        '<div class="evm-row"><b>Where</b><span>' + ev.c + (ev.cy && ev.cy !== '—' ? ' · ' + ev.cy : '') + '</span></div>' +
+        '<p class="evm-note">' + ev.n + '</p>' +
+        '<div class="evm-acts">' +
+          '<button class="primary" id="evmIcs">캘린더에 저장 (.ics)</button>' +
+          '<a href="' + ev.s + '" target="_blank" rel="noopener">출처 열기 ↗</a>' +
+          '<button id="evmClose">닫기</button>' +
+        '</div>';
+      $('#evm').classList.add('open');
+      $('#evmIcs').addEventListener('click', () => downloadICS(ev));
+    }
+
+    function closeEvent() {
+      $('#evm').classList.remove('open');
+    }
+
+    function downloadICS(ev) {
+      const stamp = (s) => s.replace(/-/g, '');
+      const end = ev.e || ev.d;
+      const endNext = (() => {
+        const d = parseISO(end);
+        d.setDate(d.getDate() + 1);
+        return iso(d);
+      })();
+      const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//K-POP INC DAILY//Global Calendar//EN', 'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:kpi-' + stamp(ev.d) + '-' + Math.abs(hash(ev.t)) + '@kpop-inc-daily',
+        'DTSTAMP:' + stamp(iso(new Date())) + 'T000000Z',
+        'DTSTART;VALUE=DATE:' + stamp(ev.d),
+        'DTEND;VALUE=DATE:' + stamp(endNext),
+        'SUMMARY:' + esc(ev.t),
+        'LOCATION:' + esc(ev.c + (ev.cy && ev.cy !== '—' ? ', ' + ev.cy : '')),
+        'DESCRIPTION:' + esc(ev.n + ' — source: ' + ev.s),
+        'URL:' + ev.s,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kpop-' + ev.d + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      toast('캘린더 파일을 만들었어요');
+    }
+
+    function hash(s) {
+      let h = 0;
+      for (let i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
+      return h;
+    }
+
+    /* extra readers for the shorts rail: calendar + book */
+    document.addEventListener('click', (e) => {
+      const cal = e.target.closest('[data-caljump]');
+      if (cal) {
+        location.hash = '#calendar';
+        setView('calendar');
+        if (calReady) {
+          const t = iso(new Date());
+          const idx = EVENTS.filter(matches).map(ev => ev.d).filter(d => d >= t).sort()[0];
+          if (idx) {
+            const d = parseISO(idx);
+            calMonth = Math.max(0, CAL_MONTHS.findIndex(m => m.y === d.getFullYear() && m.m === d.getMonth()));
+            selDay = idx;
+            renderAll();
+          }
+        }
+      }
+    });
+
+    /* boot */
+    syncActions();
+    routeFromHash();
+  </script>
+<script>
+
     // Category filtering
     const chips = document.querySelectorAll('.chip');
     const articles = document.querySelectorAll('[data-category]');
@@ -1209,6 +3957,7 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
       });
       document.getElementById('promo-desk').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+  
   </script>
 </body>
 </html>
