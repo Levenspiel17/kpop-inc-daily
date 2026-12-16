@@ -3664,22 +3664,28 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
       if (e.key === 'Escape') { closeStory(); closeEvent(); }
     });
 
+    function fmtIssueDate(date) {
+      const [y, m, d] = date.split('-');
+      return MON_SHORT[Number(m) - 1] + ' ' + Number(d) + ', ' + y;
+    }
+
     function openStory(num) {
       const it = ISSUES.find(i => i.num === num);
       if (!it) return;
       const paras = it.paras.slice(0, 4).map(p => '<p>' + p + '</p>').join('');
       const metrics = it.metrics.map(m => '<div class="d-metric"><b>' + m.v + '</b><span>' + m.l + '</span></div>').join('');
-      const links = (it.links || []).slice(0, 4).map(l => '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + ' ↗</a>').join('');
+      const links = (it.links || []).slice(0, 4).map(l => '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.label.replace(/\s*↗\s*$/, '') + ' ↗</a>').join('');
+      const ko = (it.ko || '').replace(/^\s*🇰🇷\s*핵심 요약\s*:?\s*/, '');
       $('#dContent').innerHTML =
-        '<div class="d-badge">ISSUE #' + it.num + ' · ' + it.date.replace(/-/g, '.').replace(/^2026\./, 'DEC ') + ' · ' + (it.kicker.split('·').pop() || '').trim() + '</div>' +
+        '<div class="d-badge">ISSUE #' + it.num + ' · ' + fmtIssueDate(it.date) + ' · ' + (it.kicker.split('·').pop() || '').trim() + '</div>' +
         '<h2 class="d-head" id="dHead">' + it.headline + '</h2>' +
         '<p class="d-dek">' + it.dek + '</p>' +
         '<div class="d-metrics">' + metrics + '</div>' +
         '<div class="d-body">' + paras + '</div>' +
-        (it.ko ? '<div class="d-ko"><strong>🇰🇷 핵심 요약</strong>' + it.ko.replace(/^<strong>[^<]*<\/strong>/, '') + '</div>' : '') +
+        (ko ? '<div class="d-ko"><strong>🇰🇷 핵심 요약</strong>' + ko + '</div>' : '') +
         '<div class="d-links">' +
           '<button class="d-primary" data-goissues>전체 레이아웃에서 보기 →</button>' +
-          '<a href="' + it.pdf + '" download>' + it.pdf + '</a>' + links +
+          '<a href="' + it.pdf + '" download>PDF 다운로드</a>' + links +
         '</div>';
       const d = $('#drawer');
       d.classList.add('open');
