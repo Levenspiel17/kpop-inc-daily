@@ -1806,7 +1806,6 @@
       gap: 2px;
       background: rgba(246, 242, 234, 0.04);
     }
-
     .c-viewtoggle button {
       appearance: none;
       border: 0;
@@ -3413,8 +3412,6 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
           <button class="c-chip" data-cat="release" aria-pressed="false">Comeback / Release</button>
           <button class="c-chip" data-cat="culture" aria-pressed="false">K-Culture / Expo</button>
           <button class="c-chip" data-cat="award" aria-pressed="false">Awards / Festival</button>
-        </div>
-        <div class="c-frow">
           <div class="c-viewtoggle" role="group" aria-label="View">
             <button data-cview="month" aria-pressed="true">Month</button>
             <button data-cview="list" aria-pressed="false">Timeline</button>
@@ -3807,7 +3804,7 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
         const last = iso(new Date(mo.y, mo.m + 1, 0));
         return a <= last && b >= first;
       });
-      $('#cMonthLabel').innerHTML = label + '<span id="cMonthCount">· ' + inMonth.length + ' events</span>';
+      $('#cMonthLabel').innerHTML = label + '<span id="cMonthCount"> · ' + inMonth.length + (inMonth.length === 1 ? ' event' : ' events') + '</span>';
       $('#cTotal').textContent = EVENTS.filter(matches).length;
       $('#cPrev').disabled = calMonth === 0;
       $('#cNext').disabled = calMonth === CAL_MONTHS.length - 1;
@@ -3839,7 +3836,7 @@ Disclosure: I wrote a short Kindle case study on K-pop's soft-power machinery (1
         let dots = cats.slice(0, 4).map(c => '<i class="c-dot ' + c + '"></i>').join('');
         if (!dots && evs.length) dots = '<i class="c-dot cont"></i>';
         const mini = evs.length ? '<div class="c-mini">' + evs.length + '</div>' : '';
-        html += '<button class="' + cls.join(' ') + '" data-day="' + key + '" aria-label="' + key + ', ' + evs.length + ' events">' +
+        html += '<button class="' + cls.join(' ') + '" data-day="' + key + '" aria-label="' + key + ', ' + evs.length + (evs.length === 1 ? ' event' : ' events') + '">' +
           '<span class="c-dnum">' + d + '</span><div class="c-dots">' + dots + '</div>' + mini + '</button>';
       }
       g.innerHTML = html;
