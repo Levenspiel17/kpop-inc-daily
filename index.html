@@ -1758,6 +1758,52 @@
       color: var(--s-ink);
     }
 
+    /* ---------------- brand QR (데스크톱 → 폰) ---------------- */
+    .brand-qr {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 22px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--s-line);
+      border-radius: 14px;
+      background: var(--s-bg-2);
+    }
+
+    .brand-qr img {
+      width: 92px;
+      height: 92px;
+      padding: 6px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .brand-qr-t {
+      font-family: var(--s-mono);
+      font-size: 11px;
+      line-height: 1.75;
+      color: var(--s-faint);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-qr-t b {
+      display: block;
+      font-family: var(--s-label);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      margin-bottom: 4px;
+    }
+
+    .brand-qr-t a {
+      color: var(--s-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--s-line-2);
+    }
+
     .c-wrap {
       max-width: 1180px;
       margin: 0 auto;
@@ -3556,6 +3602,16 @@ Disclosure: I wrote a 107-page Kindle case study on K-pop's soft-power machinery
         <a href="https://www.kculture-insider.com/2026/12/kpop-concerts-2027.html" target="_blank" rel="noopener">K-Culture Insider's 2027 tour desk</a>
         and the primary sources linked inside Issue #09. Schedules change: re-check the artist or promoter before booking travel.
         Times are local to each city unless marked KST.
+      </div>
+
+      <div class="brand-qr">
+        <img src="https://levenspiel17.github.io/kpop-inc-daily/qr/kpop-qr.png" width="92" height="92"
+             alt="K-POP INC. DAILY QR — 스캔하면 이 매거진이 열립니다" loading="lazy" />
+        <div class="brand-qr-t">
+          <b>Scan · Read on your phone</b>
+          휴대폰 카메라로 QR을 스캔하면 이 매거진이 그대로 열립니다 — 매일 10:30 KST 새 호.<br />
+          <a href="https://levenspiel17.github.io/kpop-inc-daily/">levenspiel17.github.io/kpop-inc-daily</a>
+        </div>
       </div>
     </div>
   </section>
