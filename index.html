@@ -1164,6 +1164,21 @@
       stroke-linejoin: round;
     }
 
+    /* secondary (free brief) button beside the book CTA */
+    .s-btn-alt {
+      background: transparent;
+      color: var(--s-ink);
+      border: 1px solid rgba(246, 242, 234, 0.26);
+      box-shadow: none;
+      font-weight: 600;
+    }
+
+    .s-btn-alt:hover {
+      background: rgba(246, 242, 234, 0.08);
+      border-color: rgba(246, 242, 234, 0.46);
+      box-shadow: none;
+    }
+
     .s-hint {
       font-family: var(--s-mono);
       font-size: 10px;
@@ -1448,6 +1463,11 @@
         text-transform: uppercase;
       }
 
+      .s-panel-book + .s-panel-book {
+        border-top: 0;
+        padding-top: 9px;
+      }
+
       .s-rail {
         right: 20px;
         bottom: 50%;
@@ -1513,6 +1533,57 @@
       margin: 0 0 22px;
       max-width: 62ch;
       line-height: 1.6;
+    }
+
+    /* free 4-page brief download, between the archive intro and the cards */
+    .iss-brief {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin: 0 0 24px;
+      max-width: 640px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .iss-brief:hover {
+      border-color: var(--accent);
+    }
+
+    .iss-brief-k {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+    .iss-brief-t {
+      flex: 1 1 200px;
+      min-width: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .iss-brief-a {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
     .iss-grid {
@@ -2888,6 +2959,7 @@
               </div>
               <div class="s-cta">
                 <a class="s-btn" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Read on Amazon Kindle <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></a>
+                <a class="s-btn s-btn-alt" href="https://levenspiel17.github.io/kpop-inc-daily/K-POP-Soft-Power-Preview.pdf" target="_blank" rel="noopener">Free 4-Page Brief (PDF) ↓</a>
                 <span class="s-hint"><span class="s-chev">↺</span> back to issues</span>
               </div>
             </div>
@@ -2901,6 +2973,7 @@
                 <li>Each calendar entry links to the announcement it came from.</li>
               </ul>
               <a class="s-panel-book" href="https://levenspiel17.github.io/kpop-inc-daily/" target="_blank" rel="noopener">Free web edition <span>↗</span></a>
+              <a class="s-panel-book" href="https://levenspiel17.github.io/kpop-inc-daily/K-POP-Soft-Power-Preview.pdf" target="_blank" rel="noopener">Free brief · 4-page PDF <span>↓</span></a>
             </aside>
           </div>
         </div>
@@ -2947,6 +3020,11 @@
       <div class="iss-eyebrow">Archive · Issue #01 – #09 · Dec 9 – 17, 2026</div>
       <h2 class="iss-title">Every issue, <em>in full</em>.</h2>
       <p class="iss-sub">Nine daily editions. Open any issue to read the cover story in the drawer, or jump into the full editorial layout — dispatches, Korean briefs, the events radar and the PDF edition — below.</p>
+      <a class="iss-brief" href="https://levenspiel17.github.io/kpop-inc-daily/K-POP-Soft-Power-Preview.pdf" target="_blank" rel="noopener">
+        <span class="iss-brief-k">Free PDF</span>
+        <span class="iss-brief-t"><b>Download the 4-page brief</b> — the ten numbers behind the book, with their sources, in one read.</span>
+        <span class="iss-brief-a">Download ↓</span>
+      </a>
       <div class="iss-grid">
 
         <article class="iss-card" style="--hue:120">
