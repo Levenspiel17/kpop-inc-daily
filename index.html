@@ -974,6 +974,102 @@
       border-left-color: #ff3b7f;
     }
 
+    /* ---------------- inline newsletter signup (Substack embed) ---------------- */
+    .nl-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin: 0 0 26px;
+      max-width: 960px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+    }
+
+    @media (min-width: 880px) {
+      .nl-box {
+        grid-template-columns: minmax(0, 1fr) 480px;
+        gap: 22px;
+        align-items: center;
+        padding: 22px 22px 20px;
+      }
+    }
+
+    .nl-box-copy { min-width: 0; }
+
+    .nl-box-k {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+    }
+
+    .nl-box-title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.5vw, 26px);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .nl-box-sub {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .nl-box-sub a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .nl-box-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      color: var(--ink-faint);
+      margin: 0;
+    }
+
+    .nl-box-form { min-width: 0; }
+
+    .nl-embed {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: 480px;
+      margin: 0 auto;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .nl-box-fallback {
+      display: block;
+      width: fit-content;
+      margin: 10px auto 0;
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nl-box-fallback:hover { text-decoration: underline; }
+
     /* ---------------- story photos (Cherry-feed style) ---------------- */
     .s-photo {
       position: absolute;
@@ -3400,6 +3496,18 @@
         <span class="iss-brief-t"><b>K-POP INC. DAILY in your inbox</b> — subscribe free; a new issue lands every morning at 8:30 AM KST.</span>
         <span class="iss-brief-a">Subscribe ↗</span>
       </a>
+      <section class="nl-box" id="newsletter" aria-labelledby="nlTitle">
+        <div class="nl-box-copy">
+          <span class="nl-box-k">Free newsletter</span>
+          <h3 class="nl-box-title" id="nlTitle">Get K-POP INC. DAILY in your inbox every morning at 8:30 AM KST — free.</h3>
+          <p class="nl-box-sub">Includes insights from <a href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Soft Power Case Study: K-POP INC.</a></p>
+          <p class="nl-box-note">Enter your email to subscribe — Manage / unsubscribe anytime. Every email includes an unsubscribe link.</p>
+        </div>
+        <div class="nl-box-form">
+          <iframe class="nl-embed" src="https://kpopincdaily.substack.com/embed?utm_source=kpop_daily&amp;utm_medium=site_issues_inline&amp;utm_campaign=newsletter" title="Subscribe to the K-POP INC. DAILY newsletter by email" loading="lazy" scrolling="no" frameborder="0"></iframe>
+          <a class="nl-box-fallback" href="https://kpopincdaily.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_issues_inline&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Or subscribe on Substack ↗</a>
+        </div>
+      </section>
       <div class="iss-grid">
 
         <article class="iss-card" style="--hue:230">
