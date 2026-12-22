@@ -896,6 +896,36 @@
       }
     }
 
+    .v2nav-sub {
+      display: none;
+      font-family: var(--s-label);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      text-decoration: none;
+      border: 1px solid rgba(255, 59, 127, 0.45);
+      border-radius: 999px;
+      padding: 7px 13px;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    .v2nav-sub:hover {
+      background: rgba(255, 59, 127, 0.12);
+    }
+
+    @media (min-width: 1080px) {
+      .v2nav-sub {
+        display: inline-block;
+      }
+    }
+
+    .iss-subcta {
+      margin-top: -14px;
+      border-left-color: #ff3b7f;
+    }
+
     /* ---------------- shorts feed ---------------- */
     .s-feed {
       height: 100dvh;
@@ -2674,7 +2704,7 @@
       <button class="v2nav-tab" role="tab" data-go="issues" aria-selected="false" aria-controls="view-issues">Issues<span class="only-wide"> (Archive)</span></button>
       <button class="v2nav-tab" role="tab" data-go="calendar" aria-selected="false" aria-controls="view-calendar">Calendar</button>
     </div>
-    <a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>  </nav>
+    <a class="v2nav-sub" href="https://kpopincdaily.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a><a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>  </nav>
 
   <!-- ============================ SHORTS FEED ============================ -->
   <section id="view-shorts" class="v2view" aria-label="For You — shorts feed">
@@ -3240,6 +3270,11 @@
         <span class="iss-brief-k">Free PDF</span>
         <span class="iss-brief-t"><b>Download the 4-page brief</b> — the ten numbers behind the book, with their sources, in one read.</span>
         <span class="iss-brief-a">Download ↓</span>
+      </a>
+      <a class="iss-brief iss-subcta" href="https://kpopincdaily.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_issues&amp;utm_campaign=newsletter" target="_blank" rel="noopener">
+        <span class="iss-brief-k">Free newsletter</span>
+        <span class="iss-brief-t"><b>K-POP INC. DAILY in your inbox</b> — subscribe free; a new issue lands every morning at 8:30 AM KST.</span>
+        <span class="iss-brief-a">Subscribe ↗</span>
       </a>
       <div class="iss-grid">
 
