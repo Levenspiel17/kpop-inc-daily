@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free Preview — K-POP INC. DAILY</title>
+  <meta name="description" content="A free preview of K-POP INC. DAILY: today's K-POP Calendar Snapshot and the 30-second photo-news brief. Readers of Soft Power Case Study: K-POP INC. (2027 Updated Edition) get full access to daily photo news dispatches, the live K-POP schedule calendar (198+ events), archives, and daily newsletter summaries." />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0e'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' font-weight='700' font-style='italic' text-anchor='middle' fill='%23ff3b7f'%3EK%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="K-POP INC. DAILY" />
+  <meta property="og:title" content="Free Preview — K-POP INC. DAILY" />
+  <meta property="og:description" content="A free look inside the daily K-POP dispatch: the live calendar snapshot and the 30-second photo-news brief." />
+  <meta property="og:url" content="https://kpop-inc-daily.vercel.app/preview/" />
+  <meta property="og:image" content="https://kpop-inc-daily.vercel.app/images/preview/issue-15-topnews-photocard.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KpopIncDaily" />
+  <meta name="twitter:creator" content="@KpopIncDaily" />
+  <meta name="twitter:title" content="Free Preview — K-POP INC. DAILY" />
+  <meta name="twitter:description" content="A free look inside the daily K-POP dispatch: the live calendar snapshot and the 30-second photo-news brief." />
+  <meta name="twitter:image" content="https://kpop-inc-daily.vercel.app/images/preview/issue-15-topnews-photocard.jpg" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f2ede4;
+      --ink: #121215;
+      --ink-muted: #5c5a55;
+      --ink-faint: #8c8880;
+      --rule: #e2dbd0;
+      --rule-strong: #121215;
+      --accent: #d91e5b;
+      --accent-soft: rgba(217, 30, 91, 0.09);
+      --gold: #9a6b12;
+      --gold-soft: rgba(154, 107, 18, 0.1);
+      --shadow: 0 10px 30px rgba(18, 18, 21, 0.06);
+      --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+      --font-label: 'Barlow Condensed', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0e;
+        --surface: #15151a;
+        --surface-alt: #1d1d24;
+        --ink: #f3f0e8;
+        --ink-muted: #aba69c;
+        --ink-faint: #736f68;
+        --rule: #282832;
+        --rule-strong: #f3f0e8;
+        --accent: #ff3b7f;
+        --accent-soft: rgba(255, 59, 127, 0.14);
+        --gold: #e0b354;
+        --gold-soft: rgba(224, 179, 84, 0.14);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top edition strip */
+    .edition-bar {
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 14px;
+      flex-wrap: wrap;
+    }
+
+    .edition-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Masthead */
+    .masthead {
+      padding: 22px 0 16px;
+      border-bottom: 3px double var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 8.4vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      margin: 0;
+    }
+
+    .brand-title span { color: var(--accent); font-style: italic; }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 5px 12px;
+      white-space: nowrap;
+    }
+
+    .masthead-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .masthead-tagline {
+      font-family: var(--font-label);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    /* Hero */
+    .hero { padding: 26px 0 6px; }
+
+    .hero .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(30px, 7.4vw, 46px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+
+    .hero h1 em { color: var(--accent); font-style: italic; }
+
+    .hero .lede {
+      font-size: clamp(16px, 3.8vw, 18px);
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 44em;
+    }
+
+    /* Notice */
+    .notice {
+      margin: 22px 0 6px;
+      padding: 16px 18px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: clamp(15px, 3.6vw, 16.5px);
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .notice strong { font-weight: 700; }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 22px 0 8px;
+    }
+
+    @media (min-width: 760px) {
+      .cards { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    }
+
+    figure.card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    figure.card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      background: #0b0b0e;
+    }
+
+    figure.card figcaption {
+      padding: 11px 14px 13px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    figure.card figcaption .tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    figure.card figcaption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Unlock list */
+    .unlock { padding: 20px 0 4px; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .unlock-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 620px) {
+      .unlock-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .unlock-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 13px 14px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+
+    .unlock-item .mark {
+      flex: 0 0 auto;
+      margin-top: 4px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .unlock-item h3 {
+      font-family: var(--font-label);
+      font-size: 17px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0 0 2px;
+    }
+
+    .unlock-item p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* CTA buttons */
+    .cta {
+      padding: 26px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 660px) {
+      .cta { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 22px;
+      border-radius: 6px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-book {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-sub {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--rule-strong);
+    }
+
+    @media (min-width: 660px) {
+      .btn { flex: 1 1 280px; }
+    }
+
+    .hub {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    @media (min-width: 660px) {
+      .hub { text-align: left; }
+    }
+
+    .hub a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid var(--accent-soft);
+      padding-bottom: 1px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 26px;
+      border-top: 1px solid var(--rule);
+      padding: 16px 0 calc(28px + env(safe-area-inset-bottom));
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px 14px;
+      flex-wrap: wrap;
+      text-transform: uppercase;
+    }
+
+    .footer a { color: var(--ink-muted); text-decoration: none; }
+    .footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="edition-bar wrap">
+    <span class="edition-live"><span class="pulse-dot" aria-hidden="true"></span>Free Preview · Issue #15</span>
+    <span>Vol. 01 · Dec 23, 2026 · 8:30 AM KST</span>
+  </div>
+
+  <header class="masthead wrap">
+    <div class="masthead-top">
+      <h1 class="brand-title">K-POP <span>INC.</span> DAILY</h1>
+      <span class="masthead-kicker">Free Preview</span>
+    </div>
+    <div class="masthead-sub">
+      <span class="masthead-tagline">Soft Power, Fandom Economics &amp; Global Culture</span>
+      <span>Curated by Levenspiel ESP</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">From today's issue</div>
+      <h1>The daily dispatch on the <em>K-POP machine.</em></h1>
+      <p class="lede">Two cards from Issue #15 — the calendar readers plan around, and the 30-second brief that opens the morning.</p>
+    </section>
+
+    <section class="notice" aria-label="About this preview">
+      <p>This is a free preview. Readers of <strong>《Soft Power Case Study: K-POP INC. (2027 Updated Edition)》</strong> get full access to daily photo news dispatches, the live K-POP schedule calendar (198+ events), archives, and daily newsletter summaries.</p>
+    </section>
+
+    <section class="cards" aria-label="Preview cards">
+      <figure class="card">
+        <img src="/images/preview/issue-15-topnews-photocard.webp" onerror="this.onerror=null;this.src='/images/preview/issue-15-topnews-photocard.jpg';" width="1200" height="960" loading="eager" alt="K-POP INC. DAILY Issue #15 — Today in 30 Seconds: four photo-news stories with source photos and captions." />
+        <figcaption>
+          <span class="tag">Today in 30 Seconds</span>
+          <strong>Issue #15 · Dec 23, 2026</strong> — BTS closes Singapore and hands the torch to Jakarta, SBS Gayo Daejeon turns 30, Billboard's long tail, and the year in numbers.
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <img src="/images/preview/issue-15-calendar-photocard.webp" onerror="this.onerror=null;this.src='/images/preview/issue-15-calendar-photocard.jpg';" width="1200" height="960" loading="eager" alt="K-POP INC. DAILY K-POP Calendar Snapshot for Dec 23 – Jan 6: six dated entries from a 198+ event tracker." />
+        <figcaption>
+          <span class="tag">K-POP Calendar Snapshot</span>
+          <strong>Dec 23 – Jan 6</strong> — Six dated entries from the live calendar: 198+ tracked events across Seoul, Jakarta, Fukuoka, Tokyo, and beyond.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="unlock" aria-label="What the full edition includes">
+      <p class="section-label">With the book, readers unlock</p>
+      <div class="unlock-grid">
+        <div class="unlock-item">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h3>Photo News Dispatches</h3>
+            <p>Daily dispatches with source photos, credits, and captions — published 8:30 AM KST.</p>
+          </div>
+        </div>
+        <div class="unlock-item">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h3>Live K-POP Schedule Calendar</h3>
+            <p>198+ dated events: comebacks, world tours, fan meetings, festivals, awards, and expos.</p>
+          </div>
+        </div>
+        <div class="unlock-item">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h3>30-Second Daily Summary</h3>
+            <p>Today in 30 Seconds — four stories, key figures, and the numbers that matter.</p>
+          </div>
+        </div>
+        <div class="unlock-item">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h3>Archives &amp; Daily Newsletter</h3>
+            <p>Every past issue, PDF editions, and the daily newsletter in your inbox.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-label="Get the book or subscribe">
+      <a class="btn btn-book" href="https://www.amazon.com/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Get the Book on Amazon ↗</a>
+      <a class="btn btn-sub" href="https://levenspielmag.substack.com/" target="_blank" rel="noopener">Subscribe Free to Daily Newsletter ↗</a>
+      <p class="hub">More from Levenspiel ESP — <a href="https://levenspiel-esp.vercel.app/" target="_blank" rel="noopener">levenspiel-esp.vercel.app ↗</a></p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>K-POP INC. DAILY · Free Preview</span>
+    <span>Next dispatch: tomorrow 8:30 AM KST · <a href="https://x.com/KpopIncDaily" target="_blank" rel="noopener">@KpopIncDaily</a></span>
+  </footer>
+
+  <!-- Vercel Web Analytics (free Hobby) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
