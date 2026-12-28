@@ -393,27 +393,54 @@
     var on = key === view ? ' col-on' : '';
     var v = '', sub = '';
     var cl = 'c-plat' + on;
+    var inner = '';
 
     if (key === 'melon') {
-      if (song.melon == null) return '<td class="' + cl + ' cen"><span class="na" title="공개 위클리 차트 데이터 미수집">미집계</span></td>';
-      v = String(song.melon);
-      sub = song.melonNote ? song.melonNote : '';
+      if (song.melon == null) inner = '<span class="na" title="공개 위클리 차트 데이터 미수집">미집계</span>';
+      else { v = String(song.melon); sub = song.melonNote ? song.melonNote : ''; }
     } else if (key === 'circle') {
-      if (song.circle == null) return '<td class="' + cl + ' cen"><span class="na" title="공개 톱10 밖 — 미수집">미집계</span></td>';
-      v = String(song.circle);
-      sub = song.circlePts || '';
+      if (song.circle == null) inner = '<span class="na" title="공개 톱10 밖 — 미수집">미집계</span>';
+      else { v = String(song.circle); sub = song.circlePts || ''; }
     } else if (key === 'spotify') {
-      if (song.spotify == null) return '<td class="' + cl + ' cen"><span class="na" title="공개 위클리 차트 데이터 미수집">미집계</span></td>';
-      v = String(song.spotify);
-      sub = song.spotifyStreams || '';
+      if (song.spotify == null) inner = '<span class="na" title="공개 위클리 차트 데이터 미수집">미집계</span>';
+      else { v = String(song.spotify); sub = song.spotifyStreams || ''; }
     } else if (key === 'billboard') {
-      if (song.billboard == null) return '<td class="' + cl + ' cen"><span class="dash">—</span></td>';
-      v = String(song.billboard.rank);
-      sub = song.billboard.chart;
+      if (song.billboard == null) inner = '<span class="dash">—</span>';
+      else { v = String(song.billboard.rank); sub = song.billboard.chart; }
     }
 
-    return '<td class="' + cl + ' cen"><span class="v">' + esc(v) + '</span>' +
-      (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</td>';
+    if (!inner) {
+      inner = '<span class="v">' + esc(v) + '</span>' +
+        (sub ? '<span class="sub">' + esc(sub) + '</span>' : '');
+    }
+
+    var tip = sub && sub !== 'NEW PEAK' ? (v + '위 · ' + sub) : v + '위';
+    return '<td class="' + cl + ' cen" title="' + esc(v ? tip : '') + '"><div class="c-plat-in">' + inner + '</div></td>';
+  }
+
+  /* mobile 1-line row: compact M/C/S/B rank tokens at the right edge.
+     In ALL view the best placement is gold; with a platform chip the selected
+     chart's rank is gold. */
+  function miniPlats(song, view) {
+    var keys = ['melon', 'circle', 'spotify', 'billboard'];
+    var letters = { melon: 'M', circle: 'C', spotify: 'S', billboard: 'B' };
+    var names = { melon: 'Melon', circle: 'Circle', spotify: 'Spotify', billboard: 'Billboard' };
+    function val(k) {
+      if (k === 'billboard') return song.billboard ? song.billboard.rank : null;
+      return song[k] == null ? null : song[k];
+    }
+    var bestKey = null, bestVal = Infinity;
+    keys.forEach(function (k) {
+      var v = val(k);
+      if (v != null && v < bestVal) { bestVal = v; bestKey = k; }
+    });
+    var activeKey = view === 'all' ? bestKey : view;
+    return '<span class="crow-plats" aria-hidden="true">' + keys.map(function (k) {
+      var v = val(k);
+      var cls = 'mp' + (k === activeKey ? ' on' : '') + (v == null ? ' off' : '');
+      var tip = names[k] + ' ' + (v == null ? '미진입 · 미집계' : v + '위');
+      return '<span class="' + cls + '" title="' + tip + '"><i>' + letters[k] + '</i>' + (v == null ? '–' : v) + '</span>';
+    }).join('') + '</span>';
   }
 
   function mobilePlat(song, key, view) {
@@ -506,12 +533,13 @@
       tbody.innerHTML = rows.map(function (r) {
         var s = r.s;
         var title = esc(s.title) + (s.ko ? '<span class="ko">' + esc(s.ko) + '</span>' : '');
+        var fullTitle = s.title + (s.ko ? ' (' + s.ko + ')' : '');
         return '<tr>' +
-          '<td><div class="c-rank">' + esc(r.rank) + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</div></td>' +
+          '<td class="c-rankcell"><div class="c-rank">' + esc(r.rank) + '</div></td>' +
           '<td class="c-chg">' + changeHTML(r.chg) + '</td>' +
-          '<td class="c-song"><div class="c-title">' + title + '</div><div class="c-artist">' + esc(s.artist) + '</div></td>' +
+          '<td class="c-song"><div class="c-song-in"><div class="c-title" title="' + esc(fullTitle) + '">' + title + '</div><div class="c-artist" title="' + esc(s.artist) + '">' + esc(s.artist) + '</div></div></td>' +
           platCell(s, 'melon', view) + platCell(s, 'circle', view) + platCell(s, 'spotify', view) + platCell(s, 'billboard', view) +
-          '<td class="c-comment">' + esc(s.comment) + '</td>' +
+          '<td class="c-comment"><span class="c-comment-in" title="' + esc(s.comment) + '">' + esc(s.comment) + '</span></td>' +
         '</tr>';
       }).join('');
 
@@ -524,17 +552,20 @@
 
       cards.innerHTML = rows.map(function (r) {
         var s = r.s;
-        var title = esc(s.title) + (s.ko ? '<span class="ko"> ' + esc(s.ko) + '</span>' : '');
+        var title = esc(s.title) + (s.ko ? '<span class="ko">' + esc(s.ko) + '</span>' : '');
         return '<article class="ccard">' +
-          '<div class="ccard-top">' +
-            '<div class="ccard-rank">' + esc(r.rank) + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</div>' +
-            '<div class="ccard-chg c-chg">' + changeHTML(r.chg) + '</div>' +
-            '<div><div class="ccard-title">' + title + '</div><div class="ccard-artist">' + esc(s.artist) + '</div></div>' +
+          '<button type="button" class="crow" aria-expanded="false">' +
+            '<span class="crow-rank">' + esc(r.rank) + '</span>' +
+            '<span class="crow-chg c-chg">' + changeHTML(r.chg) + '</span>' +
+            '<span class="crow-song"><span class="crow-title">' + title + '</span><span class="crow-artist">' + esc(s.artist) + '</span></span>' +
+            miniPlats(s, view) +
+          '</button>' +
+          '<div class="ccard-detail" hidden>' +
+            '<div class="ccard-plats">' +
+              mobilePlat(s, 'melon', view) + mobilePlat(s, 'circle', view) + mobilePlat(s, 'spotify', view) + mobilePlat(s, 'billboard', view) +
+            '</div>' +
+            '<div class="ccard-comment">' + esc(s.comment) + '</div>' +
           '</div>' +
-          '<div class="ccard-plats">' +
-            mobilePlat(s, 'melon', view) + mobilePlat(s, 'circle', view) + mobilePlat(s, 'spotify', view) + mobilePlat(s, 'billboard', view) +
-          '</div>' +
-          '<div class="ccard-comment">' + esc(s.comment) + '</div>' +
         '</article>';
       }).join('');
 
@@ -543,9 +574,26 @@
       });
       if (note) {
         var pn = (C.platform_notes || {})[view] || '';
-        note.innerHTML = '<span class="vn-k">View</span> ' + esc(pn) + ' · <span>' + rows.length + '곡</span>';
+        note.innerHTML = '<span class="vn-k">View</span> ' + esc(pn) + ' · <span>' + rows.length + '곡</span>' +
+          '<span class="vn-hint">각 곡을 누르면 4개 차트 세부 순위와 한줄 코멘트가 열립니다</span>';
       }
       if (cards) cards.scrollTop = 0;
+    }
+
+    // mobile: tap a row to expand the 4-chart detail + comment
+    if (cards) {
+      cards.addEventListener('click', function (ev) {
+        var t = ev.target;
+        var btn = t && t.closest ? t.closest('.crow') : null;
+        if (!btn) return;
+        var card = btn.closest('.ccard');
+        var det = card ? card.querySelector('.ccard-detail') : null;
+        if (!det) return;
+        var open = !card.classList.contains('is-open');
+        card.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        det.hidden = !open;
+      });
     }
 
     chips.forEach(function (c) {
