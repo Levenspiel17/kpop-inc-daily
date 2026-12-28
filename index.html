@@ -820,12 +820,16 @@
       --s-label: 'Barlow Condensed', 'Pretendard', sans-serif;
       --s-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-h: 58px;
+      --ribbon-h: 38px;
+      --head-h: calc(var(--nav-h) + var(--ribbon-h));
     }
 
     body.v2 {
       background: var(--s-bg);
       color: var(--s-ink);
       padding-bottom: 0;
+      /* clip (not hidden) keeps body from becoming a scroll container, so position: sticky works */
+      overflow-x: clip;
     }
 
     body.v2[data-view="shorts"] {
@@ -833,17 +837,149 @@
       height: 100dvh;
     }
 
-    /* ---------------- top navigation ---------------- */
-    .v2nav {
+    /* ---------------- top header: Vercel CTA ribbon + navigation ---------------- */
+    .v2head {
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 60;
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .v2ribbon {
+      position: relative;
+      height: var(--ribbon-h);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(120% 220% at 6% 50%, rgba(255, 255, 255, 0.38), transparent 44%),
+        linear-gradient(96deg, #ff3b7f 0%, #ff5a8f 24%, #a94bff 60%, #e6bd6a 100%);
+      color: #16030b;
+    }
+
+    .v2ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, 0.3) 48%, transparent 62%);
+      transform: translateX(-110%);
+      animation: rb-sheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rb-sheen {
+      0%, 52% { transform: translateX(-110%); }
+      88%, 100% { transform: translateX(110%); }
+    }
+
+    .v2ribbon-in {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 12px;
+      color: inherit;
+      text-decoration: none;
+      font-family: var(--s-sans);
+    }
+
+    .v2ribbon-k {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-family: var(--s-label);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(22, 3, 11, 0.9);
+      color: #ffe6b8;
+    }
+
+    .v2ribbon-k i { font-style: normal; color: #ffd36e; }
+
+    .v2ribbon-t {
+      font-family: var(--s-serif);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .v2ribbon-u {
+      font-family: var(--s-mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    .v2ribbon-a {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.16s ease;
+    }
+
+    .v2ribbon-in:hover .v2ribbon-a { transform: translate(2px, -2px); }
+    .v2ribbon-in:hover .v2ribbon-t { text-decoration: underline; text-underline-offset: 3px; }
+
+    .v2ribbon.is-live .v2ribbon-in { gap: 8px; cursor: default; }
+
+    .v2ribbon-jump {
+      appearance: none;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(22, 3, 11, 0.32);
+      border-radius: 999px;
+      padding: 4px 11px;
+      background: rgba(255, 255, 255, 0.34);
+      color: #16030b;
+      font-family: var(--s-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .v2ribbon-jump:hover { background: rgba(22, 3, 11, 0.9); color: #ffe6b8; }
+
+    @media (max-width: 680px) {
+      .v2ribbon-u { display: none; }
+      .v2ribbon-k { font-size: 9px; padding: 3px 7px; letter-spacing: 0.1em; }
+      .v2ribbon-t { font-size: 13px; }
+      .v2ribbon-jump { padding: 3px 9px; font-size: 11px; }
+      .v2ribbon .hide-sm { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .v2ribbon-in { gap: 7px; padding: 0 8px; }
+    }
+
+    @media (min-width: 720px) {
+      :root { --ribbon-h: 40px; }
+      .v2ribbon-k { font-size: 11px; padding: 4px 10px; }
+      .v2ribbon-t { font-size: 15.5px; }
+      .v2ribbon-u { font-size: 11px; }
+    }
+
+    .v2nav {
+      position: relative;
       height: var(--nav-h);
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 0 14px;
-      padding-top: env(safe-area-inset-top);
       background: linear-gradient(to bottom, rgba(8, 8, 11, 0.92), rgba(8, 8, 11, 0.55) 70%, rgba(8, 8, 11, 0));
       backdrop-filter: blur(14px) saturate(140%);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -1145,16 +1281,18 @@
       padding: 7px 12px;
     }
 
-    /* ---------------- shorts feed ---------------- */
+    /* ---------------- shorts feed · horizontal auto-swipe carousel ---------------- */
     .s-feed {
+      display: flex;
+      flex-direction: row;
       height: 100dvh;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-snap-type: y mandatory;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      overscroll-behavior-y: contain;
+      overscroll-behavior-x: contain;
     }
 
     .s-feed::-webkit-scrollbar {
@@ -1163,16 +1301,21 @@
 
     .s-slide {
       position: relative;
+      flex: 0 0 100%;
+      width: 100%;
       height: 100dvh;
-      min-height: 100dvh;
+      min-height: 0;
       scroll-snap-align: start;
-      scroll-snap-stop: always;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      padding: calc(var(--nav-h) + env(safe-area-inset-top) + 10px) 0 calc(18px + env(safe-area-inset-bottom));
+      padding: calc(var(--head-h) + env(safe-area-inset-top) + 10px) 0 calc(82px + env(safe-area-inset-bottom));
       overflow: hidden;
       isolation: isolate;
       background: var(--s-bg);
+    }
+
+    .s-slide.s-clone {
+      pointer-events: none;
     }
 
     /* per-issue art */
@@ -1445,8 +1588,8 @@
     }
 
     @keyframes s-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
     }
 
     /* desktop side panel */
@@ -1458,7 +1601,7 @@
     .s-rail {
       position: absolute;
       right: 8px;
-      bottom: calc(26px + env(safe-area-inset-bottom));
+      bottom: calc(88px + env(safe-area-inset-bottom));
       z-index: 3;
       display: flex;
       flex-direction: column;
@@ -1537,31 +1680,114 @@
       letter-spacing: 0.02em;
     }
 
-    /* progress */
-    .s-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: calc(7px + env(safe-area-inset-bottom));
-      z-index: 3;
+    /* carousel controls: arrows · progress dots · autoplay toggle */
+    .s-ctrl {
+      position: fixed;
+      left: 50%;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 55;
       display: flex;
-      justify-content: center;
-      gap: 5px;
-      pointer-events: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(12, 12, 17, 0.74);
+      border: 1px solid rgba(246, 242, 234, 0.14);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 20px);
+    }
+
+    .s-cbtn {
+      appearance: none;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      background: rgba(246, 242, 234, 0.06);
+      color: var(--s-ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .s-cbtn:hover {
+      border-color: var(--s-accent);
+      color: #fff;
+      background: rgba(255, 59, 127, 0.16);
+    }
+
+    .s-cbtn:active { transform: scale(0.94); }
+
+    .s-cbtn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .s-toggle .ic-play { display: none; }
+    .s-toggle .ic-play path { fill: currentColor; stroke: none; }
+    .s-toggle.is-off { border-color: rgba(255, 59, 127, 0.55); color: var(--s-accent); }
+    .s-toggle.is-off .ic-play { display: block; }
+    .s-toggle.is-off .ic-pause { display: none; }
+
+    .s-csep {
+      width: 1px;
+      height: 18px;
+      background: rgba(246, 242, 234, 0.16);
+      flex: 0 0 auto;
+    }
+
+    .s-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 0 2px;
     }
 
     .s-dot {
-      width: 4px;
-      height: 4px;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      position: relative;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: rgba(246, 242, 234, 0.22);
+      background: rgba(246, 242, 234, 0.24);
+      cursor: pointer;
       transition: background 0.2s ease, width 0.2s ease;
+      flex: 0 0 auto;
     }
 
+    .s-dot::after {
+      content: "";
+      position: absolute;
+      inset: -8px -3px;
+    }
+
+    .s-dot:hover { background: rgba(246, 242, 234, 0.55); }
+
     .s-dot.on {
-      width: 16px;
+      width: 18px;
       border-radius: 3px;
       background: var(--s-accent);
+    }
+
+    @media (max-width: 480px) {
+      .s-ctrl { gap: 6px; padding: 5px 7px; }
+      .s-cbtn { width: 32px; height: 32px; }
+      .s-dots { gap: 2px; padding: 0 1px; }
+      .s-dot { width: 4px; height: 4px; }
+      .s-dot.on { width: 14px; }
     }
 
     /* final slide (book) */
@@ -1583,7 +1809,7 @@
 
     @media (min-width: 900px) {
       .s-slide {
-        padding: calc(var(--nav-h) + env(safe-area-inset-top) + 22px) 0 calc(34px + env(safe-area-inset-bottom));
+        padding: calc(var(--head-h) + env(safe-area-inset-top) + 22px) 0 calc(78px + env(safe-area-inset-bottom));
       }
 
       .s-inner {
@@ -1738,10 +1964,15 @@
       display: none !important;
     }
 
+    .c-body[hidden],
+    .c-listbody[hidden] {
+      display: none !important;
+    }
+
     #view-issues {
       background: var(--bg);
       color: var(--ink);
-      padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
+      padding-top: calc(var(--head-h) + env(safe-area-inset-top));
     }
 
     #view-issues .wrap {
@@ -1999,7 +2230,7 @@
     /* ---------------- global calendar ---------------- */
     #view-calendar {
       min-height: 100dvh;
-      padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
+      padding-top: calc(var(--head-h) + env(safe-area-inset-top));
       background:
         radial-gradient(60% 40% at 85% -4%, rgba(255, 59, 127, 0.16), transparent 62%),
         radial-gradient(52% 42% at 4% 6%, rgba(230, 189, 106, 0.1), transparent 60%),
@@ -2401,8 +2632,8 @@
     @media (min-width: 980px) {
       .c-day {
         position: sticky;
-        top: calc(var(--nav-h) + 16px);
-        max-height: calc(100dvh - var(--nav-h) - 40px);
+        top: calc(var(--head-h) + 16px);
+        max-height: calc(100dvh - var(--head-h) - 40px);
         overflow-y: auto;
       }
     }
@@ -2502,81 +2733,313 @@
       border-top: 1px solid var(--s-line);
     }
 
-    /* timeline */
+    /* ---------------- calendar · list view + mini calendar ---------------- */
+    .c-listbody {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .c-listbody {
+        grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.8fr);
+        gap: 28px;
+      }
+
+      .c-minical {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: calc(var(--head-h) + 16px);
+      }
+
+      #cTimeline {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+      }
+
+      .c-minical .c-minical-toggle { display: none; }
+      .c-minical-body { display: block !important; }
+    }
+
+    .c-minical {
+      min-width: 0;
+      border: 1px solid var(--s-line);
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(246, 242, 234, 0.055), rgba(246, 242, 234, 0.015));
+      padding: 10px 12px 12px;
+    }
+
+    .c-minical-toggle {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 4px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--s-ink);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--s-sans);
+    }
+
+    .c-minical-tk {
+      font-family: var(--s-label);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+    }
+
+    .c-minical-tv {
+      font-family: var(--s-serif);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .c-minical-chev {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--s-faint);
+      transition: transform 0.2s ease;
+    }
+
+    .c-minical-toggle[aria-expanded="true"] .c-minical-chev { transform: rotate(180deg); }
+
+    .c-minical-body { display: none; padding-top: 4px; }
+    .c-minical-body.open { display: block; }
+
+    .c-minihead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .c-minititle {
+      font-family: var(--s-serif);
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .m-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .m-cell {
+      appearance: none;
+      border: 1px solid rgba(246, 242, 234, 0.07);
+      background: rgba(246, 242, 234, 0.022);
+      border-radius: 7px;
+      min-height: 38px;
+      padding: 3px 1px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--s-ink);
+      font-family: var(--s-sans);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .m-cell:hover { background: rgba(246, 242, 234, 0.08); border-color: rgba(246, 242, 234, 0.2); }
+
+    .m-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .m-cell.has { background: rgba(246, 242, 234, 0.055); }
+
+    .m-cell.sel {
+      border-color: var(--s-accent);
+      box-shadow: 0 0 0 1px var(--s-accent) inset;
+      background: rgba(255, 59, 127, 0.14);
+    }
+
+    .m-cell.today .m-num { color: var(--s-accent); font-weight: 700; }
+
+    .m-num {
+      font-family: var(--s-mono);
+      font-size: 10.5px;
+      line-height: 1;
+      color: rgba(246, 242, 234, 0.82);
+      margin-top: 2px;
+    }
+
+    .m-dots {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 5px;
+    }
+
+    .m-dots .c-dot { width: 4px; height: 4px; }
+
+    .c-minical-note {
+      margin: 10px 0 0;
+      font-family: var(--s-mono);
+      font-size: 9.5px;
+      line-height: 1.55;
+      color: var(--s-faint);
+    }
+
+    /* list view — big date + title rows */
     .c-tl-month {
-      margin-bottom: 26px;
+      margin-bottom: 36px;
     }
 
     .c-tl-h {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 12px;
       border-bottom: 1px solid var(--s-line-2);
-      padding-bottom: 8px;
-      margin-bottom: 4px;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .c-tl-h h3 {
       font-family: var(--s-serif);
-      font-size: 22px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.02em;
       margin: 0;
-      letter-spacing: -0.01em;
     }
 
     .c-tl-h span {
       font-family: var(--s-mono);
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--s-faint);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
-    .c-tl-row {
+    .c-lrow {
       display: grid;
-      grid-template-columns: 74px minmax(0, 1fr);
-      gap: 10px;
-      padding: 11px 0;
-      border-bottom: 1px solid rgba(246, 242, 234, 0.06);
-      cursor: pointer;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 16px;
       align-items: start;
+      padding: 20px 14px 20px 12px;
+      border-bottom: 1px solid rgba(246, 242, 234, 0.08);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
 
-    .c-tl-row:hover {
-      background: rgba(246, 242, 234, 0.035);
+    @media (min-width: 720px) {
+      .c-lrow {
+        grid-template-columns: 118px minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 18px 24px 16px;
+      }
     }
 
-    .c-tl-date {
-      font-family: var(--s-mono);
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      color: rgba(246, 242, 234, 0.62);
-      padding-top: 3px;
+    .c-lrow:hover { background: rgba(246, 242, 234, 0.04); }
+
+    .c-lrow:focus-visible {
+      outline: 2px solid var(--s-accent);
+      outline-offset: -2px;
     }
 
-    .c-tl-date b {
-      display: block;
-      font-size: 13px;
-      color: #fff;
-      letter-spacing: 0;
+    .c-lrow.is-sel {
+      border-left-color: var(--s-accent);
+      background: rgba(255, 59, 127, 0.085);
     }
 
-    .c-tl-body {
+    .c-ldate {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
       min-width: 0;
     }
 
-    .c-tl-t {
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.35;
-      margin: 0 0 3px;
+    .c-lmon {
+      font-family: var(--s-label);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--s-accent);
     }
 
-    .c-tl-meta {
-      font-size: 11px;
+    .c-lnum {
+      font-family: var(--s-serif);
+      font-weight: 700;
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin: 2px 0 3px;
+    }
+
+    .c-lyear {
+      font-family: var(--s-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
       color: var(--s-faint);
+    }
+
+    .c-lend {
+      font-family: var(--s-mono);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      color: rgba(246, 242, 234, 0.62);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .c-lmain { min-width: 0; }
+
+    .c-lmeta {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .c-lwhere {
+      font-size: 11.5px;
+      color: rgba(246, 242, 234, 0.58);
+    }
+
+    .c-ltitle {
+      font-family: var(--s-serif);
+      font-weight: 700;
+      font-size: clamp(20px, 2.7vw, 30px);
+      line-height: 1.13;
+      letter-spacing: -0.015em;
+      margin: 0 0 8px;
+      color: #fff;
+      text-wrap: balance;
+    }
+
+    .c-lrow:hover .c-ltitle { color: var(--s-accent); }
+
+    .c-lnote {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(246, 242, 234, 0.55);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .c-note {
@@ -2886,7 +3349,7 @@
     .v2-toast {
       position: fixed;
       left: 50%;
-      bottom: calc(26px + env(safe-area-inset-bottom));
+      bottom: calc(76px + env(safe-area-inset-bottom));
       transform: translate(-50%, 14px);
       background: rgba(246, 242, 234, 0.95);
       color: #0b0b0e;
@@ -2916,17 +3379,28 @@
   </style>
 </head>
 <body class="v2" data-view="shorts">
-  <nav class="v2nav" aria-label="K-POP INC. DAILY">
+  <header class="v2head" id="v2Head">
+    <div class="v2ribbon" id="v2Ribbon">
+      <a class="v2ribbon-in" id="v2RibbonLink" href="https://kpop-inc-daily.vercel.app/" target="_blank" rel="noopener">
+        <span class="v2ribbon-k"><i aria-hidden="true">✦</i> Live Visual Edition</span>
+        <span class="v2ribbon-t">Open Live Visual Magazine</span>
+        <span class="v2ribbon-u">kpop-inc-daily.vercel.app</span>
+        <span class="v2ribbon-a" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <nav class="v2nav" aria-label="K-POP INC. DAILY">
     <a class="v2nav-brand" href="#shorts">K-POP <em>INC.</em> DAILY</a>
     <div class="v2nav-tabs" role="tablist" aria-label="Sections">
-      <button class="v2nav-tab" role="tab" data-go="shorts" aria-selected="true" aria-controls="view-shorts">For You<span class="only-wide"> (Shorts)</span></button>
+      <button class="v2nav-tab" role="tab" data-go="shorts" aria-selected="true" aria-controls="view-shorts">For You<span class="only-wide"> (Feed)</span></button>
       <button class="v2nav-tab" role="tab" data-go="issues" aria-selected="false" aria-controls="view-issues">Issues<span class="only-wide"> (Archive)</span></button>
       <button class="v2nav-tab" role="tab" data-go="calendar" aria-selected="false" aria-controls="view-calendar">Calendar</button>
     </div>
-    <a class="v2nav-sub" href="https://levenspielmag.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a><a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>  </nav>
+    <a class="v2nav-sub" href="https://levenspielmag.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a><a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>
+    </nav>
+  </header>
 
-  <!-- ============================ SHORTS FEED ============================ -->
-  <section id="view-shorts" class="v2view" aria-label="For You — shorts feed">
+  <!-- ============================ FOR YOU · AUTO-SWIPE FEED ============================ -->
+  <section id="view-shorts" class="v2view" aria-label="For You — auto-swipe feed">
     <div class="s-feed" id="sFeed">
 
       <article class="s-slide has-photo" data-issue="20" data-idx="0" style="--hue:150">
@@ -2944,7 +3418,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">JAN 11</span><span class="s-ml">XTNS (9 members) and offtheblue (4) both debut — SM's first boy group since NCT WISH (Feb 2024)</span></div><div class="s-metric"><span class="s-mv">3 / 3</span><span class="s-ml">SM, YG and JYP — all three big agencies launch rookie groups in 2027</span></div><div class="s-metric"><span class="s-mv">97</span><span class="s-ml">BTS "ARIRANG" shows in 35 cities after Japan — 7 nights at MUFG Stadium, a first</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="20">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 1/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 1/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 20 highlights">
@@ -2979,7 +3453,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">20M</span><span class="s-ml">Foreign visitors to Korea in 2026, as of November — the first time (10M in 2012)</span></div><div class="s-metric"><span class="s-mv">7M</span><span class="s-ml">Visitors to the National Museum of Korea — first time in 81 years (430,120 from abroad)</span></div><div class="s-metric"><span class="s-mv">20M</span><span class="s-ml">Visits to Joseon royal palaces and tombs — a new record (5.5M from abroad)</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="19">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 2/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 2/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 19 highlights">
@@ -3014,7 +3488,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">11.9%</span><span class="s-ml">K-pop's share of top-100 tour grosses, 2026 (2.8% in 2024)</span></div><div class="s-metric"><span class="s-mv">1.2M</span><span class="s-ml">Tickets TWICE sold on "THIS IS FOR" — 66 shows, $183.9M</span></div><div class="s-metric"><span class="s-mv">2016</span><span class="s-ml">Year "VERY NICE" came out — now an encore with no ending</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="18">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 3/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 3/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 18 highlights">
@@ -3049,7 +3523,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">Jan 4, 2027</span><span class="s-ml">Rules take effect</span></div><div class="s-metric"><span class="s-mv">3 parts</span><span class="s-ml">Lyrics · composition · arrangement, judged apart</span></div><div class="s-metric"><span class="s-mv">70M+</span><span class="s-ml">YouTube views — "The Adult I Dreamed Of"</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="17">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 4/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 4/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 17 highlights">
@@ -3084,7 +3558,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">9:00 PM KST</span><span class="s-ml">Dec 31 · Relay Opens</span></div><div class="s-metric"><span class="s-mv">5½ hrs</span><span class="s-ml">Hong Kong → Times Square</span></div><div class="s-metric"><span class="s-mv">4 K-pop acts</span><span class="s-ml">Stray Kids · i-dle · TREASURE · XG</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="16">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 5/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 5/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 16 highlights">
@@ -3119,7 +3593,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">4 / 4</span><span class="s-ml">Sold Out · National Stadium</span></div><div class="s-metric"><span class="s-mv">63,000</span><span class="s-ml">Opening Night · Dec 17</span></div><div class="s-metric"><span class="s-mv">3</span><span class="s-ml">Nights · Jakarta · Dec 26–29</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="15">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 6/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 6/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 15 highlights">
@@ -3154,7 +3628,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">22.6%</span><span class="s-ml">BTS · No. 1 With Ages 13–39</span></div><div class="s-metric"><span class="s-mv">5,259</span><span class="s-ml">Face-to-Face Interviews · No List</span></div><div class="s-metric"><span class="s-mv">6 / 10</span><span class="s-ml">Top Songs Released in 2026</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="14">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 7/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 7/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 14 highlights">
@@ -3188,7 +3662,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">12 / 12</span><span class="s-ml">Lyrics Credited to IU Alone</span></div><div class="s-metric"><span class="s-mv">7 / 12</span><span class="s-ml">Tracks With Writers Outside Korea</span></div><div class="s-metric"><span class="s-mv">19</span><span class="s-ml">Shows · 10 Cities · 2027 Tour</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="13">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 8/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 8/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 13 highlights">
@@ -3222,7 +3696,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">9 / 38</span><span class="s-ml">Votes for BTS · Best Singer</span></div><div class="s-metric"><span class="s-mv">25 / 38</span><span class="s-ml">A2O LITE · Best Rookie</span></div><div class="s-metric"><span class="s-mv">12 / 38</span><span class="s-ml">AI Music · Event of the Year</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="12">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 9/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 9/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 12 highlights">
@@ -3256,7 +3730,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">28</span><span class="s-ml">Acts · One Stage</span></div><div class="s-metric"><span class="s-mv">18 MIN</span><span class="s-ml">A2O Opening Block</span></div><div class="s-metric"><span class="s-mv">18 YRS</span><span class="s-ml">Kim Jae-joong's Return</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="11">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 10/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 10/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 11 highlights">
@@ -3290,7 +3764,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">~800K</span><span class="s-ml">Fans · 12 ASEAN Shows</span></div><div class="s-metric"><span class="s-mv">S$300M</span><span class="s-ml">Singapore Visitor Spend</span></div><div class="s-metric"><span class="s-mv">+62%</span><span class="s-ml">Flight Bookings · YoY</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="10">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 11/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 11/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 10 highlights">
@@ -3324,7 +3798,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">101.6M</span><span class="s-ml">Albums Sold · Jan–Nov</span></div><div class="s-metric"><span class="s-mv">$406.7M</span><span class="s-ml">Album Exports · Jan–Oct</span></div><div class="s-metric"><span class="s-mv">₩7.5B</span><span class="s-ml">Per Show · Top-7 K-Pop</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="09">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 12/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 12/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 09 highlights">
@@ -3358,7 +3832,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">₩3.67T</span><span class="s-ml">HYBE Revenue · Jan–Sep</span></div><div class="s-metric"><span class="s-mv">~75%</span><span class="s-ml">Earned Outside Korea · H1</span></div><div class="s-metric"><span class="s-mv">23</span><span class="s-ml">India Audition Cities</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="08">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 13/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 13/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 08 highlights">
@@ -3392,7 +3866,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">7</span><span class="s-ml">National Stadium Nights</span></div><div class="s-metric"><span class="s-mv">770K</span><span class="s-ml">Japan Attendance, Projected</span></div><div class="s-metric"><span class="s-mv">95</span><span class="s-ml">Shows · 35 Cities</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="07">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 14/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 14/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 07 highlights">
@@ -3426,7 +3900,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">20</span><span class="s-ml">Years Since Debut</span></div><div class="s-metric"><span class="s-mv">10</span><span class="s-ml">Japan Dome Nights</span></div><div class="s-metric"><span class="s-mv">$61.4M</span><span class="s-ml">Boxscore, 8 Shows</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="06">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 15/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 15/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 06 highlights">
@@ -3460,7 +3934,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">80</span><span class="s-ml">UNICEF Years</span></div><div class="s-metric"><span class="s-mv">~800</span><span class="s-ml">In the Hall</span></div><div class="s-metric"><span class="s-mv">$1.4M</span><span class="s-ml">Label Grant</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="05">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 16/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 16/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 05 highlights">
@@ -3494,7 +3968,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">33.36M</span><span class="s-ml">Followers Erased</span></div><div class="s-metric"><span class="s-mv">19 / 10</span><span class="s-ml">Shows / Cities</span></div><div class="s-metric"><span class="s-mv">55,000</span><span class="s-ml">Tokyo Dome Seats</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="04">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 17/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 17/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 04 highlights">
@@ -3528,7 +4002,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">2</span><span class="s-ml">Members on the EP</span></div><div class="s-metric"><span class="s-mv">3 yrs</span><span class="s-ml">Since 'Supernatural'</span></div><div class="s-metric"><span class="s-mv">₩33.1B</span><span class="s-ml">Damages Sought</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="03">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 18/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 18/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 03 highlights">
@@ -3562,7 +4036,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">3,133</span><span class="s-ml">Schools Abroad</span></div><div class="s-metric"><span class="s-mv">52</span><span class="s-ml">Countries</span></div><div class="s-metric"><span class="s-mv">257K</span><span class="s-ml">Students (+9%)</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="02">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 19/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 19/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 02 highlights">
@@ -3596,7 +4070,7 @@
               <div class="s-metrics"><div class="s-metric"><span class="s-mv">$586.3M</span><span class="s-ml">BTS Boxscore #1</span></div><div class="s-metric"><span class="s-mv">+210%</span><span class="s-ml">2026 K-Pop Clicks</span></div><div class="s-metric"><span class="s-mv">997 mi</span><span class="s-ml">Avg. Fan Travel</span></div></div>
               <div class="s-cta">
                 <button class="s-btn" data-open="01">Read Full Story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></button>
-                <span class="s-hint"><span class="s-chev">↑</span> swipe · 20/21</span>
+                <span class="s-hint"><span class="s-chev">↔</span> swipe · 20/21</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="Issue 01 highlights">
@@ -3636,7 +4110,7 @@
               <div class="s-cta">
                 <a class="s-btn" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Read on Amazon Kindle <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5L18.5 12 13 17.5"/></svg></a>
                 <a class="s-btn s-btn-alt" href="https://levenspiel17.github.io/kpop-inc-daily/K-POP-Soft-Power-Preview.pdf" target="_blank" rel="noopener">Free 4-Page Brief (PDF) ↓</a>
-                <span class="s-hint"><span class="s-chev">↺</span> back to issues</span>
+                <span class="s-hint"><span class="s-chev">↺</span> loops to issue #01</span>
               </div>
             </div>
             <aside class="s-panel" aria-label="The book">
@@ -3648,7 +4122,7 @@
                 <li>The global calendar holds 221 dated K-pop and K-culture events through June 2027.</li>
                 <li>Each calendar entry links to the announcement it came from.</li>
               </ul>
-              <a class="s-panel-book" href="https://levenspiel17.github.io/kpop-inc-daily/" target="_blank" rel="noopener">Free web edition <span>↗</span></a>
+              <a class="s-panel-book" href="https://kpop-inc-daily.vercel.app/" target="_blank" rel="noopener">Free web edition <span>↗</span></a>
               <a class="s-panel-book" href="https://levenspiel17.github.io/kpop-inc-daily/K-POP-Soft-Power-Preview.pdf" target="_blank" rel="noopener">Free brief · 4-page PDF <span>↓</span></a>
             </aside>
           </div>
@@ -3660,9 +4134,19 @@
         </div>
       </article>
     </div>
-    <div class="s-progress" aria-hidden="true">
-      <span class="s-dot on"></span><span class="s-dot"></span><span class="s-dot"></span><span class="s-dot"></span>
-      <span class="s-dot"></span><span class="s-dot"></span><span class="s-dot"></span><span class="s-dot"></span><span class="s-dot"></span><span class="s-dot"></span>
+    <div class="s-ctrl" id="sCtrl" role="group" aria-label="Feed controls">
+      <button class="s-cbtn" id="sPrev" type="button" aria-label="Previous story" title="Previous story">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="s-dots" id="sDots"></div>
+      <button class="s-cbtn" id="sNext" type="button" aria-label="Next story" title="Next story">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+      </button>
+      <span class="s-csep" aria-hidden="true"></span>
+      <button class="s-cbtn s-toggle" id="sAuto" type="button" aria-pressed="true" aria-label="Pause auto-swipe" title="Pause auto-swipe">
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z"/></svg>
+      </button>
     </div>
   </section>
 
@@ -4277,7 +4761,7 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
     <div class="c-wrap">
       <div class="c-eyebrow">Global Calendar · Dec 2026 – Jun 2027</div>
       <h1 class="c-title">The whole calendar, <em>one screen</em>.</h1>
-      <p class="c-sub">K-pop comebacks, world tours, fan meetings, festivals, awards and K-culture expos across <b>Korea, Japan, Asia-Pacific, the Americas and Europe</b> — <b id="cTotal">221</b> dated entries, each with a source. Pick a day in the month grid or scan the timeline.</p>
+      <p class="c-sub">K-pop comebacks, world tours, fan meetings, festivals, awards and K-culture expos across <b>Korea, Japan, Asia-Pacific, the Americas and Europe</b> — <b id="cTotal">221</b> dated entries, each with a source. Pick a day in the Calendar view — or flip to the List view for big dates, big titles and a mini calendar that jumps to the day.</p>
 
       <div class="c-filters">
         <div class="c-frow" data-group="region">
@@ -4297,8 +4781,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
           <button class="c-chip" data-cat="culture" aria-pressed="false">K-Culture / Expo</button>
           <button class="c-chip" data-cat="award" aria-pressed="false">Awards / Festival</button>
           <div class="c-viewtoggle" role="group" aria-label="View">
-            <button data-cview="month" aria-pressed="true">Month</button>
-            <button data-cview="list" aria-pressed="false">Timeline</button>
+            <button data-cview="month" aria-pressed="true">Calendar</button>
+            <button data-cview="list" aria-pressed="false">List</button>
           </div>
         </div>
       </div>
@@ -4332,7 +4816,30 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
         </aside>
       </div>
 
-      <div id="cTimeline" hidden></div>
+      <div class="c-listbody" id="cListView" hidden>
+        <aside class="c-minical" id="cMiniCal" aria-label="Mini calendar">
+          <button class="c-minical-toggle" id="cMiniToggle" type="button" aria-expanded="false" aria-controls="cMiniBody">
+            <span class="c-minical-tk">Mini calendar</span>
+            <span class="c-minical-tv" id="cMiniToggleLabel">December 2026</span>
+            <span class="c-minical-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="c-minical-body" id="cMiniBody">
+            <div class="c-minihead">
+              <h3 class="c-minititle" id="cMiniLabel">December 2026</h3>
+              <div class="c-mnav">
+                <button id="cMiniPrev" type="button" aria-label="Previous month (mini calendar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <button id="cMiniNext" type="button" aria-label="Next month (mini calendar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <div class="c-dow" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="m-grid" id="cMiniGrid" role="grid" aria-label="Mini month calendar"></div>
+            <p class="c-minical-note">날짜를 누르면 그날의 일정으로 목록이 이동합니다.</p>
+          </div>
+        </aside>
+        <div id="cTimeline"></div>
+      </div>
 
       <div class="c-note">
         <strong style="color:rgba(246,242,234,.8)">Sources.</strong>
@@ -4430,7 +4937,6 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
     /* ------------------------------------------------------------------ */
     const VIEWS = { shorts: '#view-shorts', issues: '#view-issues', calendar: '#view-calendar' };
     let currentView = 'shorts';
-    let feedObserver = null;
 
     function setView(name, opts) {
       if (!VIEWS[name]) name = 'shorts';
@@ -4444,7 +4950,9 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
       if (name === 'shorts') {
         document.body.style.overflow = 'hidden';
         if (opts && opts.slide !== undefined) goSlide(opts.slide);
+        cRestartAuto(AUTO_MS);
       } else {
+        clearTimeout(cAutoTimer);
         document.body.style.overflow = '';
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -4452,10 +4960,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
     }
 
     function goSlide(i) {
-      const slides = $$('.s-slide');
-      if (!slides.length) return;
-      const idx = Math.max(0, Math.min(slides.length - 1, i));
-      slides[idx].scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (!cSlides.length) return;
+      cGoTo(i, true);
     }
 
     function routeFromHash() {
@@ -4515,7 +5021,7 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
       const share = e.target.closest('[data-share]');
       if (share) {
         const n = share.dataset.share;
-        const url = 'https://levenspiel17.github.io/kpop-inc-daily/';
+        const url = 'https://kpop-inc-daily.vercel.app/';
         const title = 'K-POP INC. DAILY · Issue #' + n;
         if (navigator.share) {
           navigator.share({ title: title, url: url }).catch(() => {});
@@ -4552,10 +5058,10 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
       if (e.key === 'Escape') { closeStory(); closeEvent(); return; }
       if (currentView !== 'shorts') return;
       if (document.querySelector('#drawer.open') || document.querySelector('#evm.open')) return;
-      const slides = $$('.s-slide');
-      const cur = Math.round(feed.scrollTop / feed.clientHeight);
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goSlide(cur + 1); }
-      if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goSlide(cur - 1); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); cStep(1); cRestartAuto(AUTO_MS); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); cStep(-1); cRestartAuto(AUTO_MS); }
+      if (e.key === 'Home') { e.preventDefault(); cGoTo(0); cRestartAuto(AUTO_MS); }
+      if (e.key === 'End') { e.preventDefault(); cGoTo(cSlides.length - 1); cRestartAuto(AUTO_MS); }
     });
 
     function fmtIssueDate(date) {
@@ -4570,6 +5076,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
         '<p class="evm-note" style="user-select:text;-webkit-user-select:text;color:rgba(246,242,234,.86);font-size:13px">' + url + '</p>' +
         '<div class="evm-acts"><button id="evmClose" class="primary">닫기</button></div>';
       $('#evm').classList.add('open');
+      cOverlay = true;
+      clearTimeout(cAutoTimer);
     }
 
     function openStory(num) {
@@ -4597,6 +5105,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
       d.classList.add('open');
       d.querySelector('.drawer-sheet').scrollTop = 0;
       document.body.style.overflow = 'hidden';
+      cOverlay = true;
+      clearTimeout(cAutoTimer);
     }
 
     function closeStory() {
@@ -4604,21 +5114,274 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
       if (!d.classList.contains('open')) return;
       d.classList.remove('open');
       document.body.style.overflow = currentView === 'shorts' ? 'hidden' : '';
+      cOverlay = false;
+      cRestartAuto(AUTO_MS);
     }
 
+    /* ------------------------------------------------------------------ */
+    /* for-you feed · horizontal auto-swipe carousel                       */
+    /* ------------------------------------------------------------------ */
     const feed = $('#sFeed');
-    if (feed) {
-      const slides = $$('.s-slide', feed);
-      const dots = $$('.s-dot');
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(en => {
-          if (en.isIntersecting && en.intersectionRatio > 0.55) {
-            const i = Number(en.target.dataset.idx);
-            dots.forEach((d, k) => d.classList.toggle('on', k === i));
-          }
+    const AUTO_MS = 4500;
+    let cSlides = [];
+    let cDots = [];
+    let cCur = 0;
+    let cClone = null;
+    let cAutoOn = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let cHover = false;
+    let cPress = false;
+    let cFocus = false;
+    let cOverlay = false;
+    let cAutoTimer = null;
+    let cProgUntil = 0;
+    let cWrapTimer = null;
+
+    function cPaused() {
+      return cHover || cPress || cFocus || cOverlay || document.hidden || currentView !== 'shorts';
+    }
+
+    function cSlideLeft(i) {
+      return i * feed.clientWidth;
+    }
+
+    function cSetActive(i) {
+      cCur = i;
+      feed.dataset.idx = String(i);
+      cDots.forEach((d, k) => {
+        const on = k === i;
+        d.classList.toggle('on', on);
+        if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+
+    function cSnapInstant(x) {
+      const prev = feed.style.scrollBehavior;
+      feed.style.scrollBehavior = 'auto';
+      feed.scrollLeft = x;
+      feed.style.scrollBehavior = prev;
+    }
+
+    function cGoTo(i, instant) {
+      const n = cSlides.length;
+      if (!n) return;
+      const idx = ((i % n) + n) % n;
+      cProgUntil = performance.now() + 900;
+      if (instant) cSnapInstant(cSlideLeft(idx));
+      else feed.scrollTo({ left: cSlideLeft(idx), behavior: 'smooth' });
+      cSetActive(idx);
+    }
+
+    function cFinishWrap() {
+      clearTimeout(cWrapTimer);
+      if (!cSlides.length) return;
+      const cloneLeft = cSlideLeft(cSlides.length);
+      if (Math.abs(feed.scrollLeft - cloneLeft) < feed.clientWidth * 0.45) {
+        cSnapInstant(0);
+        cSetActive(0);
+      }
+      cProgUntil = 0;
+    }
+
+    function cStep(dir) {
+      const n = cSlides.length;
+      if (!n) return;
+      if (dir > 0) {
+        if (cCur >= n - 1) {
+          // glide onto the cloned first slide, then snap silently back to index 0
+          cProgUntil = performance.now() + 1400;
+          feed.scrollTo({ left: cSlideLeft(n), behavior: 'smooth' });
+          clearTimeout(cWrapTimer);
+          cWrapTimer = setTimeout(cFinishWrap, 900);
+          return;
+        }
+        cGoTo(cCur + 1);
+      } else {
+        if (cCur <= 0) {
+          // appear at the clone slot, then glide back to the real last slide
+          cSnapInstant(cSlideLeft(n));
+          cSetActive(n - 1);
+          requestAnimationFrame(() => {
+            cProgUntil = performance.now() + 900;
+            feed.scrollTo({ left: cSlideLeft(n - 1), behavior: 'smooth' });
+          });
+          return;
+        }
+        cGoTo(cCur - 1);
+      }
+    }
+
+    function cSyncAutoBtn() {
+      const b = $('#sAuto');
+      if (!b) return;
+      b.classList.toggle('is-off', !cAutoOn);
+      b.setAttribute('aria-pressed', String(cAutoOn));
+      const label = cAutoOn ? 'Pause auto-swipe' : 'Play auto-swipe';
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    }
+
+    function cRestartAuto(ms) {
+      clearTimeout(cAutoTimer);
+      if (!feed || !cAutoOn || cPaused()) return;
+      cAutoTimer = setTimeout(cAutoTick, ms || AUTO_MS);
+    }
+
+    function cAutoTick() {
+      if (!cAutoOn || cPaused()) return;
+      cStep(1);
+      cRestartAuto(AUTO_MS);
+    }
+
+    function cSyncFromScroll() {
+      if (!cSlides.length) return;
+      const w = feed.clientWidth || 1;
+      let raw = Math.round(feed.scrollLeft / w);
+      const n = cSlides.length;
+      if (raw >= n) raw = 0;               // the clone slot reads as the first slide
+      raw = Math.max(0, Math.min(n - 1, raw));
+      if (raw !== cCur) cSetActive(raw);
+    }
+
+    function cInit() {
+      if (!feed) return;
+      cSlides = $$('.s-slide:not(.s-clone)', feed);
+      if (!cSlides.length) return;
+
+      // seamless loop: a clone of the first slide sits right after the last one
+      cClone = cSlides[0].cloneNode(true);
+      cClone.classList.add('s-clone');
+      cClone.setAttribute('aria-hidden', 'true');
+      cClone.removeAttribute('data-idx');
+      cClone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      cClone.querySelectorAll('button, a').forEach(el => { el.tabIndex = -1; });
+      feed.appendChild(cClone);
+
+      // progress dots — one per slide (each issue + the book)
+      const dotWrap = $('#sDots');
+      if (dotWrap) {
+        dotWrap.innerHTML = cSlides.map((s, i) => {
+          const issue = s.dataset.issue;
+          const name = issue === 'book' ? 'The Book' : 'Issue #' + issue;
+          return '<button type="button" class="s-dot" data-dot="' + i + '" aria-label="' + name + '" title="' + name + '"></button>';
+        }).join('');
+        cDots = $$('.s-dot', dotWrap);
+      }
+
+      cSyncAutoBtn();
+      cSetActive(0);
+
+      const prevBtn = $('#sPrev');
+      const nextBtn = $('#sNext');
+      if (prevBtn) prevBtn.addEventListener('click', () => { cStep(-1); cRestartAuto(AUTO_MS); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { cStep(1); cRestartAuto(AUTO_MS); });
+      const autoBtn = $('#sAuto');
+      if (autoBtn) autoBtn.addEventListener('click', () => {
+        cAutoOn = !cAutoOn;
+        cSyncAutoBtn();
+        if (cAutoOn) { cRestartAuto(AUTO_MS); toast('자동 스와이프를 다시 시작했어요'); }
+        else { clearTimeout(cAutoTimer); toast('자동 스와이프를 멈췄어요'); }
+      });
+      if (dotWrap) dotWrap.addEventListener('click', (e) => {
+        const d = e.target.closest('.s-dot');
+        if (!d) return;
+        cGoTo(Number(d.dataset.dot));
+        cRestartAuto(AUTO_MS);
+      });
+
+      // pause while the pointer is over the feed, while pressing/dragging, or during keyboard focus
+      const viewer = $('#view-shorts');
+      viewer.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        cHover = true;
+        clearTimeout(cAutoTimer);
+      });
+      viewer.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        cHover = false;
+        cRestartAuto(AUTO_MS);
+      });
+      feed.addEventListener('pointerdown', () => {
+        cPress = true;
+        clearTimeout(cAutoTimer);
+      });
+      const releasePress = () => {
+        if (!cPress) return;
+        cPress = false;
+        cRestartAuto(AUTO_MS);
+      };
+      window.addEventListener('pointerup', releasePress);
+      window.addEventListener('pointercancel', releasePress);
+
+      viewer.addEventListener('focusin', (e) => {
+        try {
+          if (e.target.matches(':focus-visible')) { cFocus = true; clearTimeout(cAutoTimer); }
+        } catch (err) {}
+      });
+      viewer.addEventListener('focusout', () => { cFocus = false; cRestartAuto(AUTO_MS); });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearTimeout(cAutoTimer);
+        else cRestartAuto(AUTO_MS);
+      });
+
+      // keep the active index / dots in sync with finger or trackpad swipes
+      let rafId = 0;
+      feed.addEventListener('scroll', () => {
+        if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; cSyncFromScroll(); });
+        if (performance.now() > cProgUntil) cRestartAuto(AUTO_MS);   // a user swipe restarts the idle timer once it settles
+      }, { passive: true });
+
+      if ('onscrollend' in window) {
+        feed.addEventListener('scrollend', () => {
+          if (cSlides.length && feed.scrollLeft >= cSlideLeft(cSlides.length) - 4) cFinishWrap();
         });
-      }, { root: feed, threshold: [0.55] });
-      slides.forEach(s => io.observe(s));
+      }
+
+      // mouse wheel / trackpad vertical scroll steps one card at a time
+      let wheelLock = 0;
+      feed.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;   // horizontal gesture scrolls natively
+        e.preventDefault();
+        const now = performance.now();
+        if (now < wheelLock || Math.abs(e.deltaY) < 12) return;
+        wheelLock = now + 700;
+        cStep(e.deltaY > 0 ? 1 : -1);
+        cRestartAuto(AUTO_MS);
+      }, { passive: false });
+
+      cRestartAuto(AUTO_MS);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* top ribbon · funnel to the live Vercel edition (jump bar when on it) */
+    /* ------------------------------------------------------------------ */
+    const IS_VERCEL_HOST = /(^|\.)vercel\.app$/i.test(location.hostname || '');
+
+    function shareLiveEdition() {
+      const url = 'https://kpop-inc-daily.vercel.app/';
+      const payload = { title: 'K-POP INC. DAILY — Live Visual Magazine', text: 'K-POP INC. DAILY · daily K-pop magazine', url: url };
+      if (navigator.share) { navigator.share(payload).catch(() => {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => toast('링크를 복사했어요 — 북마크해 두세요')).catch(() => openShareCard('K-POP INC. DAILY', url));
+        return;
+      }
+      openShareCard('K-POP INC. DAILY', url);
+    }
+
+    function initRibbon() {
+      const rb = $('#v2Ribbon');
+      if (!rb || !IS_VERCEL_HOST) return;
+      rb.classList.add('is-live');
+      rb.innerHTML =
+        '<div class="v2ribbon-in">' +
+          '<span class="v2ribbon-k"><i aria-hidden="true">✦</i> Live Edition</span>' +
+          '<a class="v2ribbon-jump" href="#shorts" data-jump="shorts">Feed</a>' +
+          '<a class="v2ribbon-jump" href="#calendar" data-jump="calendar">Calendar</a>' +
+          '<button class="v2ribbon-jump" id="v2RibbonShare" type="button">Share<span class="hide-sm"> · Copy link</span> ↗</button>' +
+          '<span class="v2ribbon-u">kpop-inc-daily.vercel.app</span>' +
+        '</div>';
+      const sh = $('#v2RibbonShare');
+      if (sh) sh.addEventListener('click', shareLiveEdition);
     }
 
     /* ------------------------------------------------------------------ */
@@ -4691,9 +5454,29 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
         const row = e.target.closest('[data-evi]');
         if (row) openEvent(Number(row.dataset.evi));
       });
+      $('#cTimeline').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const row = e.target.closest('.c-lrow');
+        if (!row) return;
+        e.preventDefault();
+        openEvent(Number(row.dataset.evi));
+      });
       $('#cDayList').addEventListener('click', (e) => {
         const t = e.target.closest('[data-evi]');
         if (t) openEvent(Number(t.dataset.evi));
+      });
+      // mini calendar (list view): collapsible on phones, sticky sidebar on desktop
+      $('#cMiniToggle').addEventListener('click', () => {
+        const open = !$('#cMiniBody').classList.contains('open');
+        $('#cMiniBody').classList.toggle('open', open);
+        $('#cMiniToggle').setAttribute('aria-expanded', String(open));
+      });
+      $('#cMiniPrev').addEventListener('click', () => { if (calMonth > 0) { calMonth--; renderAll(); } });
+      $('#cMiniNext').addEventListener('click', () => { if (calMonth < CAL_MONTHS.length - 1) { calMonth++; renderAll(); } });
+      $('#cMiniGrid').addEventListener('click', (e) => {
+        const cell = e.target.closest('.m-cell');
+        if (!cell || cell.classList.contains('is-empty')) return;
+        selectDayFromMini(cell.dataset.day);
       });
     }
 
@@ -4714,9 +5497,57 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
 
       const showMonth = calView === 'month';
       $('#cBody').hidden = !showMonth;
-      $('#cTimeline').hidden = showMonth;
+      $('#cListView').hidden = showMonth;
       if (showMonth) { renderGrid(mo); renderDay(); }
-      else renderTimeline();
+      else { renderMiniCal(); renderTimeline(); }
+    }
+
+    function renderMiniCal() {
+      const mo = CAL_MONTHS[calMonth];
+      const label = MONTHS[mo.m] + ' ' + mo.y;
+      $('#cMiniLabel').textContent = label;
+      $('#cMiniToggleLabel').textContent = label;
+      $('#cMiniPrev').disabled = calMonth === 0;
+      $('#cMiniNext').disabled = calMonth === CAL_MONTHS.length - 1;
+      const first = new Date(mo.y, mo.m, 1);
+      const days = new Date(mo.y, mo.m + 1, 0).getDate();
+      const lead = first.getDay();
+      const t = iso(new Date());
+      let html = '';
+      for (let i = 0; i < lead; i++) html += '<span class="m-cell is-empty" aria-hidden="true"></span>';
+      for (let d = 1; d <= days; d++) {
+        const key = iso(new Date(mo.y, mo.m, d));
+        const evs = eventsOn(key);
+        const starts = evs.filter(e => e.d === key);
+        const cats = [...new Set(starts.map(e => e.k))];
+        const cls = ['m-cell'];
+        if (evs.length) cls.push('has');
+        if (key === selDay) cls.push('sel');
+        if (key === t) cls.push('today');
+        let dots = cats.slice(0, 3).map(c => '<i class="c-dot ' + c + '"></i>').join('');
+        if (!dots && evs.length) dots = '<i class="c-dot cont"></i>';
+        html += '<button type="button" class="' + cls.join(' ') + '" data-day="' + key + '" aria-label="' + key + ', ' + evs.length + (evs.length === 1 ? ' event' : ' events') + '">' +
+          '<span class="m-num">' + d + '</span><span class="m-dots">' + dots + '</span></button>';
+      }
+      const cells = lead + days;
+      const pad = (7 - (cells % 7)) % 7;
+      for (let i = 0; i < pad; i++) html += '<span class="m-cell is-empty" aria-hidden="true"></span>';
+      $('#cMiniGrid').innerHTML = html;
+    }
+
+    function selectDayFromMini(key) {
+      selDay = key;
+      const d = parseISO(key);
+      const mi = CAL_MONTHS.findIndex(m => m.y === d.getFullYear() && m.m === d.getMonth());
+      if (mi >= 0) calMonth = mi;
+      renderAll();
+      const exact = $('#cTimeline .c-lrow[data-day="' + key + '"]');
+      const row = exact || $('#cTimeline .c-lrow.is-sel');
+      if (row) {
+        setTimeout(() => row.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
+      } else {
+        toast('이 날짜에는 표시할 일정이 없어요');
+      }
     }
 
     function renderGrid(mo) {
@@ -4786,14 +5617,24 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
           const i = EVENTS.indexOf(ev);
           const a = parseISO(ev.d);
           const b = ev.e ? parseISO(ev.e) : null;
-          const dateCell = '<b>' + a.getDate() + '</b>' + (b && ev.e !== ev.d ? (b.getMonth() === a.getMonth() ? '–' + b.getDate() : '–' + MON_SHORT[b.getMonth()] + ' ' + b.getDate()) : MON_SHORT[a.getMonth()]);
-          return '<div class="c-tl-row" data-evi="' + i + '">' +
-            '<div class="c-tl-date">' + dateCell + '</div>' +
-            '<div class="c-tl-body"><p class="c-tl-t">' + ev.t + '</p>' +
-            '<div class="c-tl-meta"><span class="c-ev-cat ' + ev.k + '">' + CAT_LABEL[ev.k] + '</span>' +
-            '<span>' + ev.c + (ev.cy && ev.cy !== '—' ? ' · ' + ev.cy : '') + '</span></div></div></div>';
+          const end = (b && ev.e !== ev.d) ? '– ' + MON_SHORT[b.getMonth()] + ' ' + b.getDate() : '';
+          const where = ev.c + (ev.cy && ev.cy !== '—' ? ' · ' + ev.cy : '') + ' · ' + REGION_LABEL[ev.r];
+          const isSel = selDay && selDay >= ev.d && selDay <= (ev.e || ev.d);
+          return '<article class="c-lrow' + (isSel ? ' is-sel' : '') + '" data-evi="' + i + '" data-day="' + ev.d + '" tabindex="0" role="button" aria-label="' + ev.t + '">' +
+            '<div class="c-ldate">' +
+              '<span class="c-lmon">' + MON_SHORT[a.getMonth()] + '</span>' +
+              '<span class="c-lnum">' + a.getDate() + '</span>' +
+              '<span class="c-lyear">' + a.getFullYear() + '</span>' +
+              (end ? '<span class="c-lend">' + end + '</span>' : '') +
+            '</div>' +
+            '<div class="c-lmain">' +
+              '<div class="c-lmeta"><span class="c-ev-cat ' + ev.k + '">' + CAT_LABEL[ev.k] + '</span><span class="c-lwhere">' + where + '</span></div>' +
+              '<h3 class="c-ltitle">' + ev.t + '</h3>' +
+              (ev.n ? '<p class="c-lnote">' + ev.n + '</p>' : '') +
+            '</div>' +
+          '</article>';
         }).join('');
-        return '<div class="c-tl-month"><div class="c-tl-h"><h3>' + MONTHS[m - 1] + ' ' + y + '</h3><span>' + byMonth[k].length + ' events</span></div>' + rows + '</div>';
+        return '<section class="c-tl-month"><div class="c-tl-h"><h3>' + MONTHS[m - 1] + ' ' + y + '</h3><span>' + byMonth[k].length + ' events</span></div>' + rows + '</section>';
       }).join('');
       $('#cTimeline').innerHTML = list.length ? html : '<div class="c-empty">조건에 맞는 일정이 없습니다. 필터를 바꿔 보세요.</div>';
     }
@@ -4819,6 +5660,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
 
     function closeEvent() {
       $('#evm').classList.remove('open');
+      cOverlay = $('#drawer').classList.contains('open');
+      cRestartAuto(AUTO_MS);
     }
 
     function downloadICS(ev) {
@@ -4880,6 +5723,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
 
     /* boot */
     syncActions();
+    initRibbon();
+    cInit();
     routeFromHash();
   </script>
 <!-- Vercel Web Analytics (free Hobby) -->
