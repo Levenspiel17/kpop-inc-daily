@@ -60,8 +60,8 @@
     if (!box || box.scrollWidth <= box.clientWidth + 1) return;
     var b = box.getBoundingClientRect(), a = active.getBoundingClientRect();
     // only nudge the scrolling pill bar when the active tab is clipped
-    if (a.left < b.left + 4) box.scrollLeft -= (b.left + 4 - a.left);
-    else if (a.right > b.right - 4) box.scrollLeft += (a.right - (b.right - 4));
+    if (a.left < b.left + 16) box.scrollLeft -= (b.left + 16 - a.left);
+    else if (a.right > b.right - 16) box.scrollLeft += (a.right - (b.right - 16));
   }
 
   /* ========================================================================

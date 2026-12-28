@@ -1074,6 +1074,10 @@
         gap: 2px;
       }
       .v2nav-tabs::-webkit-scrollbar { display: none; }
+      .v2nav-tabs {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      }
       .v2nav-tab { flex: 0 0 auto; padding: 7px 10px; font-size: 11px; }
     }
 
@@ -4977,8 +4981,8 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
         const tb = at && at.closest('.v2nav-tabs');
         if (!tb || tb.scrollWidth <= tb.clientWidth + 1) return;
         const a = at.getBoundingClientRect(), bx = tb.getBoundingClientRect();
-        if (a.left < bx.left + 4) tb.scrollLeft -= (bx.left + 4 - a.left);
-        else if (a.right > bx.right - 4) tb.scrollLeft += (a.right - (bx.right - 4));
+        if (a.left < bx.left + 16) tb.scrollLeft -= (bx.left + 16 - a.left);
+        else if (a.right > bx.right - 16) tb.scrollLeft += (a.right - (bx.right - 16));
       })();
       if (name === 'shorts') {
         document.body.style.overflow = 'hidden';
