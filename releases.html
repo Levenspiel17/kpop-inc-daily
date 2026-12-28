@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Releases · K-POP INC. DAILY</title>
+  <meta name="description" content="이번 주 공개된 K-POP 새 앨범과 싱글, 예정 컴백 — 공식 앨범 아트·보도사진과 공개 자료 기준 요약. K-POP INC. DAILY · kpop-inc-daily.vercel.app" />
+  <meta name="theme-color" content="#08080b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="K-POP INC. DAILY" />
+  <meta property="og:url" content="https://kpop-inc-daily.vercel.app/releases.html" />
+  <meta property="og:title" content="Releases · K-POP INC. DAILY" />
+  <meta property="og:description" content="이번 주 공개된 K-POP 새 앨범과 싱글, 예정 컴백 — 공식 앨범 아트·보도사진과 공개 자료 기준 요약." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/releases/releases-charts.css" />
+</head>
+<body class="v2 page-releases" data-page="releases">
+
+  <!-- v2 header: Vercel CTA ribbon + pill nav (same chrome as index.html) -->
+  <header class="v2head" id="v2Head">
+    <div class="v2ribbon is-live" id="v2Ribbon">
+      <div class="v2ribbon-in">
+        <span class="v2ribbon-k"><i aria-hidden="true">✦</i> Live Edition</span>
+        <a class="v2ribbon-jump" href="index.html#shorts">Feed</a>
+        <a class="v2ribbon-jump" href="index.html#calendar">Calendar</a>
+        <button class="v2ribbon-jump" id="v2RibbonShare" type="button">Share<span class="hide-sm"> · Copy link</span> ↗</button>
+        <span class="v2ribbon-u">kpop-inc-daily.vercel.app</span>
+      </div>
+    </div>
+    <nav class="v2nav" aria-label="K-POP INC. DAILY">
+      <a class="v2nav-brand" href="index.html">K-POP <em>INC.</em> DAILY</a>
+      <div class="v2nav-tabs" aria-label="Sections">
+        <a class="v2nav-tab" href="index.html#shorts">For You<span class="only-wide"> (Feed)</span></a>
+        <a class="v2nav-tab" href="index.html#issues">Issues<span class="only-wide"> (Archive)</span></a>
+        <a class="v2nav-tab" href="releases.html" aria-current="page">Releases</a>
+        <a class="v2nav-tab" href="charts.html">Charts</a>
+        <a class="v2nav-tab" href="index.html#calendar">Calendar</a>
+      </div>
+      <a class="v2nav-sub" href="https://levenspielmag.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a>
+      <a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pagehead">
+      <div class="wrap pagehead-grid">
+        <div>
+          <div class="kicker" id="relWeekKicker">Releases <i>·</i> Week of 22–29 Dec 2026</div>
+          <h1 class="pagetitle">Releases</h1>
+          <p class="pagedek">이번 주 공개된 새 앨범과 싱글을 한 화면에 정리했습니다. <strong>Interview</strong> 뱃지가 붙은 카드를 누르면 공식 아티스트 코멘트로 확인한 <b>인터뷰 요약 · 원문 링크 · Related Chapter</b>가 드로어로 열립니다. 모든 커버는 공개된 공식 앨범 아트·보도사진·OG 이미지이고, 나머지 카드에는 확인된 공개 자료와 공식 링크를 달았습니다.</p>
+        </div>
+        <aside class="stamp" aria-label="주간 요약">
+          <div class="lab">Releases · This week</div>
+          <div class="num" id="relStampNum">08</div>
+          <div class="sub" id="relStampSub">1 interview · 22–29 DEC</div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="toolrow">
+        <div class="subtabs" role="tablist" aria-label="Release window">
+          <button class="subtab" role="tab" type="button" data-tab="new" aria-selected="true">New Releases <span class="ko" id="relNewTabKo">(최근 7일)</span><span class="cnt">8</span></button>
+          <button class="subtab" role="tab" type="button" data-tab="upcoming" aria-selected="false">Upcoming <span class="ko" id="relUpTabKo">(예정 컴백)</span><span class="cnt">8</span></button>
+        </div>
+        <div class="toolmeta" id="releasesMeta">Updated 29 DEC 2026 · 07:30 KST · 8 releases · 1 interview</div>
+      </div>
+
+      <div class="releases-grid" id="releasesGrid" aria-live="polite"></div>
+
+      <section class="notes" aria-label="Notes">
+        <div class="nlab">Notes · 안내</div>
+        <ul id="relNotes">
+          <li><b>커버 아트</b> — 공개된 공식 앨범 아트(Apple Music/iTunes 등), 기관 보도사진, 공개 OG 이미지를 <code>assets/releases/</code>에 로컬 저장해 사용했습니다. 공개 이미지를 찾지 못한 항목만 타이포그래피 플레이스홀더로 대체하며, 사진 크레딧은 각 커버 하단에 표기합니다.</li>
+          <li><b>발매 정보</b> — 2026-12-29 07:30 KST 기준 공개 자료 실측(공식 사이트 · 음원 발매 목록 · 보도자료). 발매일·트랙리스트는 발매 주에 바뀔 수 있습니다.</li>
+          <li><b>인터뷰 요약</b> — <b>Interview</b> 뱃지는 공식 아티스트 페이지의 멤버 코멘트를 확인한 항목(ITZY 〈ALL IN〉)에만 붙습니다. 나머지 카드의 핵심 포인트는 공식·보도 자료 기준이며 원문·공식 링크를 함께 표기합니다.</li>
+          <li><b>저작권</b> — 기사 전문은 복제하지 않고 핵심 요약 + 원문 링크만 제공합니다. 커버 이미지는 보도·소개 목적으로만 사용합니다.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="wrap sitefoot-in">
+      <div><b>K-POP INC. DAILY</b><span>Daily Visual Edition · kpop-inc-daily.vercel.app</span></div>
+      <div>Releases &amp; Charts · public charts and announcements, updated every morning (08:30 KST)</div>
+      <div><a href="https://levenspielmag.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free ↗</a> &nbsp;·&nbsp; <a href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a></div>
+    </div>
+  </footer>
+
+  <!-- interview drawer -->
+  <div class="backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true"></aside>
+
+  <script src="assets/releases/releases-charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Charts · K-POP INC. DAILY</title>
+  <meta name="description" content="주간 K-POP 음원 순위 — Circle · Melon · Spotify · Billboard 공개 차트를 한 표에. K-POP INC. DAILY · kpop-inc-daily.vercel.app" />
+  <meta name="theme-color" content="#08080b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="K-POP INC. DAILY" />
+  <meta property="og:url" content="https://kpop-inc-daily.vercel.app/charts.html" />
+  <meta property="og:title" content="Weekly Charts · K-POP INC. DAILY" />
+  <meta property="og:description" content="주간 K-POP 음원 순위 — Circle · Melon · Spotify · Billboard 공개 차트를 한 표에." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/releases/releases-charts.css" />
+</head>
+<body class="v2 page-charts" data-page="charts">
+
+  <!-- v2 header: Vercel CTA ribbon + pill nav (same chrome as index.html) -->
+  <header class="v2head" id="v2Head">
+    <div class="v2ribbon is-live" id="v2Ribbon">
+      <div class="v2ribbon-in">
+        <span class="v2ribbon-k"><i aria-hidden="true">✦</i> Live Edition</span>
+        <a class="v2ribbon-jump" href="index.html#shorts">Feed</a>
+        <a class="v2ribbon-jump" href="index.html#calendar">Calendar</a>
+        <button class="v2ribbon-jump" id="v2RibbonShare" type="button">Share<span class="hide-sm"> · Copy link</span> ↗</button>
+        <span class="v2ribbon-u">kpop-inc-daily.vercel.app</span>
+      </div>
+    </div>
+    <nav class="v2nav" aria-label="K-POP INC. DAILY">
+      <a class="v2nav-brand" href="index.html">K-POP <em>INC.</em> DAILY</a>
+      <div class="v2nav-tabs" aria-label="Sections">
+        <a class="v2nav-tab" href="index.html#shorts">For You<span class="only-wide"> (Feed)</span></a>
+        <a class="v2nav-tab" href="index.html#issues">Issues<span class="only-wide"> (Archive)</span></a>
+        <a class="v2nav-tab" href="releases.html">Releases</a>
+        <a class="v2nav-tab" href="charts.html" aria-current="page">Charts</a>
+        <a class="v2nav-tab" href="index.html#calendar">Calendar</a>
+      </div>
+      <a class="v2nav-sub" href="https://levenspielmag.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a>
+      <a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pagehead">
+      <div class="wrap pagehead-grid">
+        <div>
+          <div class="kicker" id="chartKicker">Charts <i>·</i> Weekly K-pop rankings <i>·</i> Week 51</div>
+          <h1 class="pagetitle">Weekly <em>Charts</em></h1>
+          <p class="pagedek">주간 K-POP 음원 순위 — <b>Circle · Melon · Spotify · Billboard</b> 공개 차트를 한 표에 모았습니다. 플랫폼 칩을 누르면 해당 차트 순위로 다시 정렬되고, 자동 수집이 막힌 칸은 <b>미집계</b>로 표시합니다.</p>
+        </div>
+        <aside class="stamp" aria-label="주간 스탬프">
+          <div class="lab" id="stampLab">Week 51 · 2026</div>
+          <div class="num accent" id="stampNum">51</div>
+          <div class="sub" id="stampSub">13–19 DEC · UPDATED 24–28 DEC</div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- platform filter chips -->
+      <div class="chartbar">
+        <div class="chips" id="chartChips" role="group" aria-label="Platform filter">
+          <button class="chip" type="button" data-view="all" aria-pressed="true">ALL <span class="ko">(종합)</span></button>
+          <button class="chip" type="button" data-view="melon" aria-pressed="false">Melon</button>
+          <button class="chip" type="button" data-view="circle" aria-pressed="false">Circle</button>
+          <button class="chip" type="button" data-view="spotify" aria-pressed="false">Spotify</button>
+          <button class="chip" type="button" data-view="billboard" aria-pressed="false">Billboard</button>
+        </div>
+        <div class="weekmeta" id="weekMeta">
+          Week 51 · 13–19 Dec 2026<br />
+          Circle W51 · Melon 12/14–20 · Spotify 12/24 · Billboard 12/26
+        </div>
+      </div>
+
+      <!-- highlight bar -->
+      <div class="hlt" id="highlightBar" role="note">
+        <span class="tag">HIGHLIGHT</span>
+        <p>이번 주 급상승 TOP 1 · 4개 차트 동시 진입곡 — <strong>BESTie</strong> <em>‘연애의 조건 (Love Options)’</em><span class="hmeta">Melon 2 · Circle 3 · Spotify 1 · Billboard Global 200 84 (▲48)</span></p>
+      </div>
+
+      <p class="viewnote" id="viewNote"></p>
+
+      <!-- desktop table -->
+      <div class="chartwrap">
+        <table class="chart" id="chartTable">
+          <caption class="sr-only" style="position:absolute;left:-9999px">주간 K-POP 음원 순위표</caption>
+          <colgroup>
+            <col style="width:56px" />
+            <col style="width:64px" />
+            <col />
+            <col style="width:70px" />
+            <col style="width:88px" />
+            <col style="width:88px" />
+            <col style="width:96px" />
+            <col style="width:286px" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">순위<small>RANK</small></th>
+              <th scope="col">변동<small>▲▼ NEW</small></th>
+              <th scope="col">곡명 / 아티스트<small>SONG · ARTIST</small></th>
+              <th scope="col" class="cen">Melon<small>WEEKLY</small></th>
+              <th scope="col" class="cen">Circle<small>DIGITAL</small></th>
+              <th scope="col" class="cen">Spotify<small>KR WEEKLY</small></th>
+              <th scope="col" class="cen">Billboard<small>G200 · HOT 100</small></th>
+              <th scope="col">한줄 코멘트<small>ONE-LINE NOTE</small></th>
+            </tr>
+          </thead>
+          <tbody id="chartBody"></tbody>
+        </table>
+      </div>
+
+      <!-- mobile card list -->
+      <div class="chart-cards" id="chartCards"></div>
+
+      <!-- secondary chart modules -->
+      <section class="extras" aria-label="Secondary chart modules">
+        <article class="extra">
+          <div class="ex-kick">Circle Album Chart · Week 51</div>
+          <h3>Album Chart</h3>
+          <div class="ex-photo"><img src="images/issues/issue15-cortis.jpg" alt="CORTIS" loading="lazy" /></div>
+          <div class="ex-credit">Photo: HYBE · via K-POP INC. DAILY Issue #15</div>
+          <ol class="exlist" id="albumList"></ol>
+          <p class="ex-foot" id="albumsFoot"></p>
+        </article>
+
+        <article class="extra">
+          <div class="ex-kick">Circle Global K-pop · Week 51</div>
+          <h3>Global K-pop</h3>
+          <ol class="exlist" id="globalKpopList"></ol>
+          <p class="ex-foot" id="globalKpopFoot"></p>
+        </article>
+
+        <article class="extra">
+          <div class="ex-kick">Billboard · 26 Dec 2026</div>
+          <h3>Billboard 200 · K-pop</h3>
+          <ol class="exlist" id="billboard200List"></ol>
+          <p class="ex-foot" id="billboardFoot"></p>
+        </article>
+      </section>
+
+      <section class="notes" aria-label="Sources">
+        <div class="nlab">Sources · 출처</div>
+        <ul id="chartsSources">
+          <li><b>Circle Chart</b> — Digital Chart 51주차(2026-12-13~19, 12-24 발표) · Album Chart 51주차 · Global K-pop Chart 51주차.</li>
+          <li><b>Melon / Spotify / Billboard</b> — Melon — Weekly Chart 2026-12-14~20 · Spotify — Weekly Top Songs South Korea, 2026-12-24 기준(스트림 수 병기) · Billboard — 2026-12-26 자 Global 200 · Hot 100 · 200.</li>
+          <li><b>미집계</b> — 공개 페이지에서 자동 수집이 불가능한 칸(써클 디지털 톱10 밖, 멜론·스포티파이 주간 범위 밖). 유료·로그인 차트는 긁지 않습니다. <b>—</b>는 해당 차트 미진입.</li>
+          <li><b>ALL (종합)</b> — 4개 차트 순위를 표준화한 편집부 종합 점수(매주 월요일 자동 계산). 변동(▲▼)은 전주 종합 순위 대비, NEW는 신규 진입.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="wrap sitefoot-in">
+      <div><b>K-POP INC. DAILY</b><span>Daily Visual Edition · kpop-inc-daily.vercel.app</span></div>
+      <div>Releases &amp; Charts · public charts and announcements, updated every morning (08:30 KST)</div>
+      <div><a href="https://levenspielmag.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free ↗</a> &nbsp;·&nbsp; <a href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/releases/releases-charts.js"></script>
+</body>
+</html>

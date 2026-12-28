@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-29T07:30:00+09:00",
+  "kicker": "Charts · Weekly K-pop rankings · Week 51",
+  "stamp_lab": "Week 51 · 2026",
+  "stamp_num": "51",
+  "stamp_sub": "13–19 DEC · UPDATED 24–28 DEC",
+  "week": "Week 51",
+  "period": "13–19 Dec 2026",
+  "updated": "Updated 24–28 Dec 2026",
+  "week_meta": "Week 51 · 13–19 Dec 2026<br />Circle W51 · Melon 12/14–20 · Spotify 12/24 · Billboard 12/26",
+  "views": [
+    {
+      "id": "all",
+      "label": "ALL",
+      "ko": "(종합)"
+    },
+    {
+      "id": "melon",
+      "label": "Melon"
+    },
+    {
+      "id": "circle",
+      "label": "Circle"
+    },
+    {
+      "id": "spotify",
+      "label": "Spotify"
+    },
+    {
+      "id": "billboard",
+      "label": "Billboard"
+    }
+  ],
+  "highlight": {
+    "tag": "HIGHLIGHT",
+    "text": "이번 주 급상승 TOP 1 · 4개 차트 동시 진입곡 — <strong>BESTie</strong> <em>‘연애의 조건 (Love Options)’</em><span class=\"hmeta\">Melon 2 · Circle 3 · Spotify 1 · Billboard Global 200 84 (▲48)</span>"
+  },
+  "platform_notes": {
+    "all": "ALL (종합) — Circle 디지털 · Melon 위클리 · Spotify KR · Billboard Global 200 순위를 표준화한 편집부 종합 점수",
+    "melon": "Melon Weekly Chart · 2026-12-14–20 · 멜론 위클리 차트에 오른 곡만 표시",
+    "circle": "Circle Digital Chart · 2026-12-13–19 (W51) · 공개된 톱10 기준",
+    "spotify": "Spotify Weekly Top Songs · South Korea · week of 24 Dec 2026 · 스트림 수 병기",
+    "billboard": "Billboard · 2026-12-26 자 — Global 200 · Hot 100 K-pop 진입곡"
+  },
+  "songs": [
+    {
+      "id": "meomuru",
+      "title": "꿈꾸던 어른이 되었나요?",
+      "titleEn": "The Adult I Dreamed Of",
+      "artist": "머무르 (MEOMURU)",
+      "allRank": 1,
+      "chg": {
+        "all": "—",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "▼1",
+        "billboard": null
+      },
+      "melon": 1,
+      "circle": 1,
+      "circlePts": "17.4M",
+      "spotify": 4,
+      "spotifyStreams": "516K",
+      "billboard": null,
+      "comment": "AI 보컬 록 발라드 — 써클 디지털 7관왕 · 멜론 위클리 1위"
+    },
+    {
+      "id": "illit",
+      "title": "You’re Under Arrest",
+      "ko": "체포하겠어",
+      "artist": "ILLIT",
+      "allRank": 2,
+      "chg": {
+        "all": "▲1",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "—",
+        "billboard": "—"
+      },
+      "melon": 3,
+      "circle": 2,
+      "circlePts": "13.5M",
+      "spotify": 2,
+      "spotifyStreams": "606K",
+      "billboard": {
+        "chart": "G200",
+        "rank": 68
+      },
+      "comment": "써클 소셜 8주 연속 1위 — 빌보드 글로벌 200 68위"
+    },
+    {
+      "id": "bestie",
+      "title": "연애의 조건 (Love Options)",
+      "titleEn": "Love Options",
+      "artist": "BESTie",
+      "allRank": 3,
+      "chg": {
+        "all": "▲3",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "—",
+        "billboard": "▲48"
+      },
+      "melon": 2,
+      "circle": 3,
+      "circlePts": "12.9M",
+      "spotify": 1,
+      "spotifyStreams": "770K",
+      "billboard": {
+        "chart": "G200",
+        "rank": 84
+      },
+      "comment": "13년 차 역주행 — 4개 차트 동시 진입 · 글로벌 200 첫 톱100"
+    },
+    {
+      "id": "neon",
+      "title": "NEON",
+      "artist": "A2O LITE",
+      "allRank": 4,
+      "chg": {
+        "all": "▼2",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "▲2",
+        "billboard": "—"
+      },
+      "melon": 4,
+      "circle": 4,
+      "circlePts": "12.7M",
+      "spotify": 3,
+      "spotifyStreams": "530K",
+      "billboard": null,
+      "comment": "이수만의 A2O 유닛 — 음반 없이 3개 차트 톱5"
+    },
+    {
+      "id": "rescene-with",
+      "title": "With",
+      "artist": "RESCENE",
+      "allRank": 5,
+      "chg": {
+        "all": "▼1",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "▼3",
+        "billboard": "—"
+      },
+      "melon": 5,
+      "circle": 5,
+      "circlePts": "9.8M",
+      "spotify": 9,
+      "spotifyStreams": "379K",
+      "billboard": null,
+      "comment": "RESCENE, 이번 주 위클리에 4곡 진입"
+    },
+    {
+      "id": "choiyuree",
+      "title": "When I Stop Thinking",
+      "artist": "CHOI YU REE",
+      "allRank": 6,
+      "chg": {
+        "all": "▼1",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "▼5",
+        "billboard": "—"
+      },
+      "melon": 6,
+      "circle": 6,
+      "circlePts": "9.2M",
+      "spotify": 21,
+      "spotifyStreams": "287K",
+      "billboard": null,
+      "comment": "발라드 롱런 — 26주 차 위클리 6위"
+    },
+    {
+      "id": "rescene-love-attack",
+      "title": "LOVE ATTACK",
+      "artist": "RESCENE",
+      "allRank": 7,
+      "chg": {
+        "all": "—",
+        "melon": "▼1",
+        "circle": "—",
+        "spotify": "—",
+        "billboard": "—"
+      },
+      "melon": 7,
+      "circle": 7,
+      "circlePts": "8.9M",
+      "spotify": 10,
+      "spotifyStreams": "353K",
+      "billboard": null,
+      "comment": "41주 차 롱런 — 위클리 톱10 유지"
+    },
+    {
+      "id": "codekunst",
+      "title": "Love is Blind (Feat. Jung Kook of BTS)",
+      "artist": "CODE KUNST",
+      "allRank": 8,
+      "chg": {
+        "all": "▲2",
+        "melon": "▲16",
+        "circle": "—",
+        "spotify": "▼1",
+        "billboard": "—"
+      },
+      "melon": 12,
+      "melonNote": "NEW PEAK",
+      "circle": 8,
+      "circlePts": "8.7M",
+      "spotify": 5,
+      "spotifyStreams": "515K",
+      "billboard": null,
+      "comment": "정국 피처링 — 멜론 16계단 상승 · 3개 차트 톱10"
+    },
+    {
+      "id": "cortis",
+      "title": "REDRED",
+      "artist": "CORTIS",
+      "allRank": 9,
+      "chg": {
+        "all": "▲2",
+        "melon": "▼1",
+        "circle": "—",
+        "spotify": "▲1",
+        "billboard": "—"
+      },
+      "melon": 14,
+      "circle": 9,
+      "circlePts": "7.9M",
+      "spotify": 7,
+      "spotifyStreams": "385K",
+      "billboard": null,
+      "comment": "앨범 차트 1위(GREENGREEN 확장판)와 동반 상승"
+    },
+    {
+      "id": "soyeon",
+      "title": "퇴사할게여 (Narr. KIAN84)",
+      "artist": "SOYEON",
+      "allRank": 10,
+      "chg": {
+        "all": "▼2",
+        "melon": "▼1",
+        "circle": "—",
+        "spotify": "—",
+        "billboard": "—"
+      },
+      "melon": 8,
+      "circle": 10,
+      "circlePts": "7.7M",
+      "spotify": null,
+      "spotifyStreams": null,
+      "billboard": null,
+      "comment": "(여자)아이들 전소연 — 기안84 내레이션 버전"
+    },
+    {
+      "id": "rescene-inside-out",
+      "title": "Inside Out",
+      "artist": "RESCENE",
+      "allRank": 11,
+      "chg": {
+        "all": "▲1",
+        "melon": "—",
+        "circle": "—",
+        "spotify": "▼6",
+        "billboard": "—"
+      },
+      "melon": 9,
+      "circle": null,
+      "spotify": 19,
+      "spotifyStreams": "290K",
+      "billboard": null,
+      "comment": "RESCENE의 네 번째 진입곡"
+    },
+    {
+      "id": "jimin-who",
+      "title": "Who",
+      "artist": "JIMIN",
+      "allRank": 12,
+      "chg": {
+        "all": "▲1",
+        "melon": null,
+        "circle": null,
+        "spotify": "▲1",
+        "billboard": null
+      },
+      "melon": null,
+      "circle": null,
+      "spotify": 6,
+      "spotifyStreams": "416K",
+      "billboard": null,
+      "comment": "127주 차 — 스포티파이 KR 6위"
+    },
+    {
+      "id": "huntrx-golden",
+      "title": "Golden",
+      "artist": "HUNTR/X",
+      "allRank": 13,
+      "chg": {
+        "all": "—",
+        "melon": null,
+        "circle": null,
+        "spotify": null,
+        "billboard": null
+      },
+      "melon": null,
+      "circle": null,
+      "spotify": null,
+      "spotifyStreams": null,
+      "billboard": null,
+      "comment": "써클 글로벌 K-pop 5위 — 〈KPop Demon Hunters〉 OST"
+    },
+    {
+      "id": "straykids-irreplaceable",
+      "title": "Irreplaceable",
+      "artist": "STRAY KIDS",
+      "allRank": 14,
+      "chg": {
+        "all": "NEW",
+        "melon": null,
+        "circle": null,
+        "spotify": null,
+        "billboard": null
+      },
+      "melon": null,
+      "circle": null,
+      "spotify": null,
+      "spotifyStreams": null,
+      "billboard": null,
+      "comment": "글로벌 K-pop 199위 신규 진입 — ‘SKZ-REPLAY 2026 Pt.2’ (12/17)"
+    },
+    {
+      "id": "woodz-drowning",
+      "title": "Drowning",
+      "artist": "WOODZ",
+      "allRank": 15,
+      "chg": {
+        "all": "—",
+        "melon": "▼1",
+        "circle": null,
+        "spotify": null,
+        "billboard": null
+      },
+      "melon": 13,
+      "circle": null,
+      "spotify": null,
+      "spotifyStreams": null,
+      "billboard": null,
+      "comment": "멜론 13위 — 113주 차 롱런"
+    },
+    {
+      "id": "bts-swim",
+      "title": "Swim",
+      "artist": "BTS",
+      "allRank": null,
+      "chg": {
+        "all": null,
+        "melon": null,
+        "circle": null,
+        "spotify": null,
+        "billboard": "—"
+      },
+      "melon": null,
+      "circle": null,
+      "spotify": null,
+      "spotifyStreams": null,
+      "billboard": {
+        "chart": "G200",
+        "rank": 65
+      },
+      "comment": "빌보드 글로벌 200 65위 (12/26 자)"
+    },
+    {
+      "id": "katseye-animal",
+      "title": "Animal",
+      "artist": "KATSEYE",
+      "allRank": null,
+      "chg": {
+        "all": null,
+        "melon": null,
+        "circle": null,
+        "spotify": null,
+        "billboard": "▲12"
+      },
+      "melon": null,
+      "circle": null,
+      "spotify": null,
+      "spotifyStreams": null,
+      "billboard": {
+        "chart": "HOT 100",
+        "rank": 60
+      },
+      "comment": "빌보드 핫 100 60위 (▲12) — 이번 주 K-pop 최고 순위"
+    }
+  ],
+  "extras": {
+    "album_chart_kicker": "Circle Album Chart · Week 51",
+    "album_photo": "images/issues/issue15-cortis.jpg",
+    "album_photo_credit": "Photo: HYBE · via K-POP INC. DAILY Issue #15",
+    "albums": [
+      [
+        "01",
+        "GREENGREEN_playextended",
+        "CORTIS",
+        "111,365"
+      ],
+      [
+        "02",
+        "THE SIN : PARALLEL WORLD (Weverse)",
+        "ENHYPEN",
+        "26,829"
+      ],
+      [
+        "03",
+        "NOISE IN BLUE",
+        "KIM JI WOONG (ZEROBASEONE)",
+        "22,373"
+      ],
+      [
+        "04",
+        "ARCH//PE 365",
+        "H//PE PRINCESS",
+        "12,196"
+      ],
+      [
+        "05",
+        "CONTINUE (Nemo)",
+        "KYUHYUN",
+        "11,850"
+      ]
+    ],
+    "albumsFoot": "써클 앨범 차트 · 2026-12-13–19 · 리테일 1위: NCT DREAM ‘DREAM AFTER DREAM’ (43,617장)",
+    "globalKpop": [
+      [
+        "01",
+        "연애의 조건 (Love Options)",
+        "BESTie",
+        "5주 연속 1위"
+      ],
+      [
+        "02",
+        "꿈꾸던 어른이 되었나요?",
+        "머무르 (MEOMURU)",
+        "2위"
+      ],
+      [
+        "03",
+        "Love is Blind (Feat. Jung Kook)",
+        "CODE KUNST",
+        "3위"
+      ],
+      [
+        "04",
+        "You’re Under Arrest",
+        "ILLIT",
+        "4위"
+      ],
+      [
+        "05",
+        "Golden",
+        "HUNTR/X",
+        "5위"
+      ]
+    ],
+    "globalKpopFoot": "써클 글로벌 K-pop 차트 · 2026-12-13–19 · 신규 진입: Stray Kids ‘Irreplaceable’ (199위)",
+    "billboard200": [
+      [
+        "50",
+        "WILD (EP)",
+        "KATSEYE",
+        "▲10",
+        "up"
+      ],
+      [
+        "81",
+        "ARIRANG",
+        "BTS",
+        "▼9",
+        "down"
+      ],
+      [
+        "115",
+        "This & That",
+        "STRAY KIDS",
+        "▲55",
+        "up"
+      ],
+      [
+        "163",
+        "SIS (Soft Is Strong) (EP)",
+        "KATSEYE",
+        "▲31",
+        "up"
+      ],
+      [
+        "164",
+        "Beautiful Chaos (EP)",
+        "KATSEYE",
+        "▲27",
+        "up"
+      ],
+      [
+        "177",
+        "GREENGREEN (EP)",
+        "CORTIS",
+        "RE",
+        "re"
+      ],
+      [
+        "179",
+        "PERFECT STORM (EP)",
+        "TOMORROW X TOGETHER",
+        "▼67",
+        "down"
+      ],
+      [
+        "195",
+        "GOLDEN HOUR : Part.6 (EP)",
+        "ATEEZ",
+        "▼22",
+        "down"
+      ]
+    ],
+    "billboardFoot": "Billboard 200 · 2026-12-26 자 · Hot 100: KATSEYE ‘Animal’ 60위 (▲12) · Global 200: BTS ‘Swim’ 65 · ILLIT 68 · BESTie 84"
+  },
+  "sources": [
+    {
+      "label": "Circle Chart",
+      "text": "Digital Chart 51주차(2026-12-13~19, 12-24 발표) · Album Chart 51주차 · Global K-pop Chart 51주차."
+    },
+    {
+      "label": "Melon / Spotify / Billboard",
+      "text": "Melon — Weekly Chart 2026-12-14~20 · Spotify — Weekly Top Songs South Korea, 2026-12-24 기준(스트림 수 병기) · Billboard — 2026-12-26 자 Global 200 · Hot 100 · 200."
+    },
+    {
+      "label": "미집계",
+      "text": "공개 페이지에서 자동 수집이 불가능한 칸(써클 디지털 톱10 밖, 멜론·스포티파이 주간 범위 밖). 유료·로그인 차트는 긁지 않습니다. <b>—</b>는 해당 차트 미진입."
+    },
+    {
+      "label": "ALL (종합)",
+      "text": "4개 차트 순위를 표준화한 편집부 종합 점수(매주 월요일 자동 계산). 변동(▲▼)은 전주 종합 순위 대비, NEW는 신규 진입."
+    }
+  ]
+}

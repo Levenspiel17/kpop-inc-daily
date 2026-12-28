@@ -1059,6 +1059,29 @@
       }
     }
 
+    /* 5 tabs (For You · Issues · Releases · Charts · Calendar): the pill bar
+       scrolls sideways on phones instead of overflowing the page. */
+    @media (max-width: 719px) {
+      .v2nav { gap: 8px; padding: 0 10px; }
+      .v2nav-brand { font-size: 14.5px; }
+      .v2nav-tabs {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+        gap: 2px;
+      }
+      .v2nav-tabs::-webkit-scrollbar { display: none; }
+      .v2nav-tab { flex: 0 0 auto; padding: 7px 10px; font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .v2nav-brand { font-size: 13px; }
+      .v2nav-tab { padding: 6px 8px; font-size: 10.5px; }
+    }
+
     .v2nav-book {
       display: none;
       font-family: var(--s-label);
@@ -3393,6 +3416,8 @@
     <div class="v2nav-tabs" role="tablist" aria-label="Sections">
       <button class="v2nav-tab" role="tab" data-go="shorts" aria-selected="true" aria-controls="view-shorts">For You<span class="only-wide"> (Feed)</span></button>
       <button class="v2nav-tab" role="tab" data-go="issues" aria-selected="false" aria-controls="view-issues">Issues<span class="only-wide"> (Archive)</span></button>
+      <a class="v2nav-tab" href="https://kpop-inc-daily.vercel.app/releases.html">Releases</a>
+      <a class="v2nav-tab" href="https://kpop-inc-daily.vercel.app/charts.html">Charts</a>
       <button class="v2nav-tab" role="tab" data-go="calendar" aria-selected="false" aria-controls="view-calendar">Calendar</button>
     </div>
     <a class="v2nav-sub" href="https://levenspielmag.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a><a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>
@@ -4946,7 +4971,15 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
         const el = $(VIEWS[k]);
         if (el) el.hidden = (k !== name);
       });
-      $$('.v2nav-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.go === name)));
+      $$('.v2nav-tab[data-go]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.go === name)));
+      (function keepTabVisible() {
+        const at = $('.v2nav-tab[aria-selected="true"]');
+        const tb = at && at.closest('.v2nav-tabs');
+        if (!tb || tb.scrollWidth <= tb.clientWidth + 1) return;
+        const a = at.getBoundingClientRect(), bx = tb.getBoundingClientRect();
+        if (a.left < bx.left + 4) tb.scrollLeft -= (bx.left + 4 - a.left);
+        else if (a.right > bx.right - 4) tb.scrollLeft += (a.right - (bx.right - 4));
+      })();
       if (name === 'shorts') {
         document.body.style.overflow = 'hidden';
         if (opts && opts.slide !== undefined) goSlide(opts.slide);
@@ -4971,7 +5004,7 @@ Disclosure: I write K-POP INC. DAILY, a free daily brief on the global K-pop ind
 
     window.addEventListener('hashchange', routeFromHash);
 
-    $$('.v2nav-tab').forEach(btn => {
+    $$('.v2nav-tab[data-go]').forEach(btn => {
       btn.addEventListener('click', () => {
         const go = btn.dataset.go;
         if (location.hash !== '#' + go) location.hash = '#' + go;
