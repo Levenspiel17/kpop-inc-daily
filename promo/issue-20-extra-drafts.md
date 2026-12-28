@@ -5,12 +5,14 @@ Issue #20 「THE ROOKIE YEAR — The Freshman Class of 2027」 (Dec 28, 2026) �
 
 Links used across all:
 - Magazine (free web edition): https://kpop-inc-daily.vercel.app/ (GitHub Pages mirror: https://levenspiel17.github.io/kpop-inc-daily/)
-- Substack post: https://levenspielmag.substack.com/p/k-pop-inc-daily-20-the-freshman (post id TBD)
+- Substack post: https://levenspielmag.substack.com/p/k-pop-inc-daily-20-the-freshman-class (post id 231190556, Dec 28 09:04 KST)
 - Ebook (Kindle, ASIN `B0FR4BPQ6M`): https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M — **Kindle $4.99 · 107 pages · ★ 5.0** (Paperback: https://www.amazon.com/dp/B0FR9HGSWJ — $9.99)
 - Cover card image: https://kpop-inc-daily.vercel.app/promo/issue-20-cover-card.png
 - Book CTA card image: https://kpop-inc-daily.vercel.app/promo/issue-20-book-cta-card.png
 - Calendar photocard: `kpop-magazine-build/photocards/issue-20-calendar-photocard.png` (2400×1920)
 - Top-news photocard: `kpop-magazine-build/photocards/issue-20-topnews-photocard.png` (2400×1920)
+- X post: https://x.com/KpopIncDaily/status/2137336380602949689 · X reply: https://x.com/KpopIncDaily/status/2137336702603870275
+- Substack Note: https://substack.com/@kpopincdaily/note/c-423840376
 
 ---
 
