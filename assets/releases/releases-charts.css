@@ -19,10 +19,10 @@
   --up: #ff5c78;
   --down: #6aa9ff;
 
-  /* Unified site typography — same four stacks as index.html (Feed / Calendar system) */
-  --serif: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-  --sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  /* Unified site typography — same clean stacks as index.html: Inter (display) · Pretendard Variable (body) · JetBrains Mono (labels / mono) */
+  --serif: 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --sans: 'Pretendard Variable', 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --label: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --max: 1180px;
@@ -72,9 +72,9 @@ img { max-width: 100%; display: block; }
   --s-line-2: rgba(246, 242, 234, 0.22);
   --s-accent: #ff3b7f;
   --s-gold: #e6bd6a;
-  --s-serif: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-  --s-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --s-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  --s-serif: 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --s-sans: 'Pretendard Variable', 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --s-label: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --s-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --nav-h: 58px;
   --ribbon-h: 38px;
@@ -388,8 +388,9 @@ body.v2[data-view="shorts"] {
 
 .kicker {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 9px;
+  gap: 4px 9px;
   font-family: var(--label);
   font-weight: 600;
   font-size: 13px;
@@ -442,6 +443,7 @@ body.v2[data-view="shorts"] {
   font-size: 46px;
   line-height: 1;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   margin: 4px 0 2px;
   color: var(--ink);
 }
@@ -617,7 +619,7 @@ body.v2[data-view="shorts"] {
   font-weight: 700;
   font-size: 25px;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 0;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -790,7 +792,7 @@ body.v2[data-view="shorts"] {
   font-weight: 700;
   font-size: clamp(25px, 2.6vw, 40px);
   line-height: 0.98;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -1041,6 +1043,7 @@ table.chart {
   color: var(--faint);
   text-transform: none;
   margin-top: 2px;
+  white-space: normal;
 }
 
 .chart thead th.cen, .chart tbody td.cen { text-align: center; }
@@ -1059,7 +1062,7 @@ table.chart {
   font-weight: 700;
   font-size: 27px;
   line-height: 0.95;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -1094,13 +1097,13 @@ table.chart {
   font-weight: 700;
   font-size: 17.5px;
   line-height: 1.16;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 .c-title .ko {
-  font-family: 'Noto Serif KR', var(--sans);
+  font-family: var(--sans);
   font-weight: 700;
   font-size: 16px;
   margin-left: 4px;
@@ -1180,7 +1183,8 @@ table.chart {
   font-weight: 700;
   font-size: 28px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .ccard-rank small {
@@ -1204,7 +1208,7 @@ table.chart {
   font-weight: 700;
   font-size: 17px;
   line-height: 1.2;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -1273,7 +1277,7 @@ table.chart {
   font-weight: 700;
   font-size: 23px;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 6px 0 12px;
 }
 
@@ -1285,7 +1289,7 @@ table.chart {
 
 .exlist li {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: baseline;
   padding: 8px 0;
@@ -1294,7 +1298,7 @@ table.chart {
 }
 
 .exlist li:last-child { border-bottom: 0; }
-.exlist .ex-n { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--muted); line-height: 1; }
+.exlist .ex-n { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--muted); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .exlist .ex-t { color: var(--ink); line-height: 1.35; }
 .exlist .ex-t b { font-weight: 600; }
 .exlist .ex-t span { display: block; font-family: var(--label); font-weight: 500; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -1562,7 +1566,7 @@ body.drawer-open { overflow: hidden; }
   font-weight: 700;
   font-size: 20px;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 6px 0 5px;
   color: var(--ink);
 }
@@ -1656,8 +1660,10 @@ body.drawer-open { overflow: hidden; }
   .pagedek { font-size: 13.5px; }
 
   .toolrow { margin-top: 0; }
-  .subtabs { gap: 20px; }
-  .subtab { font-size: 15px; padding: 14px 0 11px; }
+  .subtabs { gap: 16px; }
+  .subtab { font-size: 13px; letter-spacing: 0.02em; padding: 14px 0 11px; }
+  .subtab .ko { font-size: 10.5px; }
+  .subtab .cnt { font-size: 9.5px; margin-left: 4px; }
   .toolmeta { padding: 0 0 9px; font-size: 9.5px; }
 
   .releases-grid {
@@ -1790,6 +1796,8 @@ body.page-releases { overflow-x: clip; }
 @media (max-width: 380px) {
   .v2nav-brand { font-size: 13px; }
   .v2nav-tab { padding: 6px 8px; font-size: 10.5px; }
+  .subtabs { gap: 12px; }
+  .subtab { font-size: 12px; }
 }
 
 /* --- cover with a real public image ------------------------------------- */
@@ -1903,11 +1911,11 @@ body.page-releases { overflow-x: clip; }
 
 /* ---- PC (821px+): 한 곡 = 한 줄. 모든 칸 nowrap + ellipsis ---- */
 @media (min-width: 821px) {
-  .chart thead th { padding: 10px 8px 9px; font-size: 11.5px; }
+  .chart thead th { padding: 10px 8px 9px; font-size: 10px; letter-spacing: 0.03em; }
   .chart thead th:nth-child(3) { padding-left: 6px; }
   .chart thead th:first-child { padding-left: 0; }
   .chart thead th:last-child { padding-right: 0; }
-  .chart thead th small { font-size: 8px; letter-spacing: 0.02em; }
+  .chart thead th small { font-size: 7.5px; letter-spacing: 0.01em; }
 
   .chart tbody td {
     padding: 0 8px;
@@ -2006,7 +2014,7 @@ body.page-releases { overflow-x: clip; }
     font-weight: 700;
     font-size: 19px;
     line-height: 1;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
   .crow-chg {
@@ -2025,13 +2033,13 @@ body.page-releases { overflow-x: clip; }
     font-weight: 700;
     font-size: 14px;
     line-height: 1.25;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .crow-title .ko {
-    font-family: 'Noto Serif KR', var(--sans);
+    font-family: var(--sans);
     font-weight: 700;
     font-size: 12.5px;
     margin-left: 3px;
@@ -2079,7 +2087,7 @@ body.page-releases { overflow-x: clip; }
 
 /* ---- 하단 보너스 3개 모듈: 1항목 1줄 ---- */
 .exlist li {
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: baseline;
   padding: 7px 0;

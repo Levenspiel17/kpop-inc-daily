@@ -24,10 +24,10 @@
   <meta name="twitter:description" content="Netflix's Tantara and the birth of K-pop: 딴따라 (ttan-ttara), US Eighth Army stages to Moon Night → SM, YG, JYP. Plus Fin.K.L's 22-year comeback, ILLIT's Moka back before 40,000, BIGBANG's 485,000. New: Releases &amp; Charts tabs on kpop-inc-daily.vercel.app — and the 2027 Updated Edition of the book (148p, Kindle $4.99 · Paperback $9.99)." />
   <meta name="twitter:image" content="https://levenspiel17.github.io/kpop-inc-daily/promo/issue-21-cover-card.png" />
   <meta name="twitter:image:alt" content="K-POP INC. DAILY Issue #21 cover card — Before the Stadium, the Cabaret." />
-  <!-- Unified site typography (For You Feed · Calendar system) — identical font links on every page -->
+  <!-- Unified site typography — clean editorial stack: Inter (display) · Pretendard Variable (body) · JetBrains Mono (labels / mono); identical font links on every page -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
 
@@ -45,10 +45,10 @@
       --gold: #9a6b12;
       --gold-soft: rgba(154, 107, 18, 0.1);
       --shadow: 0 10px 30px rgba(18, 18, 21, 0.06);
-      /* Unified site typography — Feed / Calendar system (Bodoni Moda · Pretendard · Barlow Condensed · JetBrains Mono) */
-      --font-display: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-      --font-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
-      --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      /* Unified site typography — clean editorial stack: Inter (display) · Pretendard Variable (body) · JetBrains Mono (labels / mono) */
+      --font-display: 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font-label: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-body: 'Pretendard Variable', 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -369,6 +369,7 @@
       font-family: var(--font-display);
       font-size: clamp(24px, 5.2vw, 36px);
       line-height: 1.14;
+      letter-spacing: -0.02em;
       margin: 0 0 12px;
       font-weight: 700;
       position: relative;
@@ -405,6 +406,8 @@
       font-weight: 700;
       color: var(--accent);
       line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     .metric-lbl {
@@ -569,6 +572,7 @@
       font-family: var(--font-display);
       font-size: 21px;
       line-height: 1.25;
+      letter-spacing: -0.02em;
       margin: 0 0 8px;
     }
 
@@ -789,6 +793,7 @@
       font-family: var(--font-display);
       font-size: 22px;
       line-height: 1.2;
+      letter-spacing: -0.02em;
       margin: 0 0 6px;
     }
 
@@ -826,10 +831,10 @@
       --s-line-2: rgba(246, 242, 234, 0.22);
       --s-accent: #ff3b7f;
       --s-gold: #e6bd6a;
-      /* same four stacks as the v1 block above — one typographic system site-wide */
-      --s-serif: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-      --s-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-      --s-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+      /* same clean stacks as the v1 block above — one typographic system site-wide */
+      --s-serif: 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --s-sans: 'Pretendard Variable', 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --s-label: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --s-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-h: 58px;
       --ribbon-h: 38px;
@@ -1200,7 +1205,7 @@
       font-family: var(--font-display);
       font-size: clamp(19px, 2.5vw, 26px);
       line-height: 1.18;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       margin: 0 0 8px;
       color: var(--ink);
     }
@@ -1548,7 +1553,9 @@
       font-size: clamp(19px, 5.4vw, 26px);
       line-height: 1;
       color: #fff;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       word-break: break-word;
     }
 
@@ -1920,6 +1927,8 @@
         line-height: 0.9;
         color: hsla(var(--hue), 90%, 72%, 0.95);
         letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
       }
 
       .s-panel-k {
@@ -2164,7 +2173,7 @@
       font-family: var(--font-display);
       font-size: 17.5px;
       line-height: 1.15;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       margin: 0;
     }
 
@@ -2204,7 +2213,8 @@
       font-family: var(--font-display);
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
       margin-bottom: 3px;
       white-space: nowrap;
       overflow: hidden;
@@ -2496,7 +2506,7 @@
     .c-mtitle {
       font-family: var(--s-serif);
       font-size: clamp(20px, 3.4vw, 27px);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       margin: 0;
     }
 
@@ -2699,6 +2709,8 @@
       font-family: var(--s-serif);
       font-size: 21px;
       line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
       margin: 0 0 4px;
     }
 
@@ -2848,6 +2860,8 @@
       font-family: var(--s-serif);
       font-size: 17px;
       font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     .c-minical-chev {
@@ -2873,7 +2887,7 @@
     .c-minititle {
       font-family: var(--s-serif);
       font-size: 18px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       margin: 0;
     }
 
@@ -3031,6 +3045,7 @@
       font-size: clamp(38px, 6vw, 58px);
       line-height: 0.95;
       letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
       color: #fff;
       margin: 2px 0 3px;
     }
@@ -3071,7 +3086,7 @@
       font-weight: 700;
       font-size: clamp(20px, 2.7vw, 30px);
       line-height: 1.13;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       margin: 0 0 8px;
       color: #fff;
       text-wrap: balance;
@@ -3222,6 +3237,8 @@
       font-family: var(--s-serif);
       font-size: 19px;
       line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
       color: #fff;
       margin-bottom: 5px;
     }
@@ -3337,6 +3354,7 @@
       font-family: var(--s-serif);
       font-size: 22px;
       line-height: 1.12;
+      letter-spacing: -0.02em;
       margin: 0 0 10px;
     }
 
