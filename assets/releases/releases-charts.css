@@ -19,8 +19,9 @@
   --up: #ff5c78;
   --down: #6aa9ff;
 
+  /* Unified site typography — same four stacks as index.html (Feed / Calendar system) */
   --serif: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -71,9 +72,9 @@ img { max-width: 100%; display: block; }
   --s-line-2: rgba(246, 242, 234, 0.22);
   --s-accent: #ff3b7f;
   --s-gold: #e6bd6a;
-  --s-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
-  --s-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --s-label: 'Barlow Condensed', 'Pretendard', sans-serif;
+  --s-serif: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  --s-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --s-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   --s-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --nav-h: 58px;
   --ribbon-h: 38px;

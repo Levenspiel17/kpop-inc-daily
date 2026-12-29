@@ -20,6 +20,11 @@
   <meta name="twitter:title" content="Free Preview — K-POP INC. DAILY" />
   <meta name="twitter:description" content="A free look inside the daily K-POP dispatch: the live calendar snapshot and the 30-second photo-news brief." />
   <meta name="twitter:image" content="https://kpop-inc-daily.vercel.app/images/preview/issue-15-topnews-photocard.jpg" />
+  <!-- Unified site typography (For You Feed · Calendar system) — identical font links on every page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg: #faf7f2;
@@ -35,10 +40,11 @@
       --gold: #9a6b12;
       --gold-soft: rgba(154, 107, 18, 0.1);
       --shadow: 0 10px 30px rgba(18, 18, 21, 0.06);
-      --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
-      --font-label: 'Barlow Condensed', 'Pretendard', sans-serif;
-      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      /* Unified site typography — Feed / Calendar system (Bodoni Moda · Pretendard · Barlow Condensed · JetBrains Mono) */
+      --font-display: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     @media (prefers-color-scheme: dark) {

@@ -24,6 +24,11 @@
   <meta name="twitter:description" content="Netflix's Tantara and the birth of K-pop: 딴따라 (ttan-ttara), US Eighth Army stages to Moon Night → SM, YG, JYP. Plus Fin.K.L's 22-year comeback, ILLIT's Moka back before 40,000, BIGBANG's 485,000. New: Releases &amp; Charts tabs on kpop-inc-daily.vercel.app — and the 2027 Updated Edition of the book (148p, Kindle $4.99 · Paperback $9.99)." />
   <meta name="twitter:image" content="https://levenspiel17.github.io/kpop-inc-daily/promo/issue-21-cover-card.png" />
   <meta name="twitter:image:alt" content="K-POP INC. DAILY Issue #21 cover card — Before the Stadium, the Cabaret." />
+  <!-- Unified site typography (For You Feed · Calendar system) — identical font links on every page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
 
     :root {
@@ -40,10 +45,11 @@
       --gold: #9a6b12;
       --gold-soft: rgba(154, 107, 18, 0.1);
       --shadow: 0 10px 30px rgba(18, 18, 21, 0.06);
-      --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
-      --font-label: 'Barlow Condensed', 'Pretendard', sans-serif;
-      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      /* Unified site typography — Feed / Calendar system (Bodoni Moda · Pretendard · Barlow Condensed · JetBrains Mono) */
+      --font-display: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -85,6 +91,11 @@
 
     a {
       color: inherit;
+    }
+
+    /* form controls inherit the unified body face (no UA fallback like Arial/Roboto) */
+    button {
+      font-family: inherit;
     }
 
     .wrap {
@@ -815,9 +826,10 @@
       --s-line-2: rgba(246, 242, 234, 0.22);
       --s-accent: #ff3b7f;
       --s-gold: #e6bd6a;
-      --s-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
-      --s-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --s-label: 'Barlow Condensed', 'Pretendard', sans-serif;
+      /* same four stacks as the v1 block above — one typographic system site-wide */
+      --s-serif: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --s-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --s-label: 'Barlow Condensed', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
       --s-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-h: 58px;
       --ribbon-h: 38px;
@@ -4254,7 +4266,7 @@
       <div class="iss-eyebrow">Archive · Issue #01 – #21 · Dec 9 – 29, 2026</div>
       <h2 class="iss-title">Every issue, <em>in full</em>.</h2>
       <p class="iss-sub">Twenty-one daily editions. Open any issue to read the cover story in the drawer, or jump into the full editorial layout — dispatches, Korean briefs, the events radar and the PDF edition — below.</p>
-      <p class="iss-built" style="margin:-.1rem 0 1rem;font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:12px;letter-spacing:.06em;color:var(--ink-muted,#8b8b8b);">Built daily in Seoul from public charts, filings, and announcements — not recycled rumors.</p>
+      <p class="iss-built" style="margin:-.1rem 0 1rem;font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:12px;letter-spacing:.06em;color:var(--ink-muted,#8b8b8b);">Built daily in Seoul from public charts, filings, and announcements — not recycled rumors.</p>
       <a class="iss-brief" href="https://levenspiel17.github.io/kpop-inc-daily/K-POP-Soft-Power-Preview.pdf" target="_blank" rel="noopener">
         <span class="iss-brief-k">Free PDF</span>
         <span class="iss-brief-t"><b>Download the 4-page brief</b> — the ten numbers behind the book, with their sources, in one read.</span>
