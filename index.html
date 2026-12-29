@@ -1060,7 +1060,15 @@
       }
     }
 
-    /* 5 tabs (For You · Issues · Releases · Charts · Calendar): the pill bar
+    /* 6 tabs: tighten the pill between 720px and 1180px so the last tab stays inside the pill */
+    @media (min-width: 720px) and (max-width: 1180px) {
+      .v2nav-tab {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+    }
+
+    /* 6 tabs (For You · Issues · Releases · Charts · Ledger · Calendar): the pill bar
        scrolls sideways on phones instead of overflowing the page. */
     @media (max-width: 719px) {
       .v2nav { gap: 8px; padding: 0 10px; }
@@ -3423,6 +3431,7 @@
       <button class="v2nav-tab" role="tab" data-go="issues" aria-selected="false" aria-controls="view-issues">Issues<span class="only-wide"> (Archive)</span></button>
       <a class="v2nav-tab" href="https://kpop-inc-daily.vercel.app/releases.html">Releases</a>
       <a class="v2nav-tab" href="https://kpop-inc-daily.vercel.app/charts.html">Charts</a>
+      <a class="v2nav-tab" href="https://kpop-inc-daily.vercel.app/ledger.html">Ledger</a>
       <button class="v2nav-tab" role="tab" data-go="calendar" aria-selected="false" aria-controls="view-calendar">Calendar</button>
     </div>
     <a class="v2nav-sub" href="https://levenspielmag.substack.com/subscribe?utm_source=kpop_daily&amp;utm_medium=site_nav&amp;utm_campaign=newsletter" target="_blank" rel="noopener">Subscribe free ↗</a><a class="v2nav-book" href="https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M" target="_blank" rel="noopener">The Book ↗</a>

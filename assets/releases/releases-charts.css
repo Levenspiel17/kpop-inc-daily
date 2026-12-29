@@ -315,6 +315,14 @@ body.v2[data-view="shorts"] {
   }
 }
 
+/* 6 tabs: tighten the pill between 720px and 1180px so the last tab stays inside the pill */
+@media (min-width: 720px) and (max-width: 1180px) {
+  .v2nav-tab {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+
 .v2nav-book {
   display: none;
   font-family: var(--s-label);
@@ -1756,7 +1764,7 @@ body.page-releases { overflow-x: clip; }
   box-shadow: 0 6px 18px rgba(255, 59, 127, 0.35);
 }
 
-/* 5 tabs (For You · Issues · Releases · Charts · Calendar): the pill bar
+/* 6 tabs (For You · Issues · Releases · Charts · Ledger · Calendar): the pill bar
    scrolls sideways on phones instead of overflowing the page. */
 @media (max-width: 719px) {
   .v2nav { gap: 8px; padding: 0 10px; }
