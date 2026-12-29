@@ -3,8 +3,8 @@
   "as_of": "2026-12-29T07:30:00+09:00",
   "as_of_label": "29 DEC 2026 · 07:30 KST",
   "week_label": "Week of 22–29 Dec 2026",
-  "new_tab_ko": "(최근 7일)",
-  "upcoming_tab_ko": "(예정 컴백)",
+  "new_tab_ko": "(Last 7 Days)",
+  "upcoming_tab_ko": "(Comebacks)",
   "cover_policy": "Official album artwork (Apple Music/iTunes), agency press photos and public OG images are stored locally in assets/releases/. Items without a usable public image fall back to the typographic placeholder.",
   "new_releases": [
     {
@@ -19,13 +19,13 @@
       "date_iso": "2026-12-22",
       "type": "Digital best album",
       "title_track": "THAT’S A NO NO –Japanese ver.– (new recording)",
-      "concept": "일본 데뷔 5주년에 맞춘 6곡 — 일본 오리지널 5곡과, 6년 만에 역주행한 ‘THAT’S A NO NO’의 일본어 신녹음.",
+      "concept": "Six tracks marking the fifth anniversary of their Japanese debut — five Japan-original songs, plus a new Japanese recording of ‘THAT’S A NO NO’, which has climbed back up the charts six years after its release.",
       "interview": true,
       "interview_kind": "verified",
       "preview": [
-        "제목 ‘ALL IN’은 ITZY의 인사말 “ALL IN US!” — ‘원하는 모든 것이 우리 안에 있다’에서.",
-        "일본 데뷔 5주년 당일(12/22) — 일본 오리지널 5곡 + ‘THAT’S A NO NO’ 일본어 신녹음.",
-        "‘THAT’S A NO NO’는 〈TUNNEL VISION〉 무대로 6년 만에 역주행."
+        "The title ‘ALL IN’ comes from ITZY’s greeting “ALL IN US!” — “everything we want is inside us.”",
+        "Out on the day of their fifth Japanese debut anniversary (22 Dec) — five Japan-original songs plus a new Japanese recording of ‘THAT’S A NO NO’.",
+        "‘THAT’S A NO NO’ climbed back up the charts six years on, after its stage on the 2026 world tour 〈TUNNEL VISION〉 drew fresh attention."
       ],
       "cover": {
         "kind": "art",
@@ -51,12 +51,12 @@
       "date_iso": "2026-12-25",
       "type": "Digital single",
       "title_track": "TTEOKBOKKI",
-      "concept": "크리스마스(12/25) 오후 6시 깜짝 공개된 호시(SEVENTEEN)의 솔로 디지털 싱글 ‘TTEOKBOKKI’. 호시가 작사·작곡에 참여했다.",
+      "concept": "HOSHI of SEVENTEEN’s solo digital single ‘TTEOKBOKKI’, a surprise release at 6 p.m. KST on Christmas Day (25 Dec). HOSHI took part in writing and composing it.",
       "interview": false,
       "preview": [
-        "호시가 직접 작사·작곡에 참여 — 호시·SUNNA 공동 작업 (Genie 앨범 소개).",
-        "자신을 기다려 줄 팬들을 향한 진심을 담아 지난해 8월 녹음을 마쳤다 (PLEDIS).",
-        "좋아하는 상대의 이끌림을 매콤달콤한 떡볶이에 비유한 연말 싱글."
+        "HOSHI took part in both lyrics and composition — a joint effort with SUNNA (per the Genie album page).",
+        "Recorded last August, carrying a heartfelt message for the fans who waited for him (PLEDIS).",
+        "A year-end single that likens the pull of a crush to sweet-and-spicy tteokbokki."
       ],
       "links": [
         {
@@ -64,11 +64,11 @@
           "url": "https://www.youtube.com/watch?v=GxnKvB1MRms"
         },
         {
-          "label": "Genie 앨범 정보",
+          "label": "Genie album page",
           "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88635561"
         },
         {
-          "label": "Soompi 보도",
+          "label": "Soompi report",
           "url": "https://www.soompi.com/article/1900451wpp/watch-seventeens-hoshi-gifts-fans-a-little-christmas-treat-with-adorable-mv-for-tteokbokki"
         }
       ],
@@ -95,12 +95,12 @@
       "date_iso": "2026-12-25",
       "type": "Digital single",
       "title_track": "Lit Pop",
-      "concept": "모드하우스 24인조 tripleS가 크리스마스(12/25) 오후 2시에 공개한 디지털 싱글 ‘Lit Pop’ — 팬 투표로 선택된 곡.",
+      "concept": "Digital single ‘Lit Pop’ from MODHAUS’s 24-member tripleS, released on Christmas Day (25 Dec) at 2 p.m. KST — a song chosen by fan vote.",
       "interview": false,
       "preview": [
-        "‘ASSEMBLE26 LOVE&POP’ pt.2의 세 번째 싱글 — ‘Andless’ · ‘I Want You To Know’에 이은 곡.",
-        "2025년 1월 ‘ASSEMBLE25’ 타이틀곡 그랜드 그래비티에서 처음 공개 — 두 차례 팬 투표를 거쳐 정식 발매.",
-        "도시적 그루브 + 퓨처 팝 — 24인 완전체 3부작은 내년 1월 pt.3 ‘POP’으로 마무리."
+        "The third single from ‘ASSEMBLE26 LOVE&POP’ pt.2, following ‘Andless’ and ‘I Want You To Know’.",
+        "First unveiled in January 2025 as Grand Gravity, the title track of ‘ASSEMBLE25’ — officially released after two rounds of fan voting.",
+        "Urban groove meets future pop — the full 24-member trilogy wraps up next January with pt.3, ‘POP’."
       ],
       "links": [
         {
@@ -108,11 +108,11 @@
           "url": "https://www.youtube.com/watch?v=MltgzCQ00CI"
         },
         {
-          "label": "Melon 앨범 정보",
+          "label": "Melon album page",
           "url": "https://www.melon.com/album/detail.htm?albumId=15954392"
         },
         {
-          "label": "전자신문 보도",
+          "label": "ETNews report",
           "url": "https://www.etnews.com/20261225000029"
         }
       ],
@@ -139,7 +139,7 @@
       "date_iso": "2026-12-22",
       "type": "Single",
       "title_track": "BDAY RECORD : 1222",
-      "concept": "12월 22일 — 문별의 생일 당일 공개된 싱글 ‘BDAY RECORD : 1222’.",
+      "concept": "Released on 22 December — MOONBYUL’s birthday — the single ‘BDAY RECORD : 1222’.",
       "interview": false,
       "cover": {
         "kind": "art",
@@ -164,7 +164,7 @@
       "date_iso": "2026-12-24",
       "type": "Single",
       "title_track": "White Lullaby",
-      "concept": "CLASS:y가 크리스마스 이브에 공개한 겨울 시즌 싱글 ‘White Lullaby’.",
+      "concept": "CLASS:y’s winter-season single ‘White Lullaby’, out on Christmas Eve.",
       "interview": false,
       "cover": {
         "kind": "art",
@@ -189,7 +189,7 @@
       "date_iso": "2026-12-26",
       "type": "Digital single",
       "title_track": "사각지대 (My Blind Spot)",
-      "concept": "설아(우주소녀)가 연말에 내놓은 솔로 디지털 싱글 ‘사각지대’.",
+      "concept": "SEOLA of WJSN’s solo digital single ‘사각지대 (My Blind Spot)’, closing out the year.",
       "interview": false,
       "cover": {
         "kind": "art",
@@ -214,21 +214,21 @@
       "date_iso": "2026-12-29",
       "type": "Single",
       "title_track": "26",
-      "concept": "12월 29일 오후 6시 공개 — 스물여섯의 일상을 담은 배진영의 첫 싱글 앨범 ‘26’.",
+      "concept": "Out 29 December at 6 p.m. KST — BAE JIN YOUNG’s first single album ‘26’, a portrait of everyday life at twenty-six.",
       "interview": false,
       "tag": "today",
       "preview": [
-        "2025년 10월 첫 솔로 미니 ‘STILL YOUNG’ 이후 약 1년 2개월 만의 신보.",
-        "타이틀곡 ‘26’ — 바쁜 일상에서 잠시 벗어나 지금 이 순간을 즐기는 여유와 설렘.",
-        "12/24~26 콘셉트 포토, 12/27 뮤직비디오 티저 공개 — 12/29 18:00 발매."
+        "His first release in about 14 months, since his solo debut mini album ‘STILL YOUNG’ in October 2025.",
+        "Title track ‘26’ — stepping away from a busy routine to savour this moment, with ease and a flutter of excitement.",
+        "Concept photos 24–26 Dec, music video teaser 27 Dec — out 29 Dec, 18:00 KST."
       ],
       "links": [
         {
-          "label": "BStage 예약 판매 공지",
+          "label": "BStage pre-order notice",
           "url": "https://baejinyoung.bstage.in/contents/6b24c04a50b2d03348b1da47"
         },
         {
-          "label": "머니투데이 보도",
+          "label": "Money Today report",
           "url": "https://www.mt.co.kr/entertainment/2026/12/27/2026122713467223051"
         }
       ],
@@ -255,7 +255,7 @@
       "date_iso": "2026-12-25",
       "type": "Digital single",
       "title_track": "What If You",
-      "concept": "하이파이유니콘의 연말 디지털 싱글 ‘What If You’.",
+      "concept": "HI-FI UN!CORN’s year-end digital single ‘What If You’.",
       "interview": false,
       "cover": {
         "kind": "art",
@@ -283,16 +283,16 @@
       "date_iso": "2027-01-11",
       "type": "Debut",
       "title_track": "Tracklist TBA",
-      "concept": "SM이 12/28 확정한 9인조 신인 보이그룹 — NCT WISH 이후 약 3년 만의 SM 보이그룹이 1월 11일 데뷔한다.",
+      "concept": "SM’s new nine-member boy group, confirmed on 28 Dec: the label’s first boy group in about three years, since NCT WISH, debuting on 11 January.",
       "interview": false,
       "preview": [
-        "SMTR25 출신 8인(한비·송하·다니엘·현준·하민·저스틴·하루타·찰리) + 새 멤버 여운 — 9인조.",
-        "이름은 eXtreme · TeeNage · Spirit의 결합 — NCT WISH(2024.2) 이후 약 3년 만의 SM 보이그룹.",
-        "12/28 0시 틱톡 계정 오픈 — 12/31까지 데뷔 콘텐츠 공개."
+        "Eight from SMTR25 (Hanbi, Songha, Daniel, Hyunjun, Hamin, Justin, Haruta, Charlie) plus new member Yeowoon — nine in all.",
+        "The name blends eXtreme, TeeNage and Spirit — SM’s first boy group in about three years, since NCT WISH (Feb 2024).",
+        "TikTok account opened at midnight on 28 Dec — debut content rolls out through 31 Dec."
       ],
       "links": [
         {
-          "label": "연합뉴스 보도",
+          "label": "Yonhap News report",
           "url": "https://www.yna.co.kr/view/AKR20261228038800005"
         }
       ],
@@ -320,16 +320,16 @@
       "date_iso": "2027-01-11",
       "type": "Debut EP",
       "title_track": "100번 Bye",
-      "concept": "JYP 4인조 신인 오브더블루 — 1월 11일 오후 6시 데뷔 미니 1집 ‘out of the blue’. 타이틀곡은 ‘100번 Bye’.",
+      "concept": "JYP’s new four-member group OFFTHEBLUE — debut mini album ‘out of the blue’ on 11 January at 6 p.m. KST. Title track: ‘100번 Bye’.",
       "interview": false,
       "preview": [
-        "제이든·쉐인·차민준·강이안 — JYP 아티스트 본부 SQU4D의 첫 보이그룹.",
-        "타이틀곡 ‘100번 Bye’ 포함 6곡 — 쉐인·차민준이 전곡 크레딧, 강이안은 타이틀 등 작사 참여.",
-        "선공개곡 ‘풍선인간’ 11월 11일 발표."
+        "Jayden, Shane, Cha Minjun and Kang Ian — the first boy group from JYP’s SQU4D artist division.",
+        "Six tracks including the title song ‘100번 Bye’ — Shane and Cha Minjun have credits on every track; Kang Ian wrote lyrics for the title and more.",
+        "Pre-release single ‘풍선인간’ came out on 11 November."
       ],
       "links": [
         {
-          "label": "OSEN 보도",
+          "label": "OSEN report",
           "url": "https://www.osen.co.kr/article/G1112923147"
         }
       ],
@@ -356,20 +356,20 @@
       "date_iso": "2027-01-04",
       "type": "Full album",
       "title_track": "Good girl recipe",
-      "concept": "IU의 정규 6집 — 1월 4일 오후 6시 발매. 타이틀곡 ‘Good girl recipe’, 전 12곡 작사는 아이유 단독. 뮤직비디오는 1/7 ‘White Blackberry’ Side A → 1/13 ‘B-movie’ → 1/18 ‘릴스 테니스’ → 1/20 Side B 순.",
+      "concept": "IU’s sixth studio album — out 4 January at 6 p.m. KST. Title track ‘Good girl recipe’; IU wrote all 12 sets of lyrics on her own. Music videos roll out in order: ‘White Blackberry’ Side A (7 Jan) → ‘B-movie’ (13 Jan) → ‘릴스 테니스 (Reels Tennis)’ (18 Jan) → Side B (20 Jan).",
       "interview": false,
       "preview": [
-        "정규 5집 ‘LILAC’(2021) 이후 약 6년 만의 정규앨범 — 12곡 전곡 작사 아이유 단독, 피처링 없음.",
-        "타이틀곡 ‘Good girl recipe’(2번 트랙) — 1월 4일 18:00 발매.",
-        "뮤직비디오 6편: 1/7 ‘White Blackberry’ Side A · 1/13 ‘B-movie’ · 1/18 ‘릴스 테니스’ · 1/20 Side B."
+        "Her first studio album in about six years, since ‘LILAC’ (2021) — IU wrote all 12 songs alone, with no featured artists.",
+        "Title track ‘Good girl recipe’ (track 2) — out 4 January at 18:00 KST.",
+        "Six music videos: ‘White Blackberry’ Side A on 7 Jan · ‘B-movie’ on 13 Jan · ‘릴스 테니스 (Reels Tennis)’ on 18 Jan · Side B on 20 Jan."
       ],
       "links": [
         {
-          "label": "SBS News 보도",
+          "label": "SBS News report",
           "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008902688"
         },
         {
-          "label": "IU 공식 팬카페 예약판매 공지",
+          "label": "IU official fan cafe pre-order notice",
           "url": "https://cafe.daum.net/IU/NDuY/678"
         }
       ],
@@ -395,17 +395,17 @@
       "date_short": "04 JAN 2027",
       "date_iso": "2027-01-04",
       "type": "Full album",
-      "title_track": "FACE CHECK · SALT & PEPPER (더블 타이틀)",
-      "concept": "동해·은혁 유닛 SUPER JUNIOR-D&E의 정규 2집 ‘THE 15/15 Part 1’ — 1월 4일 오후 6시 발매. 선공개곡 ‘FACE CHECK’ 뮤직비디오는 12/16 공개.",
+      "title_track": "FACE CHECK · SALT & PEPPER (double title)",
+      "concept": "SUPER JUNIOR-D&E, the Donghae and Eunhyuk unit’s second studio album ‘THE 15/15 Part 1’ — out 4 January at 6 p.m. KST. The music video for pre-release track ‘FACE CHECK’ dropped on 16 December.",
       "interview": false,
       "preview": [
-        "유닛 데뷔 15주년 기념 정규 2집 — 더블 타이틀곡 ‘FACE CHECK’ · ‘SALT & PEPPER’.",
-        "동해·은혁이 ‘FACE CHECK’ 작사·작곡에 참여.",
-        "12/16 선공개곡 ‘FACE CHECK’ 뮤직비디오 공개 · 12/25 세 가지 콘셉트 포토 공개."
+        "A second studio album marking 15 years since the unit’s debut — double title tracks ‘FACE CHECK’ and ‘SALT & PEPPER’.",
+        "Donghae and Eunhyuk took part in writing and composing ‘FACE CHECK’.",
+        "Pre-release ‘FACE CHECK’ music video on 16 December · three concept photo sets on 25 December."
       ],
       "links": [
         {
-          "label": "연합뉴스 보도",
+          "label": "Yonhap News report",
           "url": "https://www.yna.co.kr/view/AKR20261217169200005"
         }
       ],
@@ -432,16 +432,16 @@
       "date_iso": "2027-01-05",
       "type": "Mini album",
       "title_track": "Tracklist TBA",
-      "concept": "더윈드의 미니 5집 ‘Second Wind : The Wind Sound’ — 1월 5일 발매. ‘NO BOUNDARIES. JUST THE WIND.’",
+      "concept": "THE WIND’s fifth mini album ‘Second Wind : The Wind Sound’ — out 5 January. ‘NO BOUNDARIES. JUST THE WIND.’",
       "interview": false,
       "preview": [
-        "팀명을 내건 다섯 번째 미니앨범 — ‘Second Wind : S#00’(7월) 이후 약 5개월 만.",
-        "‘NO BOUNDARIES. JUST THE WIND.’ — 장르·콘셉트의 경계를 넘나드는 ‘The Wind Sound’.",
-        "트랙리스트 12/29, 하이라이트 메들리 12/30, 뮤직비디오 티저 12/31 공개 예정."
+        "Their fifth mini album, named for the group itself — about five months after ‘Second Wind : S#00’ in July.",
+        "‘NO BOUNDARIES. JUST THE WIND.’ — a ‘The Wind Sound’ that crosses the lines between genres and concepts.",
+        "Tracklist on 29 Dec, highlight medley 30 Dec, music video teaser 31 Dec."
       ],
       "links": [
         {
-          "label": "전자신문 보도",
+          "label": "ETNews report",
           "url": "https://www.etnews.com/20261217000142"
         }
       ],
@@ -467,21 +467,21 @@
       "date_short": "12 JAN 2027",
       "date_iso": "2027-01-12",
       "type": "Full album",
-      "title_track": "실존주의 (서브 타이틀: 허무주의)",
-      "concept": "이무진의 데뷔 첫 정규앨범 ‘? (QuestionNote)’ — 1월 12일 오후 6시 발매. 타이틀곡 ‘실존주의’, 11곡 전곡 작사·작곡 참여.",
+      "title_track": "실존주의 (Existentialism) — sub title: 허무주의 (Nihilism)",
+      "concept": "LEE MUJIN’s first full-length album ‘? (QuestionNote)’ — out 12 January at 6 p.m. KST. Title track ‘실존주의 (Existentialism)’, with LEE MUJIN writing and composing all 11 tracks.",
       "interview": false,
       "preview": [
-        "데뷔 후 첫 정규앨범 — ‘?’, ‘QuestionNote’.",
-        "메인 타이틀곡 ‘실존주의’ · 서브 타이틀곡 ‘허무주의’ 등 11곡 전곡 작사·작곡 참여.",
-        "‘정해진 답은 없다’는 메시지 — 12/21 티저 포스터 · 12/29 트랙리스트 공개."
+        "His first full-length album since debut — ‘?’, or ‘QuestionNote’.",
+        "Main title track ‘실존주의 (Existentialism)’ and sub title ‘허무주의 (Nihilism)’ — he wrote and composed all 11 tracks.",
+        "The message: there are no set answers — teaser poster on 21 Dec, tracklist on 29 Dec."
       ],
       "links": [
         {
-          "label": "OSEN 보도",
+          "label": "OSEN report",
           "url": "https://www.osen.co.kr/article/G1112926031"
         },
         {
-          "label": "이투데이 보도",
+          "label": "eToday report",
           "url": "https://www.etoday.co.kr/news/view/2664057"
         }
       ],
@@ -508,16 +508,16 @@
       "date_iso": "2027-01-13",
       "type": "Digital release",
       "title_track": "Tracklist TBA",
-      "concept": "8년 만의 컴백 — UNB가 1월 13일 낮 12시 새 디지털 싱글로 돌아온다.",
+      "concept": "Back after eight years — UNB return with a new digital single on 13 January at noon KST.",
       "interview": false,
       "preview": [
-        "2019년 1월 활동 종료 이후 약 8년 만 — 2027년 1월 13일 12:00 KST.",
-        "이번 활동은 의진·고호정·마르코·지한솔·대원·기중 6인 체제.",
-        "12/23 0시 ‘COMING SOON’ 티저 공개 — 신곡 제목은 미정."
+        "About eight years after the group ended activities in January 2019 — 13 January 2027, 12:00 KST.",
+        "This run is a six-member line-up: Euijin, Go Hojung, Marco, Ji Hansol, Daewon and Kijung.",
+        "A ‘COMING SOON’ teaser went up at midnight on 23 December — the new song’s title is not yet announced."
       ],
       "links": [
         {
-          "label": "Soompi 보도",
+          "label": "Soompi report",
           "url": "https://www.soompi.com/article/1899513wpp/unb-announces-comeback-date-and-details-for-first-return-in-8-years"
         }
       ],
@@ -544,20 +544,20 @@
       "date_iso": null,
       "type": "EP",
       "title_track": "Tracklist TBA",
-      "concept": "해린·혜인 2인 체제로 2027년 상반기 발매 예정 — 코펜하겐·런던·LA 송캠프에서 모은 EP(약 5곡, ADOR 12/8 발표).",
+      "concept": "Due in the first half of 2027 as a two-member line-up, HAERIN and HYEIN — an EP drawn from songwriting camps in Copenhagen, London and LA (about five tracks; ADOR, 8 December).",
       "interview": false,
       "preview": [
-        "ADOR 12/8 위버스 공지 — 해린·혜인이 2027년 상반기 새 앨범으로 복귀.",
-        "신보는 EP 형태 — 코펜하겐·런던·LA 해외 송캠프에서 확보한 곡들로 작업.",
-        "민지는 연기, 하니는 솔로 — 2024년 6월 ‘Supernatural’ 이후 약 3년 만."
+        "ADOR’s Weverse notice of 8 December — HAERIN and HYEIN return with a new album in the first half of 2027.",
+        "The new release is an EP — built from songs secured at overseas song camps in Copenhagen, London and LA.",
+        "Minji is focusing on acting and Hanni on her solo work — about three years since ‘Supernatural’ in June 2024."
       ],
       "links": [
         {
-          "label": "연합뉴스 보도",
+          "label": "Yonhap News report",
           "url": "https://www.yna.co.kr/view/AKR20261208113500005"
         },
         {
-          "label": "뉴데일리 보도",
+          "label": "New Daily report",
           "url": "https://www.newdaily.co.kr/site/data/html/2026/12/10/2026121050263.html"
         }
       ],
@@ -578,7 +578,7 @@
     "itzy-all-in": {
       "kind": "verified",
       "kind_label": "SOURCE: OFFICIAL ARTIST PAGE · TRANSLATED SUMMARY",
-      "korean_label": "실제 공개 자료 요약",
+      "korean_label": "Verified from official sources",
       "hero_sub": "JAPAN Premium Best · Digital · 6 tracks",
       "meta": [
         [
@@ -598,15 +598,15 @@
           "6"
         ]
       ],
-      "points_title": "Interview · 핵심 요약",
+      "points_title": "Interview · Key Points",
       "points": [
-        "제목 <b>‘ALL IN’</b>은 ITZY의 인사말 <b>“ALL IN US!”</b> — ‘(원하는) 모든 것이 우리 안에 있다’는 뜻에서 따왔다.",
-        "일본 데뷔 5주년 당일(12/22) — 일본 오리지널 5곡(<b>Voltage</b>, <b>Blah Blah Blah</b>, <b>RINGO</b>, <b>Algorhythm</b>, <b>ROCK &amp; ROLL</b>)에 2020년 곡 <b>‘THAT’S A NO NO’</b>의 일본어 신녹음을 더해 총 6트랙으로 묶었다.",
-        "<b>‘THAT’S A NO NO’</b>는 2026 월드투어 〈TUNNEL VISION〉 무대가 재조명되며 6년 만에 역주행 — 2026년 한국 YouTube 뮤직비디오 랭킹 1위까지 올랐다."
+        "The title <b>‘ALL IN’</b> comes from ITZY’s greeting <b>“ALL IN US!”</b> — “everything we want is inside us.”",
+        "Released on the day of their fifth anniversary of debuting in Japan (22 Dec) — five Japan-original tracks (<b>Voltage</b>, <b>Blah Blah Blah</b>, <b>RINGO</b>, <b>Algorhythm</b>, <b>ROCK &amp; ROLL</b>) plus a new Japanese recording of their 2020 song <b>‘THAT’S A NO NO’</b>, six tracks in all.",
+        "<b>‘THAT’S A NO NO’</b> climbed back up the charts six years after release as its stage on the 2026 world tour 〈TUNNEL VISION〉 drew fresh attention — reaching No. 1 on Korea’s YouTube music video ranking in 2026."
       ],
       "quote": {
-        "text": "6년 전 곡인데, 올해 다시 많이 사랑받아서 정말 기뻤어요. 우리에게 정말 중요한 한 곡입니다.",
-        "cite": "YEJI — ITZY JAPAN 공식 특설 페이지 멤버 코멘트 (일문 번역)"
+        "text": "It’s a song from six years ago, so we were so happy to see it loved again this year. It’s a really important song to us.",
+        "cite": "YEJI — member comment on the ITZY JAPAN official feature page (translated from Japanese)"
       },
       "tracks": [
         [
@@ -642,18 +642,18 @@
         [
           "06",
           "THAT’S A NO NO –Japanese ver.–",
-          "2026 · 신녹음",
+          "2026 · new recording",
           "new"
         ]
       ],
-      "tracks_note": "전체 6곡 — ITZY JAPAN 공식 특설 페이지 수록 정보 기준.",
+      "tracks_note": "Six tracks in total — per the tracklist on the ITZY JAPAN official feature page.",
       "links": [
         {
-          "label": "ITZY JAPAN 공식 특설 페이지 — 멤버 코멘트 · 전곡 해설",
+          "label": "ITZY JAPAN official feature page — member comments · track notes",
           "url": "https://www.itzyjapan.com/feature/japanpremiumbest_allin"
         },
         {
-          "label": "ORICON NEWS — ITZY、日本デビュー5周年記念ベスト『ALL IN』配信リリース",
+          "label": "ORICON NEWS — ITZY: Japan debut 5th-anniversary best ‘ALL IN’ gets digital release",
           "url": "https://www.oricon.co.jp/news/2501480/full/"
         },
         {
@@ -664,27 +664,27 @@
       "chapter": {
         "lab": "RELATED CHAPTER · K-POP INC. (BOOK)",
         "title": "Ch. 4 — Three Routes Abroad — and a Fourth",
-        "desc": "Part II — The Markets · 《Soft Power Case Study : K-POP INC.》 2027 Updated Edition — 일본 현지화 루트(보아 → ITZY · NiziU · &TEAM)와 2026년 일본 앨범 수출 $78.9M(1–10월, +12.0%) 이야기.",
+        "desc": "Part II — The Markets · 《Soft Power Case Study : K-POP INC.》 2027 Updated Edition — the Japan localisation route (BoA → ITZY · NiziU · &TEAM) and the story of $78.9M in Japanese album exports in 2026 (Jan–Oct, +12.0%).",
         "url": "https://www.amazon.com/Soft-Power-Case-Study-K-POP-ebook/dp/B0FR4BPQ6M"
       }
     }
   },
   "notes": [
     {
-      "label": "커버 아트",
-      "text": "공개된 공식 앨범 아트(Apple Music/iTunes 등), 기관 보도사진, 공개 OG 이미지를 <code>assets/releases/</code>에 로컬 저장해 사용했습니다. 공개 이미지를 찾지 못한 항목만 타이포그래피 플레이스홀더로 대체하며, 사진 크레딧은 각 커버 하단에 표기합니다."
+      "label": "Cover art",
+      "text": "Official album art (Apple Music/iTunes and others), agency press photos and public OG images are stored locally in <code>assets/releases/</code>. Only items without a usable public image fall back to a typographic placeholder; photo credits appear at the foot of each cover."
     },
     {
-      "label": "발매 정보",
-      "text": "2026-12-29 07:30 KST 기준 공개 자료 실측(공식 사이트 · 음원 발매 목록 · 보도자료). 발매일·트랙리스트는 발매 주에 바뀔 수 있습니다."
+      "label": "Release data",
+      "text": "Verified against public sources as of 29 Dec 2026, 07:30 KST (official sites, music release listings, press releases). Release dates and tracklists can change during release week."
     },
     {
-      "label": "인터뷰 요약",
-      "text": "<b>Interview</b> 뱃지는 공식 아티스트 페이지의 멤버 코멘트를 확인한 항목(ITZY 〈ALL IN〉)에만 붙습니다. 나머지 카드의 핵심 포인트는 공식·보도 자료 기준이며 원문·공식 링크를 함께 표기합니다."
+      "label": "Interview summary",
+      "text": "The <b>Interview</b> badge appears only on items verified against member comments on an official artist page (ITZY 〈ALL IN〉). Key points on every other card are drawn from official and press material, with the original and official links listed alongside."
     },
     {
-      "label": "저작권",
-      "text": "기사 전문은 복제하지 않고 핵심 요약 + 원문 링크만 제공합니다. 커버 이미지는 보도·소개 목적으로만 사용합니다."
+      "label": "Copyright",
+      "text": "Articles are not reproduced in full; we publish a short summary plus a link to the original. Cover images are used for news and identification purposes only."
     }
   ]
 }

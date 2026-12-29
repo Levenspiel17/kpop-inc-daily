@@ -46,7 +46,7 @@
       var payload = { title: 'K-POP INC. DAILY — Live Visual Magazine', text: 'K-POP INC. DAILY · daily K-pop magazine', url: url };
       if (navigator.share) { navigator.share(payload).catch(function () {}); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요'); }).catch(function () { toast(url); });
+        navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }).catch(function () { toast(url); });
         return;
       }
       toast(url);
@@ -191,8 +191,8 @@
     set('#relStampSub', nIv + ' interview' + (nIv === 1 ? '' : 's') + ' · 22–29 DEC');
     set('[data-tab="new"] .cnt', String(nNew));
     set('[data-tab="upcoming"] .cnt', String(nUp));
-    set('#relNewTabKo', R.new_tab_ko || '(최근 7일)');
-    set('#relUpTabKo', R.upcoming_tab_ko || '(예정 컴백)');
+    set('#relNewTabKo', R.new_tab_ko || '(Last 7 Days)');
+    set('#relUpTabKo', R.upcoming_tab_ko || '(Comebacks)');
 
     // notes list from JSON
     var notes = $('#relNotes');
@@ -300,21 +300,21 @@
         '</div>' +
         '<dl class="d-meta">' + meta + '</dl>' +
         '<section class="d-sec">' +
-          '<h3 class="d-sec-h">' + esc(iv.points_title || 'Interview · 핵심 요약') + ' <span class="ko">' + esc(iv.korean_label || '') + '</span></h3>' +
+          '<h3 class="d-sec-h">' + esc(iv.points_title || 'Interview · Key Points') + ' <span class="ko">' + esc(iv.korean_label || '') + '</span></h3>' +
           '<ol class="d-points">' + points + '</ol>' +
           quote +
         '</section>' +
         '<section class="d-sec">' +
-          '<h3 class="d-sec-h">Tracklist 요약 <span class="ko">' + (iv.tracks || []).length + '곡</span></h3>' +
+          '<h3 class="d-sec-h">Tracklist <span class="ko">' + (iv.tracks || []).length + ' track' + ((iv.tracks || []).length === 1 ? '' : 's') + '</span></h3>' +
           '<ul class="d-tracks">' + tracks + '</ul>' +
           '<p class="ex-foot" style="margin-top:8px">' + esc(iv.tracks_note || '') + '</p>' +
         '</section>' +
         '<section class="d-sec">' +
-          '<h3 class="d-sec-h">원문 링크 <span class="ko">Source links</span></h3>' +
+          '<h3 class="d-sec-h">Source links <span class="ko">Original articles</span></h3>' +
           '<div class="d-links">' + links + '</div>' +
         '</section>' +
         chapter +
-        '<p class="d-foot">요약·인용만 제공 — 원문 전문은 위 링크에서 확인 · K-POP INC. DAILY</p>' +
+        '<p class="d-foot">Summaries and quotes only — read the full originals at the links above · K-POP INC. DAILY</p>' +
       '</div>';
   }
 
@@ -396,13 +396,13 @@
     var inner = '';
 
     if (key === 'melon') {
-      if (song.melon == null) inner = '<span class="na" title="공개 위클리 차트 데이터 미수집">미집계</span>';
+      if (song.melon == null) inner = '<span class="na" title="Not collected from the public weekly chart">N/A</span>';
       else { v = String(song.melon); sub = song.melonNote ? song.melonNote : ''; }
     } else if (key === 'circle') {
-      if (song.circle == null) inner = '<span class="na" title="공개 톱10 밖 — 미수집">미집계</span>';
+      if (song.circle == null) inner = '<span class="na" title="Outside the public top 10 — not collected">N/A</span>';
       else { v = String(song.circle); sub = song.circlePts || ''; }
     } else if (key === 'spotify') {
-      if (song.spotify == null) inner = '<span class="na" title="공개 위클리 차트 데이터 미수집">미집계</span>';
+      if (song.spotify == null) inner = '<span class="na" title="Not collected from the public weekly chart">N/A</span>';
       else { v = String(song.spotify); sub = song.spotifyStreams || ''; }
     } else if (key === 'billboard') {
       if (song.billboard == null) inner = '<span class="dash">—</span>';
@@ -414,7 +414,7 @@
         (sub ? '<span class="sub">' + esc(sub) + '</span>' : '');
     }
 
-    var tip = sub && sub !== 'NEW PEAK' ? (v + '위 · ' + sub) : v + '위';
+    var tip = v ? (sub && sub !== 'NEW PEAK' ? ('No. ' + v + ' · ' + sub) : ('No. ' + v)) : '';
     return '<td class="' + cl + ' cen" title="' + esc(v ? tip : '') + '"><div class="c-plat-in">' + inner + '</div></td>';
   }
 
@@ -438,7 +438,7 @@
     return '<span class="crow-plats" aria-hidden="true">' + keys.map(function (k) {
       var v = val(k);
       var cls = 'mp' + (k === activeKey ? ' on' : '') + (v == null ? ' off' : '');
-      var tip = names[k] + ' ' + (v == null ? '미진입 · 미집계' : v + '위');
+      var tip = names[k] + ' ' + (v == null ? 'not listed · N/A' : 'No. ' + v);
       return '<span class="' + cls + '" title="' + tip + '"><i>' + letters[k] + '</i>' + (v == null ? '–' : v) + '</span>';
     }).join('') + '</span>';
   }
@@ -447,13 +447,13 @@
     var on = key === view ? ' on' : '';
     var val = '', sub = '';
     if (key === 'melon') {
-      if (song.melon == null) val = '<span class="na">미집계</span>';
+      if (song.melon == null) val = '<span class="na">N/A</span>';
       else { val = String(song.melon); sub = song.melonNote || ''; }
     } else if (key === 'circle') {
-      if (song.circle == null) val = '<span class="na">미집계</span>';
+      if (song.circle == null) val = '<span class="na">N/A</span>';
       else { val = String(song.circle); sub = song.circlePts || ''; }
     } else if (key === 'spotify') {
-      if (song.spotify == null) val = '<span class="na">미집계</span>';
+      if (song.spotify == null) val = '<span class="na">N/A</span>';
       else { val = String(song.spotify); sub = song.spotifyStreams || ''; }
     } else if (key === 'billboard') {
       if (song.billboard == null) val = '<span class="na">—</span>';
@@ -574,8 +574,8 @@
       });
       if (note) {
         var pn = (C.platform_notes || {})[view] || '';
-        note.innerHTML = '<span class="vn-k">View</span> ' + esc(pn) + ' · <span>' + rows.length + '곡</span>' +
-          '<span class="vn-hint">각 곡을 누르면 4개 차트 세부 순위와 한줄 코멘트가 열립니다</span>';
+        note.innerHTML = '<span class="vn-k">View</span> ' + esc(pn) + ' · <span>' + rows.length + ' songs</span>' +
+          '<span class="vn-hint">Tap a song to see its ranks across all four charts and the one-line note</span>';
       }
       if (cards) cards.scrollTop = 0;
     }

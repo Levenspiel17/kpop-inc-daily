@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Releases · K-POP INC. DAILY</title>
-  <meta name="description" content="이번 주 공개된 K-POP 새 앨범과 싱글, 예정 컴백 — 공식 앨범 아트·보도사진과 공개 자료 기준 요약. K-POP INC. DAILY · kpop-inc-daily.vercel.app" />
+  <meta name="description" content="New K-pop albums and singles out this week, plus upcoming comebacks — official album art, press photos and summaries drawn from public sources. K-POP INC. DAILY · kpop-inc-daily.vercel.app" />
   <meta name="theme-color" content="#08080b" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="K-POP INC. DAILY" />
   <meta property="og:url" content="https://kpop-inc-daily.vercel.app/releases.html" />
   <meta property="og:title" content="Releases · K-POP INC. DAILY" />
-  <meta property="og:description" content="이번 주 공개된 K-POP 새 앨범과 싱글, 예정 컴백 — 공식 앨범 아트·보도사진과 공개 자료 기준 요약." />
+  <meta property="og:description" content="New K-pop albums and singles out this week, plus upcoming comebacks — official album art, press photos and summaries from public sources." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -50,9 +50,9 @@
         <div>
           <div class="kicker" id="relWeekKicker">Releases <i>·</i> Week of 22–29 Dec 2026</div>
           <h1 class="pagetitle">Releases</h1>
-          <p class="pagedek">이번 주 공개된 새 앨범과 싱글을 한 화면에 정리했습니다. <strong>Interview</strong> 뱃지가 붙은 카드를 누르면 공식 아티스트 코멘트로 확인한 <b>인터뷰 요약 · 원문 링크 · Related Chapter</b>가 드로어로 열립니다. 모든 커버는 공개된 공식 앨범 아트·보도사진·OG 이미지이고, 나머지 카드에는 확인된 공개 자료와 공식 링크를 달았습니다.</p>
+          <p class="pagedek">Every new album and single out this week, on one screen. Tap a card with the <strong>Interview</strong> badge to open a drawer with the <b>interview summary, source links and Related Chapter</b>, verified against official artist comments. Every cover is published official album art, an agency press photo or an OG image; the remaining cards carry confirmed public details and official links.</p>
         </div>
-        <aside class="stamp" aria-label="주간 요약">
+        <aside class="stamp" aria-label="Weekly summary">
           <div class="lab">Releases · This week</div>
           <div class="num" id="relStampNum">08</div>
           <div class="sub" id="relStampSub">1 interview · 22–29 DEC</div>
@@ -63,8 +63,8 @@
     <div class="wrap">
       <div class="toolrow">
         <div class="subtabs" role="tablist" aria-label="Release window">
-          <button class="subtab" role="tab" type="button" data-tab="new" aria-selected="true">New Releases <span class="ko" id="relNewTabKo">(최근 7일)</span><span class="cnt">8</span></button>
-          <button class="subtab" role="tab" type="button" data-tab="upcoming" aria-selected="false">Upcoming <span class="ko" id="relUpTabKo">(예정 컴백)</span><span class="cnt">8</span></button>
+          <button class="subtab" role="tab" type="button" data-tab="new" aria-selected="true">New Releases <span class="ko" id="relNewTabKo">(Last 7 Days)</span><span class="cnt">8</span></button>
+          <button class="subtab" role="tab" type="button" data-tab="upcoming" aria-selected="false">Upcoming <span class="ko" id="relUpTabKo">(Comebacks)</span><span class="cnt">8</span></button>
         </div>
         <div class="toolmeta" id="releasesMeta">Updated 29 DEC 2026 · 07:30 KST · 8 releases · 1 interview</div>
       </div>
@@ -72,12 +72,12 @@
       <div class="releases-grid" id="releasesGrid" aria-live="polite"></div>
 
       <section class="notes" aria-label="Notes">
-        <div class="nlab">Notes · 안내</div>
+        <div class="nlab">Notes · About this page</div>
         <ul id="relNotes">
-          <li><b>커버 아트</b> — 공개된 공식 앨범 아트(Apple Music/iTunes 등), 기관 보도사진, 공개 OG 이미지를 <code>assets/releases/</code>에 로컬 저장해 사용했습니다. 공개 이미지를 찾지 못한 항목만 타이포그래피 플레이스홀더로 대체하며, 사진 크레딧은 각 커버 하단에 표기합니다.</li>
-          <li><b>발매 정보</b> — 2026-12-29 07:30 KST 기준 공개 자료 실측(공식 사이트 · 음원 발매 목록 · 보도자료). 발매일·트랙리스트는 발매 주에 바뀔 수 있습니다.</li>
-          <li><b>인터뷰 요약</b> — <b>Interview</b> 뱃지는 공식 아티스트 페이지의 멤버 코멘트를 확인한 항목(ITZY 〈ALL IN〉)에만 붙습니다. 나머지 카드의 핵심 포인트는 공식·보도 자료 기준이며 원문·공식 링크를 함께 표기합니다.</li>
-          <li><b>저작권</b> — 기사 전문은 복제하지 않고 핵심 요약 + 원문 링크만 제공합니다. 커버 이미지는 보도·소개 목적으로만 사용합니다.</li>
+          <li><b>Cover art</b> — Official album art (Apple Music/iTunes and others), agency press photos and public OG images are stored locally in <code>assets/releases/</code>. Only items without a usable public image fall back to a typographic placeholder; photo credits appear at the foot of each cover.</li>
+          <li><b>Release data</b> — Verified against public sources as of 29 Dec 2026, 07:30 KST (official sites, music release listings, press releases). Release dates and tracklists can change during release week.</li>
+          <li><b>Interview summary</b> — The <b>Interview</b> badge appears only on items verified against member comments on an official artist page (ITZY 〈ALL IN〉). Key points on every other card are drawn from official and press material, with the original and official links listed alongside.</li>
+          <li><b>Copyright</b> — Articles are not reproduced in full; we publish a short summary plus a link to the original. Cover images are used for news and identification purposes only.</li>
         </ul>
       </section>
     </div>

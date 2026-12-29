@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Charts · K-POP INC. DAILY</title>
-  <meta name="description" content="주간 K-POP 음원 순위 — Circle · Melon · Spotify · Billboard 공개 차트를 한 표에. K-POP INC. DAILY · kpop-inc-daily.vercel.app" />
+  <meta name="description" content="Weekly K-pop song rankings — the Circle, Melon, Spotify and Billboard public charts in one table. K-POP INC. DAILY · kpop-inc-daily.vercel.app" />
   <meta name="theme-color" content="#08080b" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="K-POP INC. DAILY" />
   <meta property="og:url" content="https://kpop-inc-daily.vercel.app/charts.html" />
   <meta property="og:title" content="Weekly Charts · K-POP INC. DAILY" />
-  <meta property="og:description" content="주간 K-POP 음원 순위 — Circle · Melon · Spotify · Billboard 공개 차트를 한 표에." />
+  <meta property="og:description" content="Weekly K-pop song rankings — the Circle, Melon, Spotify and Billboard public charts in one table." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -50,9 +50,9 @@
         <div>
           <div class="kicker" id="chartKicker">Charts <i>·</i> Weekly K-pop rankings <i>·</i> Week 51</div>
           <h1 class="pagetitle">Weekly <em>Charts</em></h1>
-          <p class="pagedek">주간 K-POP 음원 순위 — <b>Circle · Melon · Spotify · Billboard</b> 공개 차트를 한 표에 모았습니다. 플랫폼 칩을 누르면 해당 차트 순위로 다시 정렬되고, 자동 수집이 막힌 칸은 <b>미집계</b>로 표시합니다.</p>
+          <p class="pagedek">Weekly K-pop song rankings — the <b>Circle · Melon · Spotify · Billboard</b> public charts gathered in one table. Tap a platform chip to re-sort by that chart's ranks; any cell where automated collection is blocked is marked <b>N/A</b>.</p>
         </div>
-        <aside class="stamp" aria-label="주간 스탬프">
+        <aside class="stamp" aria-label="Weekly stamp">
           <div class="lab" id="stampLab">Week 51 · 2026</div>
           <div class="num accent" id="stampNum">51</div>
           <div class="sub" id="stampSub">13–19 DEC · UPDATED 24–28 DEC</div>
@@ -64,7 +64,7 @@
       <!-- platform filter chips -->
       <div class="chartbar">
         <div class="chips" id="chartChips" role="group" aria-label="Platform filter">
-          <button class="chip" type="button" data-view="all" aria-pressed="true">ALL <span class="ko">(종합)</span></button>
+          <button class="chip" type="button" data-view="all" aria-pressed="true">ALL <span class="ko">(Overall)</span></button>
           <button class="chip" type="button" data-view="melon" aria-pressed="false">Melon</button>
           <button class="chip" type="button" data-view="circle" aria-pressed="false">Circle</button>
           <button class="chip" type="button" data-view="spotify" aria-pressed="false">Spotify</button>
@@ -79,7 +79,7 @@
       <!-- highlight bar -->
       <div class="hlt" id="highlightBar" role="note">
         <span class="tag">HIGHLIGHT</span>
-        <p>이번 주 급상승 TOP 1 · 4개 차트 동시 진입곡 — <strong>BESTie</strong> <em>‘연애의 조건 (Love Options)’</em><span class="hmeta">Melon 2 · Circle 3 · Spotify 1 · Billboard Global 200 84 (▲48)</span></p>
+        <p>This week's top riser · on all four charts at once — <strong>BESTie</strong> <em>‘연애의 조건 (Love Options)’</em><span class="hmeta">Melon 2 · Circle 3 · Spotify 1 · Billboard Global 200 84 (▲48)</span></p>
       </div>
 
       <p class="viewnote" id="viewNote"></p>
@@ -87,7 +87,7 @@
       <!-- desktop table -->
       <div class="chartwrap">
         <table class="chart" id="chartTable">
-          <caption class="sr-only" style="position:absolute;left:-9999px">주간 K-POP 음원 순위표</caption>
+          <caption class="sr-only" style="position:absolute;left:-9999px">Weekly K-pop song chart</caption>
           <colgroup>
             <col style="width:44px" />
             <col style="width:54px" />
@@ -100,14 +100,14 @@
           </colgroup>
           <thead>
             <tr>
-              <th scope="col">순위<small>RANK</small></th>
-              <th scope="col">변동<small>▲▼ NEW</small></th>
-              <th scope="col">곡명 / 아티스트<small>SONG · ARTIST</small></th>
+              <th scope="col">Rank<small>WEEKLY</small></th>
+              <th scope="col">Change<small>▲▼ NEW</small></th>
+              <th scope="col">Song · Artist<small>TITLE · ARTIST</small></th>
               <th scope="col" class="cen">Melon<small>WEEKLY</small></th>
               <th scope="col" class="cen">Circle<small>DIGITAL</small></th>
               <th scope="col" class="cen">Spotify<small>KR WEEKLY</small></th>
               <th scope="col" class="cen">Billboard<small>G200 · HOT 100</small></th>
-              <th scope="col">한줄 코멘트<small>ONE-LINE NOTE</small></th>
+              <th scope="col">Comment<small>ONE-LINE NOTE</small></th>
             </tr>
           </thead>
           <tbody id="chartBody"></tbody>
@@ -144,12 +144,12 @@
       </section>
 
       <section class="notes" aria-label="Sources">
-        <div class="nlab">Sources · 출처</div>
+        <div class="nlab">Sources · Notes</div>
         <ul id="chartsSources">
-          <li><b>Circle Chart</b> — Digital Chart 51주차(2026-12-13~19, 12-24 발표) · Album Chart 51주차 · Global K-pop Chart 51주차.</li>
-          <li><b>Melon / Spotify / Billboard</b> — Melon — Weekly Chart 2026-12-14~20 · Spotify — Weekly Top Songs South Korea, 2026-12-24 기준(스트림 수 병기) · Billboard — 2026-12-26 자 Global 200 · Hot 100 · 200.</li>
-          <li><b>미집계</b> — 공개 페이지에서 자동 수집이 불가능한 칸(써클 디지털 톱10 밖, 멜론·스포티파이 주간 범위 밖). 유료·로그인 차트는 긁지 않습니다. <b>—</b>는 해당 차트 미진입.</li>
-          <li><b>ALL (종합)</b> — 4개 차트 순위를 표준화한 편집부 종합 점수(매주 월요일 자동 계산). 변동(▲▼)은 전주 종합 순위 대비, NEW는 신규 진입.</li>
+          <li><b>Circle Chart</b> — Digital Chart, Week 51 (13–19 Dec 2026, released 24 Dec) · Album Chart, Week 51 · Global K-pop Chart, Week 51.</li>
+          <li><b>Melon / Spotify / Billboard</b> — Melon — Weekly Chart, 14–20 Dec 2026 · Spotify — Weekly Top Songs South Korea, as of 24 Dec 2026 (stream counts included) · Billboard — issues dated 26 Dec 2026: Global 200 · Hot 100 · 200.</li>
+          <li><b>N/A</b> — Cells that cannot be collected automatically from public pages (outside the Circle Digital top 10, or outside the Melon and Spotify weekly ranges). Paid or login-only charts are not scraped. <b>—</b> marks a song that did not enter that chart.</li>
+          <li><b>ALL (Overall)</b> — An editorial overall score built by normalising the four chart rankings (calculated automatically every Monday). Change (▲▼) is measured against last week's overall rank; NEW marks a new entry.</li>
         </ul>
       </section>
     </div>
