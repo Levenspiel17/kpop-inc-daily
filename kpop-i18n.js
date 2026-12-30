@@ -23,6 +23,7 @@
   var LS_KEY = 'kpiLang';
   var MNUM = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
   var SNUM = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+  var MON3 = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   var WDK = { Sunday: '일요일', Monday: '월요일', Tuesday: '화요일', Wednesday: '수요일', Thursday: '목요일', Friday: '금요일', Saturday: '토요일' };
   var WDJ = { Sunday: '日曜日', Monday: '月曜日', Tuesday: '火曜日', Wednesday: '水曜日', Thursday: '木曜日', Friday: '金曜日', Saturday: '土曜日' };
 
@@ -106,6 +107,7 @@
       "2027 Updated Edition": "2027 개정판",
       ", 148 pages on how Korea turned pop into diplomatic and economic gravity, from BoA's 2001 Oricon debut to the 2026 stadium economy. Kindle $4.99 · Paperback $9.99 · ★ 5.0.": ", 148쪽 — 보아의 2001년 오리콘 데뷔부터 2026년 스타디움 경제까지, 한국이 팝을 외교적·경제적 중력으로 바꾼 이야기. Kindle $4.99 · 페이퍼백 $9.99 · ★ 5.0.",
       "Read on Amazon Kindle ↗": "아마존 킨들에서 읽기 ↗",
+      "Read on Kindle ↗": "킨들에서 읽기 ↗",
       "NEXT DISPATCH: TOMORROW 8:30 AM KST": "다음 호: 내일 오전 8:30 KST",
       "FOLLOW": "팔로우",
       "KINDLE BOOK: SOFT POWER CASE STUDY : K-POP INC. ↗": "킨들 도서: SOFT POWER CASE STUDY : K-POP INC. ↗",
@@ -280,6 +282,7 @@
       "2027 Updated Edition": "2027年改訂版",
       ", 148 pages on how Korea turned pop into diplomatic and economic gravity, from BoA's 2001 Oricon debut to the 2026 stadium economy. Kindle $4.99 · Paperback $9.99 · ★ 5.0.": "、148ページ — BoAの2001年オリコンデビューから2026年のスタジアム経済まで、韓国がポップを外交的・経済的な重力に変えた物語。Kindle $4.99・ペーパーバック $9.99・★ 5.0。",
       "Read on Amazon Kindle ↗": "Amazon Kindleで読む ↗",
+      "Read on Kindle ↗": "Kindleで読む ↗",
       "NEXT DISPATCH: TOMORROW 8:30 AM KST": "次の配信：明日 8:30 KST",
       "FOLLOW": "フォロー",
       "KINDLE BOOK: SOFT POWER CASE STUDY : K-POP INC. ↗": "Kindle書籍：SOFT POWER CASE STUDY : K-POP INC. ↗",
@@ -428,7 +431,9 @@
     [new RegExp("^Daily issues \u00b7 (.+)$"), function(m){ return "매일 발행 · " + m[1]; }],
     [new RegExp("^Every issue from #01 to #(\\d+) is kept in the archive, in its original full layout\\.$"), function(m){ return "1호부터 " + Number(m[1]) + "호까지 모든 호가 원래의 전체 레이아웃 그대로 아카이브에 보관됩니다."; }],
     [new RegExp("^The global calendar holds (\\d+) dated K-pop and K-culture events through June 2027\\.$"), function(m){ return "글로벌 캘린더에는 2027년 6월까지 " + m[1] + "개의 날짜별 K-POP·K-컬처 일정이 있습니다."; }],
+    [new RegExp("^Archive \u00b7 Issue #01 \u2013 #(\\d+) \u00b7 (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d+) \u2013 (\\d+), (\\d{4})$"), function(m){ return "아카이브 · 1호 – " + Number(m[1]) + "호 · " + m[5] + "년 " + MON3[m[2]] + "월 " + Number(m[3]) + "–" + Number(m[4]) + "일"; }],
     [new RegExp("^Archive \u00b7 Issue #01 \u2013 #(\\d+) \u00b7 (.+)$"), function(m){ return "아카이브 · 1호 – " + Number(m[1]) + "호 · " + m[2]; }],
+    [new RegExp("^\ud83d\udcc4 Download PDF Edition \\((\\d{4}-\\d{2}-\\d{2})\\)$"), function(m){ return "📄 PDF판 내려받기 (" + m[1] + ")"; }],
     [new RegExp("^The story behind Issue #(\\d+):$"), function(m){ return "제" + m[1] + "호의 배경 이야기:"; }],
     [new RegExp("^(.+) \u00b7 (Korea|Japan / Asia|Americas|Europe|Global / Online)$"), function(m){ return m[1] + " · " + ({"Korea":"한국","Japan / Asia":"일본 / 아시아","Americas":"미주","Europe":"유럽","Global / Online":"글로벌 / 온라인"})[m[2]]; }]
     ],
@@ -461,7 +466,9 @@
     [new RegExp("^Daily issues \u00b7 (.+)$"), function(m){ return "毎日発行・" + m[1]; }],
     [new RegExp("^Every issue from #01 to #(\\d+) is kept in the archive, in its original full layout\\.$"), function(m){ return "第1号から第" + Number(m[1]) + "号まで、すべての号が元のレイアウトのままアーカイブに保存されています。"; }],
     [new RegExp("^The global calendar holds (\\d+) dated K-pop and K-culture events through June 2027\\.$"), function(m){ return "グローバルカレンダーには2027年6月まで" + m[1] + "件の日付付きK-POP・Kカルチャー予定があります。"; }],
+    [new RegExp("^Archive \u00b7 Issue #01 \u2013 #(\\d+) \u00b7 (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d+) \u2013 (\\d+), (\\d{4})$"), function(m){ return "アーカイブ・第1号 – 第" + Number(m[1]) + "号・" + m[5] + "年" + MON3[m[2]] + "月" + Number(m[3]) + "–" + Number(m[4]) + "日"; }],
     [new RegExp("^Archive \u00b7 Issue #01 \u2013 #(\\d+) \u00b7 (.+)$"), function(m){ return "アーカイブ・第1号 – 第" + Number(m[1]) + "号・" + m[2]; }],
+    [new RegExp("^\ud83d\udcc4 Download PDF Edition \\((\\d{4}-\\d{2}-\\d{2})\\)$"), function(m){ return "📄 PDF版をダウンロード（" + m[1] + "）"; }],
     [new RegExp("^The story behind Issue #(\\d+):$"), function(m){ return "第" + m[1] + "号の背景ストーリー："; }],
     [new RegExp("^(.+) \u00b7 (Korea|Japan / Asia|Americas|Europe|Global / Online)$"), function(m){ return m[1] + "・" + ({"Korea":"韓国","Japan / Asia":"日本 / アジア","Americas":"アメリカ大陸","Europe":"ヨーロッパ","Global / Online":"グローバル / オンライン"})[m[2]]; }]
     ]
