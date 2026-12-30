@@ -8,6 +8,8 @@
    · During a window          → modal auto-opens once per day per browser (FREE NOW)
    · After window 2           → banner + modal hidden automatically
    · ?previewPromo=1          → opens the FREE NOW modal immediately, ignoring date + dismissal
+   · Reader pack              → Free Companion Pack (PDF) for every reader, no purchase/review/rating
+                                required; Early Access (ARC) is an optional, voluntary sign-up.
    ========================================================================== */
 (function () {
   'use strict';
@@ -21,7 +23,9 @@
 
   var AMAZON = 'https://www.amazon.com/dp/B0FR4BPQ6M';
   var EMAIL = 'levenspiel17@gmail.com';
-  var MAILTO = 'mailto:levenspiel17@gmail.com?subject=K-POP%20INC.%202027%20Review%20Bonus';
+  var MAILTO = 'mailto:levenspiel17@gmail.com?subject=K-POP%20INC.%202027%20Free%20Bonus%20Pack';
+  var MAILTO_ARC = 'mailto:levenspiel17@gmail.com?subject=K-POP%20INC.%202027%20ARC%20Request';
+  var SITE = 'https://levenspiel-esp.vercel.app/';
   var DISMISS_PREFIX = 'kpPromoDismissed_';
 
   /* ------------------------------------------------------------------ time */
@@ -172,6 +176,7 @@
     + ".kp-rewards b{display:block;font-family:var(--s-serif,'Inter','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);"
     + "font-size:13px;font-weight:700;color:#f6f2ea;line-height:1.35;}"
     + ".kp-rd{display:block;font-size:12px;color:#a29d93;line-height:1.4;margin-top:1px;}"
+    + ".kp-rd a{color:#f6f2ea;text-decoration:underline;text-decoration-color:rgba(255,59,127,.8);text-underline-offset:2px;}"
     + ".kp-fine{margin:12px 0 0;font-size:11px;line-height:1.45;color:#6f6b64;}"
     + ".kp-foot{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(246,242,234,.14);display:flex;align-items:center;justify-content:space-between;gap:10px;}"
     + ".kp-ghost{appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:4px 0;cursor:pointer;color:#a29d93;"
@@ -254,17 +259,16 @@
       + '    <a class="kp-cta" href="' + AMAZON + '" target="_blank" rel="noopener">Get Free on Amazon &#8599;</a>'
       + '    <p class="kp-cta-note">KINDLE EBOOK &middot; AMAZON.COM/DP/B0FR4BPQ6M</p>'
       + '    <hr class="kp-rule" />'
-      + '    <p class="kp-bk">Review Bonus &middot; A + B</p>'
-      + '    <h3 class="kp-h3">Reader Thank-You Bonus</h3>'
-      + '    <p class="kp-cond"><b>Leave an honest review on Amazon</b> (any rating &mdash; positive or negative welcome)</p>'
-      + '    <p class="kp-how">After you read, email <a href="' + MAILTO + '">' + EMAIL + '</a> with:</p>'
-      + '    <ol class="kp-steps"><li>Your review &mdash; text, screenshot or link</li><li>Your Amazon reviewer ID</li></ol>'
-      + '    <a class="kp-mail" href="' + MAILTO + '">Email Your Review &#8599;</a>'
+      + '    <p class="kp-bk">Free Companion Pack &middot; Optional ARC</p>'
+      + '    <h3 class="kp-h3">Free Companion Pack &mdash; for every reader</h3>'
+      + '    <p class="kp-cond"><b>2027 K-POP Business Data Bonus Pack (PDF)</b> &mdash; free to every reader. No purchase, review or rating is required.</p>'
+      + '    <p class="kp-how">Email <a href="' + MAILTO + '">' + EMAIL + '</a> to request it and the PDF will be sent back to you.</p>'
+      + '    <a class="kp-mail" href="' + MAILTO + '">Request the Free Pack &#8599;</a>'
       + '    <ul class="kp-rewards">'
-      + '      <li><span class="kp-rl">A.</span><div><b>2027 K-POP Business Data Bonus Pack (PDF)</b><span class="kp-rd">Extra tables, charts &amp; updated figures</span></div></li>'
-      + '      <li><span class="kp-rl">B.</span><div><b>Early Access (ARC) Invite</b><span class="kp-rd">Upcoming Levenspiel ESP releases</span></div></li>'
+      + '      <li><span class="kp-rl">A.</span><div><b>2027 K-POP Business Data Bonus Pack (PDF, 6 pages)</b><span class="kp-rd">Extra tables, charts &amp; updated figures &middot; free to every reader</span></div></li>'
+      + '      <li><span class="kp-rl">B.</span><div><b>Optional Early Access (ARC)</b><span class="kp-rd">Want to read the next book early? Sign up at <a href="' + SITE + '" target="_blank" rel="noopener">levenspiel-esp.vercel.app</a> or email <a href="' + MAILTO_ARC + '">' + EMAIL + '</a>. Open to any reader. Reviews are always welcome, never required.</span></div></li>'
       + '    </ul>'
-      + '    <p class="kp-fine">Honest reviews of any rating qualify. Not affiliated with Amazon.</p>'
+      + '    <p class="kp-fine">Free reader bonus. Please share the link, not the file. Not affiliated with Amazon.</p>'
       + '    <div class="kp-foot">'
       + '      <button class="kp-ghost" type="button" id="kpDismiss">Don\'t show again today</button>'
       + '      <button class="kp-ghost kp-ghost-2" type="button" id="kpClose">Close</button>'
