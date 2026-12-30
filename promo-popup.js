@@ -9,8 +9,8 @@
    · After window 2           → banner + modal hidden automatically
    · ?previewPromo=1          → opens the FREE NOW modal immediately, ignoring date + dismissal
    · Reader pack              → Free Companion Pack (PDF) for every reader, no purchase/review/rating
-                                required; sent on request in all 3 editions — English, Korean (Olive Young
-                                brochure style) and Japanese (artisan Oshinagaki menu style).
+                                required; sent on request in all 3 editions — English, Korean (fashion
+                                magazine edition) and Japanese (artisan Oshinagaki menu style).
                                 Early Access (ARC) is an optional, voluntary sign-up.
    · Edition status line      → Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 ·
                                 Korean edition in preparation.
@@ -280,7 +280,7 @@
       + '    <p class="kp-bk">Free Companion Pack &middot; Optional ARC</p>'
       + '    <h3 class="kp-h3">Free Companion Pack &mdash; for every reader</h3>'
       + '    <p class="kp-cond"><b>2027 K-POP Business Data Bonus Pack (PDF)</b> &mdash; free to every reader. No purchase, review or rating is required.</p>'
-      + '    <p class="kp-ed3"><span class="kp-ed3-a">Request free pack via email — </span><b class="kp-ed3-b">sent in all 3 editions</b><span class="kp-ed3-c">: English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).</span></p>'
+      + '    <p class="kp-ed3"><span class="kp-ed3-a">Request free pack via email — </span><b class="kp-ed3-b">sent in all 3 editions</b><span class="kp-ed3-c">: English, Korean (fashion magazine edition), and Japanese (artisan Oshinagaki menu style).</span></p>'
       + '    <a class="kp-mail" href="' + MAILTO + '">Request the Free Pack &#8599;</a>'
       + '    <ul class="kp-rewards">'
       + '      <li><span class="kp-rl">A.</span><div><b>2027 K-POP Business Data Bonus Pack (PDF, 8 pages)</b><span class="kp-rd">Extra tables, charts &amp; updated figures &middot; free to every reader</span></div></li>'
