@@ -8,11 +8,15 @@
    · ?lang=en | ko | ja  → switches immediately and is remembered in localStorage 'kpiLang'
    · default = EN (the page is unchanged when lang = en)
    · translates text nodes with an exact dictionary + regex rules, and keeps
-     translating after the app re-renders (calendar, drawer, promo popup) via
+     translating after the app re-renders (calendar, drawer) via
      MutationObserver
    · article bodies stay in the original English; only UI chrome, the current
      cover's headline/summary, the calendar labels and the promo popup copy
      are translated
+   · EXCEPT the Kindle free-event promo popup (#kpBanner + #kpModal, injected by
+     promo-popup.js) stays in the ORIGINAL ENGLISH in every language — it is a
+     skip selector here (skipParent) and carries data-kp-i18n-skip, and its
+     dictionary/rules were removed, so ?lang=ko and ?lang=ja never translate it
    ========================================================================== */
 (function () {
   'use strict';
@@ -159,53 +163,7 @@
       "and the primary sources linked inside Issue #22. Schedules change: re-check the artist or promoter before booking travel. Times are local to each city unless marked KST.": "그리고 제22호에 링크된 1차 출처입니다. 일정은 바뀔 수 있으니 예약 전에 아티스트나 주최 측에서 다시 확인하세요. 시간은 KST로 표시된 경우를 제외하면 각 도시 현지 시간입니다.",
       "Scan · Read on your phone": "스캔해서 폰에서 읽기",
       "Date": "날짜",
-      "Where": "장소",
-      "Details": "자세히",
-      "FREE ON KINDLE": "킨들 무료",
-      "Dec 31, 17:00 KST (00:00 PST) – Jan 1, 16:59 KST · 24H": "12월 31일 17:00 KST (00:00 PST) – 1월 1일 16:59 KST · 24시간",
-      "Dec 31, 17:00 – Jan 1, 16:59 KST": "12월 31일 17:00 – 1월 1일 16:59 KST",
-      "FREE AGAIN · JAN 3": "다시 무료 · 1월 3일",
-      "Jan 3, 17:00 KST (00:00 PST) – Jan 4, 16:59 KST · 24H": "1월 3일 17:00 KST (00:00 PST) – 1월 4일 16:59 KST · 24시간",
-      "Jan 3, 17:00 – Jan 4, 16:59 KST": "1월 3일 17:00 – 1월 4일 16:59 KST",
-      "FREE NOW": "지금 무료",
-      "$0.00 on Kindle · 24 hours only — ends Jan 1, 16:59 KST (Dec 31 PST)": "킨들 $0.00 · 24시간 한정 — 1월 1일 16:59 KST 종료 (12월 31일 PST)",
-      "$0.00 on Kindle · 24H only": "킨들 $0.00 · 24시간 한정",
-      "$0.00 on Kindle · 24 hours only — ends Jan 4, 16:59 KST (Jan 3 PST)": "킨들 $0.00 · 24시간 한정 — 1월 4일 16:59 KST 종료 (1월 3일 PST)",
-      "Window 1": "1차",
-      "Window 2": "2차",
-      "Dec 31, 5:00 PM KST – Jan 1, 4:59 PM KST": "12월 31일 17:00 KST – 1월 1일 16:59 KST",
-      "(Dec 31 PST)": "(12월 31일 PST)",
-      "Jan 3, 5:00 PM KST – Jan 4, 4:59 PM KST": "1월 3일 17:00 KST – 1월 4일 16:59 KST",
-      "(Jan 3 PST)": "(1월 3일 PST)",
-      "148 pages · 7 parts · 23 chapters · 5 data tables": "148쪽 · 7부 · 23장 · 데이터 표 5개",
-      "(2027 Updated Edition)": "(2027 개정판)",
-      "Get Free on Amazon ↗": "아마존에서 무료로 받기 ↗",
-      "Free Companion Pack · Optional ARC": "무료 부록 팩 · 선택 ARC",
-      "Free Companion Pack — for every reader": "모든 독자를 위한 무료 부록 팩",
-      "2027 K-POP Business Data Bonus Pack (PDF)": "2027 K-POP 비즈니스 데이터 부록 팩(PDF)",
-      "— free to every reader. No purchase, review or rating is required.": "— 모든 독자에게 무료. 구매·리뷰·별점은 필요 없습니다.",
-      "Email": "이메일",
-      "to request it and the PDF will be sent back to you.": "로 요청하시면 PDF를 회신해 드립니다.",
-      "Request the Free Pack ↗": "무료 팩 요청하기 ↗",
-      "Request free pack via email —": "이메일로 요청하시면",
-      "sent in all 3 editions": "영문 · 한국어(올리브영 브로셔 스타일) · 일본어(장인 메뉴판 스타일) 3개 버전 모두",
-      ": English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).": " 무료로 보내드립니다!",
-      "Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 · Korean edition in preparation": "영문판 12/31 무료 · 일본어판 1/3 출간 예정 · 한국어판 준비 중",
-      "2027 K-POP Business Data Bonus Pack (PDF, 6 pages)": "2027 K-POP 비즈니스 데이터 부록 팩(PDF, 6쪽)",
-      "Extra tables, charts & updated figures · free to every reader": "추가 표·차트·최신 수치 · 모든 독자 무료",
-      "Optional Early Access (ARC)": "선택 사항: 얼리 액세스(ARC)",
-      "Want to read the next book early? Sign up at": "다음 책을 먼저 읽고 싶다면",
-      "or email": "에서 신청하거나",
-      ". Open to any reader. Reviews are always welcome, never required.": "로 메일 주세요. 모든 독자에게 열려 있으며, 리뷰는 언제나 환영이지만 필수는 아닙니다.",
-      "Free reader bonus. Please share the link, not the file. Not affiliated with Amazon.": "독자 무료 혜택입니다. 파일이 아닌 링크를 공유해 주세요. 아마존과 무관합니다.",
-      "Don't show again today": "오늘 다시 보지 않기",
-      "Close": "닫기",
-      "FREE TODAY · 24 HOURS ONLY · $0.00 on Kindle": "오늘 무료 · 24시간 한정 · 킨들 $0.00",
-      "KINDLE FREE EVENT · PREVIEW": "킨들 무료 이벤트 · 미리보기",
-      "FREE FOR 24 HOURS — $0.00 on Kindle": "24시간 무료 — 킨들 $0.00",
-      "UPCOMING 24H FREE EVENT": "다가오는 24시간 무료 이벤트",
-      "ACTIVE": "진행 중",
-      "ENDED": "종료"
+      "Where": "장소"
     },
     "ja": {
       "Live Visual Edition": "ライブ・ビジュアル版",
@@ -359,62 +317,12 @@
       "자동 스와이프를 멈췄어요": "自動スワイプを停止しました",
       "링크를 복사했어요 — 북마크해 두세요": "リンクをコピーしました — ブックマークしておいてください",
       "이 날짜에는 표시할 일정이 없어요": "この日付に表示する予定はありません",
-      "캘린더 파일을 만들었어요": "カレンダーファイルを作成しました",
-      "Details": "詳細",
-      "FREE ON KINDLE": "Kindle無料",
-      "Dec 31, 17:00 KST (00:00 PST) – Jan 1, 16:59 KST · 24H": "12月31日 17:00 KST（00:00 PST）– 1月1日 16:59 KST・24時間",
-      "Dec 31, 17:00 – Jan 1, 16:59 KST": "12月31日 17:00 – 1月1日 16:59 KST",
-      "FREE AGAIN · JAN 3": "再び無料・1月3日",
-      "Jan 3, 17:00 KST (00:00 PST) – Jan 4, 16:59 KST · 24H": "1月3日 17:00 KST（00:00 PST）– 1月4日 16:59 KST・24時間",
-      "Jan 3, 17:00 – Jan 4, 16:59 KST": "1月3日 17:00 – 1月4日 16:59 KST",
-      "FREE NOW": "今だけ無料",
-      "$0.00 on Kindle · 24 hours only — ends Jan 1, 16:59 KST (Dec 31 PST)": "Kindle $0.00・24時間限定 — 1月1日 16:59 KST終了（12月31日 PST）",
-      "$0.00 on Kindle · 24H only": "Kindle $0.00・24時間限定",
-      "$0.00 on Kindle · 24 hours only — ends Jan 4, 16:59 KST (Jan 3 PST)": "Kindle $0.00・24時間限定 — 1月4日 16:59 KST終了（1月3日 PST）",
-      "Window 1": "第1弾",
-      "Window 2": "第2弾",
-      "Dec 31, 5:00 PM KST – Jan 1, 4:59 PM KST": "12月31日 17:00 KST – 1月1日 16:59 KST",
-      "(Dec 31 PST)": "（12月31日 PST）",
-      "Jan 3, 5:00 PM KST – Jan 4, 4:59 PM KST": "1月3日 17:00 KST – 1月4日 16:59 KST",
-      "(Jan 3 PST)": "（1月3日 PST）",
-      "148 pages · 7 parts · 23 chapters · 5 data tables": "148ページ・7部・23章・データ表5点",
-      "(2027 Updated Edition)": "（2027年改訂版）",
-      "Get Free on Amazon ↗": "Amazonで無料入手 ↗",
-      "Free Companion Pack · Optional ARC": "無料コンパニオンパック・任意のARC",
-      "Free Companion Pack — for every reader": "すべての読者に無料コンパニオンパック",
-      "2027 K-POP Business Data Bonus Pack (PDF)": "2027 K-POPビジネスデータ ボーナスパック（PDF）",
-      "— free to every reader. No purchase, review or rating is required.": "— すべての読者に無料。購入・レビュー・評価は不要です。",
-      "Email": "メール",
-      "to request it and the PDF will be sent back to you.": "までご連絡いただければPDFをお送りします。",
-      "Request the Free Pack ↗": "無料パックを請求 ↗",
-      "Request free pack via email —": "メールでご請求いただくと、",
-      "sent in all 3 editions": "英語版・韓国語版（オリーブヤング風）・日本語版（老舗お品書き風）の3バージョンすべて",
-      ": English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).": "を無料でお送りします。",
-      "Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 · Korean edition in preparation": "英語版 12/31 無料 · 日本語版 1/3 刊行予定 · 韓国語版 準備中",
-      "2027 K-POP Business Data Bonus Pack (PDF, 6 pages)": "2027 K-POPビジネスデータ ボーナスパック（PDF・6ページ）",
-      "Extra tables, charts & updated figures · free to every reader": "追加の表・チャート・更新データ・すべての読者に無料",
-      "Optional Early Access (ARC)": "任意：早期アクセス（ARC）",
-      "Want to read the next book early? Sign up at": "次の書籍を早く読みたい方は",
-      "or email": "で登録するか",
-      ". Open to any reader. Reviews are always welcome, never required.": "までメールでどうぞ。どなたでも参加でき、レビューはいつでも歓迎ですが必須ではありません。",
-      "Free reader bonus. Please share the link, not the file. Not affiliated with Amazon.": "読者向け無料特典。ファイルではなくリンクを共有してください。Amazonとは提携していません。",
-      "Don't show again today": "今日はもう表示しない",
-      "Close": "閉じる",
-      "FREE TODAY · 24 HOURS ONLY · $0.00 on Kindle": "本日無料・24時間限定・Kindle $0.00",
-      "KINDLE FREE EVENT · PREVIEW": "Kindle無料イベント・プレビュー",
-      "FREE FOR 24 HOURS — $0.00 on Kindle": "24時間無料 — Kindle $0.00",
-      "UPCOMING 24H FREE EVENT": "開催予定の24時間無料イベント",
-      "ACTIVE": "開催中",
-      "ENDED": "終了"
+      "캘린더 파일을 만들었어요": "カレンダーファイルを作成しました"
     }
   };
 
   var RULES = {
     ko: [
-    [new RegExp("^Starts in (.+)$"), function(m){ return "오픈까지 " + m[1]; }],
-    [new RegExp("^Ends in (.+)$"), function(m){ return "종료까지 " + m[1]; }],
-    [new RegExp("^ACTIVE \u00b7 ENDS IN (.+)$"), function(m){ return "진행 중 · 종료까지 " + m[1]; }],
-    [new RegExp("^NEXT \u00b7 OPENS IN (.+)$"), function(m){ return "다음 · 오픈까지 " + m[1]; }],
     [new RegExp("^\u00b7 (\\d+) events?$"), function(m){ return "· 일정 " + m[1] + "개"; }],
     [new RegExp("^(\\d+) events?$"), function(m){ return "일정 " + m[1] + "개"; }],
     [new RegExp("^\u00b7 \uc77c\uc815 \uc5c6\uc74c$"), function(m){ return "· 일정 없음"; }],
@@ -446,10 +354,6 @@
     [new RegExp("^(.+) \u00b7 (Korea|Japan / Asia|Americas|Europe|Global / Online)$"), function(m){ return m[1] + " · " + ({"Korea":"한국","Japan / Asia":"일본 / 아시아","Americas":"미주","Europe":"유럽","Global / Online":"글로벌 / 온라인"})[m[2]]; }]
     ],
     ja: [
-    [new RegExp("^Starts in (.+)$"), function(m){ return "開始まで " + m[1]; }],
-    [new RegExp("^Ends in (.+)$"), function(m){ return "終了まで " + m[1]; }],
-    [new RegExp("^ACTIVE \u00b7 ENDS IN (.+)$"), function(m){ return "開催中・終了まで " + m[1]; }],
-    [new RegExp("^NEXT \u00b7 OPENS IN (.+)$"), function(m){ return "次回・開始まで " + m[1]; }],
     [new RegExp("^\u00b7 (\\d+) events?$"), function(m){ return "・" + m[1] + "件"; }],
     [new RegExp("^(\\d+) events?$"), function(m){ return m[1] + "件"; }],
     [new RegExp("^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) \u00b7 (\\d+)\uac1c \uc77c\uc815$"), function(m){ return WDJ[m[1]] + "・" + m[2] + "件"; }],
@@ -483,8 +387,8 @@
   };
 
   var NOTE = {
-    ko: '※ 국문·일문 완역 버전은 준비 중입니다 (현재 메뉴·팝업·핵심 요약만 번역 제공, 기사 본문은 영문 원문).',
-    ja: '※ 韓国語・日本語の完全翻訳版は準備中です（現在はメニュー・ポップアップ・要点のみ翻訳、記事本文は英語原文）。'
+    ko: '※ 국문·일문 완역 버전은 준비 중입니다 (현재 메뉴·핵심 요약만 번역 제공, 기사 본문과 이벤트 팝업은 영문 원문).',
+    ja: '※ 韓国語・日本語の完全翻訳版は準備中です（現在はメニュー・要点のみ翻訳、記事本文とキャンペーンポップアップは英語原文）。'
   };
 
   var CSS = ''
@@ -582,10 +486,15 @@
     else recs.delete(node);
   }
 
+  /* Skip selector: the language toggle/notice and the Kindle free-event promo popup
+     (#kpBanner, #kpModal from promo-popup.js) are never translated — the popup is
+     English-only on the ?lang=ko / ?lang=ja page too. */
+  var SKIP_ID = { kpLang: 1, kpLangNote: 1, kpModal: 1, kpBanner: 1 };
+
   function skipParent(p) {
     while (p && p.nodeType === 1) {
       if (SKIP[p.nodeName]) return true;
-      if (p.id === 'kpLang' || p.id === 'kpLangNote') return true;
+      if (SKIP_ID[p.id]) return true;
       if (p.getAttribute && p.getAttribute('data-kp-i18n-skip') != null) return true;
       p = p.parentNode;
     }
@@ -729,8 +638,8 @@
     box.setAttribute('data-kp-i18n-skip', '');
     box.innerHTML =
       '<button type="button" data-kp-lang="en" lang="en" aria-pressed="false" title="English">EN</button>' +
-      '<button type="button" data-kp-lang="ko" lang="ko" aria-pressed="false" title="한국어 — 완역 준비 중 (메뉴·팝업·핵심 요약만 번역)">한국어</button>' +
-      '<button type="button" data-kp-lang="ja" lang="ja" aria-pressed="false" title="日本語 — 完全翻訳は準備中（メニュー・ポップアップ・要点のみ翻訳）">日本語</button>';
+      '<button type="button" data-kp-lang="ko" lang="ko" aria-pressed="false" title="한국어 — 완역 준비 중 (메뉴·핵심 요약만 번역 · 이벤트 팝업은 영문)">한국어</button>' +
+      '<button type="button" data-kp-lang="ja" lang="ja" aria-pressed="false" title="日本語 — 完全翻訳は準備中（メニュー・要点のみ翻訳・キャンペーンポップアップは英語）">日本語</button>';
     box.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('[data-kp-lang]') : null;
       if (!b) return;

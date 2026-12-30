@@ -13,7 +13,10 @@
                                 brochure style) and Japanese (artisan Oshinagaki menu style).
                                 Early Access (ARC) is an optional, voluntary sign-up.
    · Edition status line      → Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 ·
-                                Korean edition in preparation (translated in kpop-i18n.js).
+                                Korean edition in preparation.
+   · Language                 → the banner and the modal ALWAYS stay in English, also on the
+                                ?lang=ko / ?lang=ja page: both carry data-kp-i18n-skip so
+                                kpop-i18n.js never touches them (kpop-inc-daily.vercel.app).
    ========================================================================== */
 (function () {
   'use strict';
@@ -238,6 +241,7 @@
     b.id = 'kpBanner';
     b.setAttribute('role', 'region');
     b.setAttribute('aria-label', 'Kindle free promotion');
+    b.setAttribute('data-kp-i18n-skip', '');   /* promo popup stays in English in every language */
     b.hidden = true;
     b.innerHTML = ''
       + '<span class="kp-b-chip" id="kpBChip"></span>'
@@ -254,6 +258,7 @@
   function buildModal() {
     var m = document.createElement('div');
     m.id = 'kpModal';
+    m.setAttribute('data-kp-i18n-skip', '');   /* promo popup stays in English in every language */
     m.hidden = true;
     m.innerHTML = ''
       + '<div class="kp-backdrop" data-kp-close="1"></div>'
@@ -278,7 +283,7 @@
       + '    <p class="kp-ed3"><span class="kp-ed3-a">Request free pack via email — </span><b class="kp-ed3-b">sent in all 3 editions</b><span class="kp-ed3-c">: English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).</span></p>'
       + '    <a class="kp-mail" href="' + MAILTO + '">Request the Free Pack &#8599;</a>'
       + '    <ul class="kp-rewards">'
-      + '      <li><span class="kp-rl">A.</span><div><b>2027 K-POP Business Data Bonus Pack (PDF, 6 pages)</b><span class="kp-rd">Extra tables, charts &amp; updated figures &middot; free to every reader</span></div></li>'
+      + '      <li><span class="kp-rl">A.</span><div><b>2027 K-POP Business Data Bonus Pack (PDF, 8 pages)</b><span class="kp-rd">Extra tables, charts &amp; updated figures &middot; free to every reader</span></div></li>'
       + '      <li><span class="kp-rl">B.</span><div><b>Optional Early Access (ARC)</b><span class="kp-rd">Want to read the next book early? Sign up at <a href="' + SITE + '" target="_blank" rel="noopener">levenspiel-esp.vercel.app</a> or email <a href="' + MAILTO_ARC + '">' + EMAIL + '</a>. Open to any reader. Reviews are always welcome, never required.</span></div></li>'
       + '    </ul>'
       + '    <p class="kp-fine">Free reader bonus. Please share the link, not the file. Not affiliated with Amazon.</p>'
