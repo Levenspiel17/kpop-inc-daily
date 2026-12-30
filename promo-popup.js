@@ -9,7 +9,11 @@
    · After window 2           → banner + modal hidden automatically
    · ?previewPromo=1          → opens the FREE NOW modal immediately, ignoring date + dismissal
    · Reader pack              → Free Companion Pack (PDF) for every reader, no purchase/review/rating
-                                required; Early Access (ARC) is an optional, voluntary sign-up.
+                                required; sent on request in all 3 editions — English, Korean (Olive Young
+                                brochure style) and Japanese (artisan Oshinagaki menu style).
+                                Early Access (ARC) is an optional, voluntary sign-up.
+   · Edition status line      → Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 ·
+                                Korean edition in preparation (translated in kpop-i18n.js).
    ========================================================================== */
 (function () {
   'use strict';
@@ -160,6 +164,12 @@
     + ".kp-cond b{font-weight:700;}"
     + ".kp-how{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#a29d93;}"
     + ".kp-how a{color:#f6f2ea;text-decoration:underline;text-decoration-color:rgba(255,59,127,.8);text-underline-offset:2px;}"
+    + ".kp-ed3{margin:10px 0 0;padding:9px 12px 10px;background:#15151d;border:1px solid rgba(230,189,106,.32);border-left:3px solid #e6bd6a;border-radius:2px;"
+    + "font-family:var(--s-serif,'Inter','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);"
+    + "font-size:12.5px;line-height:1.5;color:#f6f2ea;}"
+    + ".kp-ed3 b{color:#ffd36e;font-weight:800;}"
+    + ".kp-edline{margin:8px 0 0;font-family:var(--s-sans,'Pretendard Variable','Pretendard','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);"
+    + "font-size:11.5px;font-weight:600;line-height:1.45;color:#e6bd6a;}"
     + ".kp-steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:kpstep;font-size:12.5px;color:#a29d93;line-height:1.45;}"
     + ".kp-steps li{position:relative;padding-left:20px;margin-top:2px;}"
     + ".kp-steps li::before{counter-increment:kpstep;content:counter(kpstep);position:absolute;left:0;top:1px;"
@@ -197,6 +207,8 @@
     + ".kp-x{top:7px;right:7px;width:32px;height:32px;font-size:19px;}"
     + ".kp-cta{font-size:14.5px;padding:12px 12px;}"
     + ".kp-ghost{font-size:10px;}"
+    + ".kp-ed3{font-size:12px;padding:8px 10px 9px;}"
+    + ".kp-edline{font-size:11px;}"
     + "}";
 
   /* ------------------------------------------------------------------- dom */
@@ -252,6 +264,7 @@
       + '    <h2 class="kp-title" id="kpTitle"></h2>'
       + '    <p class="kp-book"><b>Soft Power Case Study : K-POP INC.</b> <span>(2027 Updated Edition)</span></p>'
       + '    <p class="kp-meta">148 pages &middot; 7 parts &middot; 23 chapters &middot; 5 data tables</p>'
+      + '    <p class="kp-edline">Kindle FREE Dec 31 PST &middot; Japanese edition planned Jan 3, 2027 &middot; Korean edition in preparation</p>'
       + '    <div class="kp-wins">'
       + '      <div class="kp-win" id="kpWin1"><span class="kp-win-k">Window 1</span><span class="kp-win-t">Dec 31, 5:00 PM KST &ndash; Jan 1, 4:59 PM KST <em>(Dec 31 PST)</em></span><span class="kp-win-tag" id="kpWin1Tag"></span></div>'
       + '      <div class="kp-win" id="kpWin2"><span class="kp-win-k">Window 2</span><span class="kp-win-t">Jan 3, 5:00 PM KST &ndash; Jan 4, 4:59 PM KST <em>(Jan 3 PST)</em></span><span class="kp-win-tag" id="kpWin2Tag"></span></div>'
@@ -262,7 +275,7 @@
       + '    <p class="kp-bk">Free Companion Pack &middot; Optional ARC</p>'
       + '    <h3 class="kp-h3">Free Companion Pack &mdash; for every reader</h3>'
       + '    <p class="kp-cond"><b>2027 K-POP Business Data Bonus Pack (PDF)</b> &mdash; free to every reader. No purchase, review or rating is required.</p>'
-      + '    <p class="kp-how">Email <a href="' + MAILTO + '">' + EMAIL + '</a> to request it and the PDF will be sent back to you.</p>'
+      + '    <p class="kp-ed3"><span class="kp-ed3-a">Request free pack via email — </span><b class="kp-ed3-b">sent in all 3 editions</b><span class="kp-ed3-c">: English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).</span></p>'
       + '    <a class="kp-mail" href="' + MAILTO + '">Request the Free Pack &#8599;</a>'
       + '    <ul class="kp-rewards">'
       + '      <li><span class="kp-rl">A.</span><div><b>2027 K-POP Business Data Bonus Pack (PDF, 6 pages)</b><span class="kp-rd">Extra tables, charts &amp; updated figures &middot; free to every reader</span></div></li>'

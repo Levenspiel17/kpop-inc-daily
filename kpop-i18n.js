@@ -187,6 +187,10 @@
       "Email": "이메일",
       "to request it and the PDF will be sent back to you.": "로 요청하시면 PDF를 회신해 드립니다.",
       "Request the Free Pack ↗": "무료 팩 요청하기 ↗",
+      "Request free pack via email —": "이메일로 요청하시면",
+      "sent in all 3 editions": "영문 · 한국어(올리브영 브로셔 스타일) · 일본어(장인 메뉴판 스타일) 3개 버전 모두",
+      ": English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).": " 무료로 보내드립니다!",
+      "Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 · Korean edition in preparation": "영문판 12/31 무료 · 일본어판 1/3 출간 예정 · 한국어판 준비 중",
       "2027 K-POP Business Data Bonus Pack (PDF, 6 pages)": "2027 K-POP 비즈니스 데이터 부록 팩(PDF, 6쪽)",
       "Extra tables, charts & updated figures · free to every reader": "추가 표·차트·최신 수치 · 모든 독자 무료",
       "Optional Early Access (ARC)": "선택 사항: 얼리 액세스(ARC)",
@@ -383,6 +387,10 @@
       "Email": "メール",
       "to request it and the PDF will be sent back to you.": "までご連絡いただければPDFをお送りします。",
       "Request the Free Pack ↗": "無料パックを請求 ↗",
+      "Request free pack via email —": "メールでご請求いただくと、",
+      "sent in all 3 editions": "英語版・韓国語版（オリーブヤング風）・日本語版（老舗お品書き風）の3バージョンすべて",
+      ": English, Korean (Olive Young brochure style), and Japanese (artisan Oshinagaki menu style).": "を無料でお送りします。",
+      "Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 · Korean edition in preparation": "英語版 12/31 無料 · 日本語版 1/3 刊行予定 · 韓国語版 準備中",
       "2027 K-POP Business Data Bonus Pack (PDF, 6 pages)": "2027 K-POPビジネスデータ ボーナスパック（PDF・6ページ）",
       "Extra tables, charts & updated figures · free to every reader": "追加の表・チャート・更新データ・すべての読者に無料",
       "Optional Early Access (ARC)": "任意：早期アクセス（ARC）",
@@ -475,8 +483,8 @@
   };
 
   var NOTE = {
-    ko: '※ 기사 본문은 영문 원문으로 제공되며, 메뉴·버튼·최신 호 요약·캘린더·안내 문구만 한국어로 번역했습니다.',
-    ja: '※ 記事本文は英語原文のまま掲載しています。ナビ・ボタン・最新号の要点・カレンダー・案内文のみ日本語に翻訳しています。'
+    ko: '※ 국문·일문 완역 버전은 준비 중입니다 (현재 메뉴·팝업·핵심 요약만 번역 제공, 기사 본문은 영문 원문).',
+    ja: '※ 韓国語・日本語の完全翻訳版は準備中です（現在はメニュー・ポップアップ・要点のみ翻訳、記事本文は英語原文）。'
   };
 
   var CSS = ''
@@ -492,8 +500,12 @@
     + '.kp-lang button.on{background:var(--s-accent,#ff3b7f);color:#14040a;font-weight:700;}'
     + '.kp-lang button.on::before,.kp-lang button.on + button::before{display:none;}'
     + '.kp-lang button:focus-visible{outline:2px solid #ffd36e;outline-offset:1px;}'
-    + '.kp-lang-note{margin:-.35rem 0 1.1rem;font-family:var(--font-body,var(--s-sans),sans-serif);font-size:12px;line-height:1.5;color:var(--ink-muted,#8b8b8b);}'
-    + '.kp-lang-note[hidden]{display:none;}'
+    + '.kp-lang-note{display:block;margin:0;padding:6px 14px;background:#1b130d;border-top:1px solid rgba(230,189,106,.42);border-bottom:1px solid rgba(230,189,106,.42);'
+    + 'color:#f3d9a4;font-family:var(--s-sans,"Pretendard Variable","Pretendard","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);'
+    + 'font-size:12px;font-weight:600;line-height:1.45;letter-spacing:-.005em;text-align:center;}'
+    + '.kp-lang-note[hidden]{display:none !important;}'
+    + 'html.kp-lang-note-on{--head-h:calc(var(--nav-h,58px) + var(--ribbon-h,38px) + var(--promo-h,0px) + var(--kplang-h,0px));}'
+    + '@media (max-width:719px){.kp-lang-note{font-size:11px;padding:5px 10px;line-height:1.42;}}'
     + '@media (prefers-color-scheme: light){'
     + 'body[data-view="issues"] .kp-lang{background:rgba(18,18,21,.04);border-color:rgba(18,18,21,.14);}'
     + 'body[data-view="issues"] .kp-lang button{color:rgba(18,18,21,.62);}'
@@ -508,7 +520,7 @@
     + '@media (max-width: 719px){.kp-lang{margin-left:0;}.kp-lang button{font-size:10px;padding:4px 5px;}}'
     + '@media (max-width: 400px){.kp-lang button{font-size:9.5px;padding:4px 4px;}}'
     /* Korean reads better when words wrap at spaces, not mid-syllable (ko mode only) */
-    + 'html[lang="ko"] .v2view,html[lang="ko"] .v2head,html[lang="ko"] .drawer,html[lang="ko"] .evm{word-break:keep-all;overflow-wrap:break-word;}'
+    + 'html[lang="ko"] .v2view,html[lang="ko"] .v2head,html[lang="ko"] .drawer,html[lang="ko"] .evm,html[lang="ko"] .kp-card{word-break:keep-all;overflow-wrap:break-word;}'
     + 'html[lang="ja"] .s-head,html[lang="ja"] .c-title,html[lang="ja"] .iss-title,html[lang="ja"] .nl-box-title,html[lang="ja"] .kp-title{word-break:auto-phrase;}'
     /* Japanese fallback stack (only when lang = ja) */
     + 'html[lang="ja"]{'
@@ -651,16 +663,29 @@
     } catch (e) {}
   }
 
+  function syncNoticeHeight() {
+    var p = document.getElementById('kpLangNote');
+    var root = document.documentElement;
+    if (!root) return;
+    if (!p || p.hidden) { root.style.setProperty('--kplang-h', '0px'); return; }
+    var h = Math.ceil(p.getBoundingClientRect().height);
+    root.style.setProperty('--kplang-h', h + 'px');
+  }
+
   function updateNotice() {
     var p = document.getElementById('kpLangNote');
     if (!p) return;
+    var root = document.documentElement;
     if (cur === 'ko' || cur === 'ja') {
       p.textContent = NOTE[cur];
       p.hidden = false;
+      root.classList.add('kp-lang-note-on');
     } else {
       p.textContent = '';
       p.hidden = true;
+      root.classList.remove('kp-lang-note-on');
     }
+    syncNoticeHeight();
   }
 
   function setLang(lang, opts) {
@@ -704,8 +729,8 @@
     box.setAttribute('data-kp-i18n-skip', '');
     box.innerHTML =
       '<button type="button" data-kp-lang="en" lang="en" aria-pressed="false" title="English">EN</button>' +
-      '<button type="button" data-kp-lang="ko" lang="ko" aria-pressed="false" title="한국어">한국어</button>' +
-      '<button type="button" data-kp-lang="ja" lang="ja" aria-pressed="false" title="日本語">日本語</button>';
+      '<button type="button" data-kp-lang="ko" lang="ko" aria-pressed="false" title="한국어 — 완역 준비 중 (메뉴·팝업·핵심 요약만 번역)">한국어</button>' +
+      '<button type="button" data-kp-lang="ja" lang="ja" aria-pressed="false" title="日本語 — 完全翻訳は準備中（メニュー・ポップアップ・要点のみ翻訳）">日本語</button>';
     box.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('[data-kp-lang]') : null;
       if (!b) return;
@@ -716,22 +741,23 @@
 
   function injectNotice() {
     if (document.getElementById('kpLangNote')) return;
-    var head = document.querySelector('#view-issues .iss-head');
+    var head = document.querySelector('.v2head') || document.body;
     if (!head) return;
     var p = document.createElement('p');
     p.id = 'kpLangNote';
     p.className = 'kp-lang-note';
+    p.setAttribute('role', 'note');
     p.setAttribute('data-kp-i18n-skip', '');
     p.hidden = true;
-    var built = head.querySelector('.iss-built');
-    if (built && built.parentNode) built.parentNode.insertBefore(p, built.nextSibling);
-    else head.insertBefore(p, head.firstChild);
+    head.appendChild(p);
   }
 
   function init() {
     injectCSS();
     injectToggle();
     injectNotice();
+    window.addEventListener('resize', function () { syncNoticeHeight(); });
+    window.addEventListener('load', function () { syncNoticeHeight(); });
     var q = readQueryLang();
     var stored = readStored();
     var initial = q || stored || 'en';
