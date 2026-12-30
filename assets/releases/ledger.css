@@ -684,6 +684,10 @@ body.page-ledger {
   text-transform: uppercase;
   color: var(--gold);
 }
+.sync-table .diff {
+  color: var(--muted);
+  font-size: 12.5px;
+}
 .sync-table .empty { color: var(--faint); }
 
 /* ---------------- 03 · tour stats + facts -------------------------------- */
@@ -1272,6 +1276,7 @@ body.page-ledger {
   .sync-table tbody td { font-size: 6.5pt; padding: 1.5px 4px; }
   .sync-table .pending { color: #444; border: 1px dashed #888; padding: 0 3px; font-size: 5.5pt; }
   .sync-table .ok { color: #7a5b00; font-size: 5.8pt; }
+  .sync-table .diff { color: #444; font-size: 6.5pt; }
   .sync-table tbody tr { break-inside: avoid; }
 
   .tour-stats { border: 1px solid #999; background: #ccc; break-inside: avoid; }
