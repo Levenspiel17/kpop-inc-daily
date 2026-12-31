@@ -7,7 +7,12 @@
    · Before / between windows → slim D-day banner at the very top (+ Details → preview modal)
    · During a window          → modal auto-opens once per day per browser (FREE NOW)
    · After window 2           → banner + modal hidden automatically
-   · ?previewPromo=1          → opens the FREE NOW modal immediately, ignoring date + dismissal
+   · /preview/                → QR destination: banner stays, auto-open modal is OFF (the reader came for the issue)
+   · ?previewPromo=1          → opens the FREE NOW modal immediately, ignoring date + dismissal + /preview/
+   · Close keys               → any close (X, backdrop, Close, Don't show again, Esc) is remembered for the
+                                day AND the phase: a pre-17:00 close ('pre') never hides the 17:00 live modal ('w1')
+   · CTA is time-aware       → 'Get Free on Amazon' only while a free window is live; otherwise 'View on Amazon'
+   · Times are shown as KST/JST (the two zones are the same clock).
    · Reader packs             → Two free Companion Packs (6 PDF files) for every reader, no purchase/
                                 review/rating required; on email request all 6 are sent — 3 editions of each:
                                 English, Korean (fashion magazine edition) and Japanese (artisan Oshinagaki).
@@ -50,10 +55,12 @@
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-  /* "today" = the visitor's local calendar day of the (mockable) Date.now() */
+  /* "today" = the visitor's local calendar day of the (mockable) Date.now().
+     The key carries the phase too, so a pre-17:00 close (phase 'pre') never blocks the
+     live modal that auto-opens at 17:00 (phase 'w1' / 'w2') on the same day. */
   function dayKey(now) {
     var d = new Date(now);
-    return DISMISS_PREFIX + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    return DISMISS_PREFIX + phaseAt(now) + '_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
   }
   function readLS(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function writeLS(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -193,7 +200,6 @@
     + "font-size:13px;font-weight:700;color:#f6f2ea;line-height:1.35;}"
     + ".kp-rd{display:block;font-size:12px;color:#a29d93;line-height:1.4;margin-top:1px;}"
     + ".kp-rd a{color:#f6f2ea;text-decoration:underline;text-decoration-color:rgba(255,59,127,.8);text-underline-offset:2px;}"
-    + ".kp-rev{margin:10px 0 0;font-size:12px;line-height:1.45;color:#a29d93;}"
     + ".kp-fine{margin:12px 0 0;font-size:11px;line-height:1.45;color:#6f6b64;}"
     + ".kp-foot{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(246,242,234,.14);display:flex;align-items:center;justify-content:space-between;gap:10px;}"
     + ".kp-ghost{appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:4px 0;cursor:pointer;color:#a29d93;"
@@ -224,6 +230,7 @@
   var state = {
     phase: null,
     preview: false,
+    previewPath: false,
     modalOpen: false,
     modalMode: null,   /* 'live' | 'upcoming' */
     lastFocus: null,
@@ -273,12 +280,12 @@
       + '    <h2 class="kp-title" id="kpTitle"></h2>'
       + '    <p class="kp-book"><b>Soft Power Case Study : K-POP INC.</b> <span>(2027 Updated Edition)</span></p>'
       + '    <p class="kp-meta">148 pages &middot; 7 parts &middot; 23 chapters &middot; 5 data tables</p>'
-      + '    <p class="kp-edline">Kindle FREE Dec 31 PST &middot; Japanese edition planned Jan 3, 2027 &middot; Korean edition in preparation</p>'
+      + '    <p class="kp-edline">Book editions: English (Kindle free Dec 31 &amp; Jan 3, Pacific Time) &middot; Japanese and Korean book editions in preparation &middot; Bonus PDFs: EN, KO &amp; JA available now</p>'
       + '    <div class="kp-wins">'
-      + '      <div class="kp-win" id="kpWin1"><span class="kp-win-k">Window 1</span><span class="kp-win-t">Dec 31, 5:00 PM KST &ndash; Jan 1, 4:59 PM KST <em>(Dec 31 PST)</em></span><span class="kp-win-tag" id="kpWin1Tag"></span></div>'
-      + '      <div class="kp-win" id="kpWin2"><span class="kp-win-k">Window 2</span><span class="kp-win-t">Jan 3, 5:00 PM KST &ndash; Jan 4, 4:59 PM KST <em>(Jan 3 PST)</em></span><span class="kp-win-tag" id="kpWin2Tag"></span></div>'
+      + '      <div class="kp-win" id="kpWin1"><span class="kp-win-k">Window 1</span><span class="kp-win-t">Dec 31, 5:00 PM KST/JST &ndash; Jan 1, 4:59 PM KST/JST <em>(Dec 31 PST)</em></span><span class="kp-win-tag" id="kpWin1Tag"></span></div>'
+      + '      <div class="kp-win" id="kpWin2"><span class="kp-win-k">Window 2</span><span class="kp-win-t">Jan 3, 5:00 PM KST/JST &ndash; Jan 4, 4:59 PM KST/JST <em>(Jan 3 PST)</em></span><span class="kp-win-tag" id="kpWin2Tag"></span></div>'
       + '    </div>'
-      + '    <a class="kp-cta" href="' + AMAZON + '" target="_blank" rel="noopener">Get Free on Amazon &#8599;</a>'
+      + '    <a class="kp-cta" href="' + AMAZON + '" target="_blank" rel="noopener">View on Amazon &#8599;</a>'
       + '    <p class="kp-cta-note">KINDLE EBOOK &middot; AMAZON.COM/DP/B0FR4BPQ6M</p>'
       + '    <hr class="kp-rule" />'
       + '    <p class="kp-bk">Free Bonus Packs &middot; Optional ARC</p>'
@@ -291,10 +298,9 @@
       + '      <li><span class="kp-rl">B.</span><div><b>Bonus Pack #2 &mdash; 2027 K-POP Seoul Fan Tour &amp; Calendar Pack (PDF, 10&ndash;11 pages)</b><span class="kp-rd">EN &middot; KO &middot; JA &middot; 83 dated 2027 entries &mdash; venues, transit, food &amp; 4 booking platforms &middot; free to every reader</span></div></li>'
       + '      <li><span class="kp-rl">C.</span><div><b>Optional Early Access (ARC)</b><span class="kp-rd">Want to read the next book early? Sign up at <a href="' + SITE + '" target="_blank" rel="noopener">levenspiel-esp.vercel.app</a> or email <a href="' + MAILTO_ARC + '">' + EMAIL + '</a>. Open to any reader. Reviews are always welcome, never required.</span></div></li>'
       + '    </ul>'
-      + '    <p class="kp-rev">Enjoying the book or the packs? A review on Amazon is always welcome &mdash; never required, and it never changes what you receive.</p>'
       + '    <p class="kp-fine">Free reader bonus. Please share the link, not the file. Not affiliated with Amazon.</p>'
       + '    <div class="kp-foot">'
-      + '      <button class="kp-ghost" type="button" id="kpDismiss">Don\'t show again today</button>'
+      + '      <button class="kp-ghost" type="button" id="kpDismiss">Don\'t show again</button>'
       + '      <button class="kp-ghost kp-ghost-2" type="button" id="kpClose">Close</button>'
       + '    </div>'
       + '  </div>'
@@ -304,11 +310,7 @@
       closeEls[i].addEventListener('click', function () { closeModal(); });
     }
     m.querySelector('#kpClose').addEventListener('click', function () { closeModal(); });
-    m.querySelector('#kpDismiss').addEventListener('click', function () {
-      /* preview mode never touches the visitor's saved state for regular visits */
-      if (!state.preview) writeLS(dayKey(Date.now()), '1');
-      closeModal();
-    });
+    m.querySelector('#kpDismiss').addEventListener('click', function () { closeModal(); });
     return m;
   }
 
@@ -329,22 +331,22 @@
     var chip, wide, mob, cd;
     if (ph === 'pre') {
       chip = 'FREE ON KINDLE';
-      wide = 'Dec 31, 17:00 KST (00:00 PST) \u2013 Jan 1, 16:59 KST \u00B7 24H';
-      mob = 'Dec 31, 17:00 \u2013 Jan 1, 16:59 KST';
+      wide = 'Dec 31, 17:00 KST/JST (00:00 PST) \u2013 Jan 1, 16:59 KST/JST \u00B7 24H';
+      mob = 'Dec 31, 17:00 \u2013 Jan 1, 16:59 KST/JST';
       cd = 'Starts in ' + fmtCountdown(W1S - now);
     } else if (ph === 'between') {
       chip = 'FREE AGAIN \u00B7 JAN 3';
-      wide = 'Jan 3, 17:00 KST (00:00 PST) \u2013 Jan 4, 16:59 KST \u00B7 24H';
-      mob = 'Jan 3, 17:00 \u2013 Jan 4, 16:59 KST';
+      wide = 'Jan 3, 17:00 KST/JST (00:00 PST) \u2013 Jan 4, 16:59 KST/JST \u00B7 24H';
+      mob = 'Jan 3, 17:00 \u2013 Jan 4, 16:59 KST/JST';
       cd = 'Starts in ' + fmtCountdown(W2S - now);
     } else if (ph === 'w1') {
       chip = 'FREE NOW';
-      wide = '$0.00 on Kindle \u00B7 24 hours only \u2014 ends Jan 1, 16:59 KST (Dec 31 PST)';
+      wide = '$0.00 on Kindle \u00B7 24 hours only \u2014 ends Jan 1, 16:59 KST/JST (Dec 31 PST)';
       mob = '$0.00 on Kindle \u00B7 24H only';
       cd = 'Ends in ' + fmtCountdown(W1E - now);
     } else { /* w2 */
       chip = 'FREE NOW';
-      wide = '$0.00 on Kindle \u00B7 24 hours only \u2014 ends Jan 4, 16:59 KST (Jan 3 PST)';
+      wide = '$0.00 on Kindle \u00B7 24 hours only \u2014 ends Jan 4, 16:59 KST/JST (Jan 3 PST)';
       mob = '$0.00 on Kindle \u00B7 24H only';
       cd = 'Ends in ' + fmtCountdown(W2E - now);
     }
@@ -365,6 +367,14 @@
     el('kpTitle').textContent = live
       ? 'FREE FOR 24 HOURS \u2014 $0.00 on Kindle'
       : 'UPCOMING 24H FREE EVENT';
+
+    /* the CTA only says "Free" while a free window is actually live */
+    var ctaEl = modal.querySelector('.kp-cta');
+    var noteEl = modal.querySelector('.kp-cta-note');
+    ctaEl.innerHTML = live ? 'Get Free on Amazon &#8599;' : 'View on Amazon &#8599;';
+    noteEl.textContent = live
+      ? 'CHECK THAT THE PRICE READS $0.00 BEFORE YOU BUY'
+      : '$4.99 UNTIL THE FREE WINDOW OPENS';
 
     var w1 = el('kpWin1'), w2 = el('kpWin2');
     var t1 = el('kpWin1Tag'), t2 = el('kpWin2Tag');
@@ -432,6 +442,9 @@
     if (!state.modalOpen) return;
     state.modalOpen = false;
     modal.hidden = true;
+    /* any close path (X, backdrop, Close, Don't show again, Esc) is remembered for
+       this phase + day; ?previewPromo=1 never touches the visitor's saved state */
+    if (!state.preview) writeLS(dayKey(Date.now()), '1');
     document.documentElement.style.overflow = state.prevHtmlOverflow || '';
     if (state.lastFocus && state.lastFocus.focus && document.contains(state.lastFocus)) {
       try { state.lastFocus.focus({ preventScroll: true }); } catch (e) {}
@@ -482,8 +495,8 @@
           renderModalContent(now);
         }
       }
-      /* window just opened: auto-open once unless dismissed today (or preview mode) */
-      if (isLivePhase(ph) && was && !isLivePhase(was) && !state.preview && !dismissedToday(now)) {
+      /* window just opened: auto-open once unless dismissed today (or preview mode / the /preview/ QR page) */
+      if (isLivePhase(ph) && was && !isLivePhase(was) && !state.preview && !state.previewPath && !dismissedToday(now)) {
         openModal('live', { manual: false });
       }
       maybeStopTimer();
@@ -514,6 +527,13 @@
     return /(?:^|[?&])previewPromo=1(?:[&#]|$)/.test(window.location.search || '');
   }
 
+  /* /preview/ is the QR destination from the printed book: the reader came for today's issue,
+     so the banner stays but the modal never auto-opens there (?previewPromo=1 still forces it). */
+  function isPreviewPath() {
+    var p = String(window.location.pathname || '');
+    return /\/preview\/?(?:index\.html)?$/i.test(p);
+  }
+
   function init() {
     injectCSS();
 
@@ -526,6 +546,7 @@
     card = el('kpCard');
 
     state.preview = isPreviewRequested();
+    state.previewPath = isPreviewPath();
 
     var now = Date.now();
     state.phase = phaseAt(now);
@@ -535,9 +556,9 @@
     document.addEventListener('keydown', onKey, true);
 
     if (state.preview) {
-      /* ?previewPromo=1 — show the FREE NOW popup immediately, ignoring date + dismissal */
+      /* ?previewPromo=1 — show the FREE NOW popup immediately, ignoring date + dismissal + /preview/ */
       openModal('live', { manual: true });
-    } else if (isLivePhase(state.phase)) {
+    } else if (isLivePhase(state.phase) && !state.previewPath) {
       if (!dismissedToday(now)) openModal('live', { manual: false });
     }
 

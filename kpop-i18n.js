@@ -411,8 +411,8 @@
   };
 
   var NOTE = {
-    ko: '※ 국문·일문 완역 버전은 준비 중입니다 (현재 메뉴·핵심 요약만 번역 제공, 기사 본문과 이벤트 팝업은 영문 원문).',
-    ja: '※ 韓国語・日本語の完全翻訳版は準備中です（現在はメニュー・要点のみ翻訳、記事本文とキャンペーンポップアップは英語原文）。'
+    ko: '※ 메뉴와 핵심 요약만 한국어로 제공합니다. 기사 본문은 영어입니다.',
+    ja: '※ メニューと要点のみ日本語です。記事本文は英語です。'
   };
 
   var CSS = ''
@@ -662,8 +662,8 @@
     box.setAttribute('data-kp-i18n-skip', '');
     box.innerHTML =
       '<button type="button" data-kp-lang="en" lang="en" aria-pressed="false" title="English">EN</button>' +
-      '<button type="button" data-kp-lang="ko" lang="ko" aria-pressed="false" title="한국어 — 완역 준비 중 (메뉴·핵심 요약만 번역 · 이벤트 팝업은 영문)">한국어</button>' +
-      '<button type="button" data-kp-lang="ja" lang="ja" aria-pressed="false" title="日本語 — 完全翻訳は準備中（メニュー・要点のみ翻訳・キャンペーンポップアップは英語）">日本語</button>';
+      '<button type="button" data-kp-lang="ko" lang="ko" aria-pressed="false" title="한국어 — 메뉴·핵심 요약만 번역 (기사 본문은 영문)">한국어</button>' +
+      '<button type="button" data-kp-lang="ja" lang="ja" aria-pressed="false" title="日本語 — メニュー・要点のみ翻訳（記事本文は英語）">日本語</button>';
     box.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('[data-kp-lang]') : null;
       if (!b) return;
