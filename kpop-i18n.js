@@ -4,7 +4,10 @@
    kpop-magazine-build/build_repo_page.py, which also appends
    <script src="kpop-i18n.js" defer></script> before </body>.
 
-   · Toggle EN | 한국어 | 日本語 in the header (right side of the nav row)
+   · Toggle EN | 한국어 | 日本語 in its own thin utility row at the very top of the
+     header (.kp-langbar, first child of .v2head: right under the FREE NOW banner
+     and above the Live Edition ribbon) — it is NOT inside the .v2nav menu row, so
+     the 6-tab pill keeps the full width beside the brand and nothing overlaps
    · ?lang=en | ko | ja  → switches immediately and is remembered in localStorage 'kpiLang'
    · default = EN (the page is unchanged when lang = en)
    · translates text nodes with an exact dictionary + regex rules, and keeps
@@ -416,11 +419,20 @@
   };
 
   var CSS = ''
-    + '.kp-lang{flex:0 0 auto;display:inline-flex;align-items:center;white-space:nowrap;margin-left:2px;padding:2px;'
+    /* Language utility row — its own thin strip at the top of the fixed header
+       (first child of .v2head: directly under the FREE NOW banner, above the Live
+       Edition ribbon), right-aligned. It no longer sits inside the .v2nav row, so
+       the 6-tab pill keeps the full width beside the brand and nothing overlaps. */
+    + '.kp-langbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;box-sizing:border-box;'
+    + 'height:32px;padding:0 14px;background:rgba(8,8,11,.94);border-bottom:1px solid rgba(246,242,234,.08);'
+    + 'font-family:var(--s-sans,"Pretendard Variable","Pretendard","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);}'
+    + '.kp-langbar-k{margin-right:auto;font-family:var(--s-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace);'
+    + 'font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,234,.42);white-space:nowrap;line-height:1;}'
+    + '.kp-lang{flex:0 0 auto;display:inline-flex;align-items:center;white-space:nowrap;margin-left:0;padding:2px;'
     + 'border:1px solid rgba(246,242,234,.16);border-radius:999px;background:rgba(246,242,234,.05);'
     + 'font-family:var(--s-sans,"Pretendard Variable","Pretendard","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);line-height:1;}'
     + '.kp-lang button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:rgba(246,242,234,.6);font:inherit;'
-    + 'font-size:11px;font-weight:600;letter-spacing:0;padding:5px 7px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.15;'
+    + 'font-size:11.5px;font-weight:600;letter-spacing:0;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.15;'
     + 'transition:color .16s ease,background .16s ease;}'
     + '.kp-lang button:hover{color:#fff;}'
     + '.kp-lang button + button{position:relative;}'
@@ -432,21 +444,28 @@
     + 'color:#f3d9a4;font-family:var(--s-sans,"Pretendard Variable","Pretendard","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);'
     + 'font-size:12px;font-weight:600;line-height:1.45;letter-spacing:-.005em;text-align:center;}'
     + '.kp-lang-note[hidden]{display:none !important;}'
-    + 'html.kp-lang-note-on{--head-h:calc(var(--nav-h,58px) + var(--ribbon-h,38px) + var(--promo-h,0px) + var(--kplang-h,0px));}'
-    + '@media (max-width:719px){.kp-lang-note{font-size:11px;padding:5px 10px;line-height:1.42;}}'
+    /* the fixed header grows by the language row in every state (--kplangbar-h),
+       and by the KO/JA notice band (--kplang-h) only while that band is shown */
+    + 'html.kp-has-langbar{--kplangbar-h:32px;--head-h:calc(var(--nav-h,58px) + var(--ribbon-h,38px) + var(--promo-h,0px) + var(--kplangbar-h,0px));}'
+    + 'html.kp-has-langbar.kp-lang-note-on{--head-h:calc(var(--nav-h,58px) + var(--ribbon-h,38px) + var(--promo-h,0px) + var(--kplangbar-h,0px) + var(--kplang-h,0px));}'
+    + '@media (max-width:719px){html.kp-has-langbar{--kplangbar-h:34px;}'
+    + '.kp-langbar{height:34px;padding:0 10px;gap:8px;}'
+    + '.kp-langbar-k{font-size:9px;letter-spacing:.12em;}'
+    + '.kp-lang button{font-size:12px;padding:6px 11px;}'
+    + '.kp-lang-note{font-size:11px;padding:5px 10px;line-height:1.42;}}'
+    + '@media (max-width:359px){.kp-langbar-k{display:none;}}'
     + '@media (prefers-color-scheme: light){'
+    + 'body[data-view="issues"] .kp-langbar{background:rgba(250,247,242,.97);border-bottom-color:rgba(18,18,21,.08);}'
+    + 'body[data-view="issues"] .kp-langbar-k{color:rgba(18,18,21,.5);}'
     + 'body[data-view="issues"] .kp-lang{background:rgba(18,18,21,.04);border-color:rgba(18,18,21,.14);}'
     + 'body[data-view="issues"] .kp-lang button{color:rgba(18,18,21,.62);}'
     + 'body[data-view="issues"] .kp-lang button:hover{color:#121215;}'
     + 'body[data-view="issues"] .kp-lang button.on{background:#d91e5b;color:#fff;}'
     + 'body[data-view="issues"] .kp-lang button + button::before{background:rgba(18,18,21,.2);}'
     + '}'
-    + '@media (max-width: 1179px){.kp-lang button{font-size:10.5px;padding:4px 6px;}}'
-    /* between 720 and 1180 the extra toggle leaves less room: let the tab pill scroll sideways like on phones */
+    /* 6 tabs are wider than the row between 720 and 1180: let the tab pill scroll sideways like on phones */
     + '@media (min-width: 720px) and (max-width: 1179px){.v2nav-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}}'
     + '@media (min-width: 720px) and (max-width: 1179px){.v2nav-tabs::-webkit-scrollbar{display:none;}}'
-    + '@media (max-width: 719px){.kp-lang{margin-left:0;}.kp-lang button{font-size:10px;padding:4px 5px;}}'
-    + '@media (max-width: 400px){.kp-lang button{font-size:9.5px;padding:4px 4px;}}'
     /* Korean reads better when words wrap at spaces, not mid-syllable (ko mode only) */
     + 'html[lang="ko"] .v2view,html[lang="ko"] .v2head,html[lang="ko"] .drawer,html[lang="ko"] .evm,html[lang="ko"] .kp-card{word-break:keep-all;overflow-wrap:break-word;}'
     + 'html[lang="ja"] .s-head,html[lang="ja"] .c-title,html[lang="ja"] .iss-title,html[lang="ja"] .nl-box-title,html[lang="ja"] .kp-title{word-break:auto-phrase;}'
@@ -652,8 +671,20 @@
 
   function injectToggle() {
     if (document.getElementById('kpLang')) return;
+    var head = document.querySelector('.v2head');
     var nav = document.querySelector('.v2nav');
-    if (!nav) return;
+    if (!head || !nav) return;
+    /* Own utility row at the top of the fixed header (above the ribbon, right under
+       the FREE NOW banner) so the switch never sits in the .v2nav menu row. */
+    var bar = document.createElement('div');
+    bar.id = 'kpLangBar';
+    bar.className = 'kp-langbar';
+    bar.setAttribute('data-kp-i18n-skip', '');
+    var k = document.createElement('span');
+    k.className = 'kp-langbar-k';
+    k.setAttribute('aria-hidden', 'true');
+    k.textContent = 'Language';
+    bar.appendChild(k);
     var box = document.createElement('div');
     box.id = 'kpLang';
     box.className = 'kp-lang';
@@ -669,7 +700,9 @@
       if (!b) return;
       setLang(b.getAttribute('data-kp-lang'), { user: true });
     });
-    nav.appendChild(box);
+    bar.appendChild(box);
+    head.insertBefore(bar, head.firstChild);
+    document.documentElement.classList.add('kp-has-langbar');
   }
 
   function injectNotice() {
