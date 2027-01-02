@@ -1,0 +1,3 @@
+# Vercel Deployment Storage 최적화 (2027-01-02): 사이트가 참조하지 않는 홍보 카드 PNG(약 56.8 MB)를 Vercel 배포에서 제외
+# (og:image/twitter:image는 GitHub Pages 주소 https://levenspiel17.github.io/kpop-inc-daily/promo/issue-25-cover-card.png 를 사용, repo·GitHub Pages는 유지)
+promo/
