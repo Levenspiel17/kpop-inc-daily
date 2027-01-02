@@ -2,8 +2,8 @@
    K-POP INC. DAILY — Kindle free-promotion banner + modal (promo-popup.js)
    Self-contained: injects its own CSS and DOM. No dependencies.
 
-   · Window 1 (FREE): 2026-12-31 17:00:00 KST – 2027-01-01 16:59:59 KST  (Dec 31, 00:00–23:59 PST)
-   · Window 2 (FREE): 2027-01-03 17:00:00 KST – 2027-01-04 16:59:59 KST  (Jan 3, 00:00–23:59 PST)
+   · Window 1 (FREE): 2026-12-31 17:00:00 KST – 2027-01-01 16:59:59 KST  (Dec 31, 00:00–23:59 PST · 24H)
+   · Window 2 (FREE): 2027-01-02 17:00:00 KST – 2027-01-04 16:59:59 KST  (Jan 2–3, 00:00–23:59 PST · 48H)
    · Before / between windows → slim D-day banner at the very top (+ Details → preview modal)
    · During a window          → modal auto-opens once per day per browser (FREE NOW)
    · After window 2           → banner + modal hidden automatically
@@ -20,7 +20,7 @@
                                   Bonus Pack #2 — 2027 K-POP Seoul Fan Tour & Calendar Pack (PDF, 10–11 pages)
                                 A review is a voluntary welcome, never a condition. Early Access (ARC) stays
                                 an optional, voluntary sign-up.
-   · Edition status line      → Kindle FREE Dec 31 PST · Japanese edition planned Jan 3, 2027 ·
+   · Edition status line      → Kindle FREE Dec 31 & Jan 2–3 PST · Japanese edition planned Jan 3, 2027 ·
                                 Korean edition in preparation.
    · Language                 → the banner and the modal ALWAYS stay in English, also on the
                                 ?lang=ko / ?lang=ja page: both carry data-kp-i18n-skip so
@@ -33,7 +33,7 @@
 
   var W1S = Date.parse('2026-12-31T17:00:00+09:00');
   var W1E = Date.parse('2027-01-01T16:59:59+09:00');
-  var W2S = Date.parse('2027-01-03T17:00:00+09:00');
+  var W2S = Date.parse('2027-01-02T17:00:00+09:00');
   var W2E = Date.parse('2027-01-04T16:59:59+09:00');
 
   var AMAZON = 'https://www.amazon.com/dp/B0FR4BPQ6M';
@@ -280,10 +280,10 @@
       + '    <h2 class="kp-title" id="kpTitle"></h2>'
       + '    <p class="kp-book"><b>Soft Power Case Study : K-POP INC.</b> <span>(2027 Updated Edition)</span></p>'
       + '    <p class="kp-meta">148 pages &middot; 7 parts &middot; 23 chapters &middot; 5 data tables</p>'
-      + '    <p class="kp-edline">Book editions: English (Kindle free Dec 31 &amp; Jan 3, Pacific Time) &middot; Japanese and Korean book editions in preparation &middot; Bonus PDFs: EN, KO &amp; JA available now</p>'
+      + '    <p class="kp-edline">Book editions: English (Kindle free Dec 31 &amp; Jan 2&ndash;3, Pacific Time) &middot; Japanese and Korean book editions in preparation &middot; Bonus PDFs: EN, KO &amp; JA available now</p>'
       + '    <div class="kp-wins">'
       + '      <div class="kp-win" id="kpWin1"><span class="kp-win-k">Window 1</span><span class="kp-win-t">Dec 31, 5:00 PM KST/JST &ndash; Jan 1, 4:59 PM KST/JST <em>(Dec 31 PST)</em></span><span class="kp-win-tag" id="kpWin1Tag"></span></div>'
-      + '      <div class="kp-win" id="kpWin2"><span class="kp-win-k">Window 2</span><span class="kp-win-t">Jan 3, 5:00 PM KST/JST &ndash; Jan 4, 4:59 PM KST/JST <em>(Jan 3 PST)</em></span><span class="kp-win-tag" id="kpWin2Tag"></span></div>'
+      + '      <div class="kp-win" id="kpWin2"><span class="kp-win-k">Window 2</span><span class="kp-win-t">Jan 2, 5:00 PM KST/JST &ndash; Jan 4, 4:59 PM KST/JST <em>(Jan 2&ndash;3 PST)</em></span><span class="kp-win-tag" id="kpWin2Tag"></span></div>'
       + '    </div>'
       + '    <a class="kp-cta" href="' + AMAZON + '" target="_blank" rel="noopener">View on Amazon &#8599;</a>'
       + '    <p class="kp-cta-note">KINDLE EBOOK &middot; AMAZON.COM/DP/B0FR4BPQ6M</p>'
@@ -335,9 +335,9 @@
       mob = 'Dec 31, 17:00 \u2013 Jan 1, 16:59 KST/JST';
       cd = 'Starts in ' + fmtCountdown(W1S - now);
     } else if (ph === 'between') {
-      chip = 'FREE AGAIN \u00B7 JAN 3';
-      wide = 'Jan 3, 17:00 KST/JST (00:00 PST) \u2013 Jan 4, 16:59 KST/JST \u00B7 24H';
-      mob = 'Jan 3, 17:00 \u2013 Jan 4, 16:59 KST/JST';
+      chip = 'FREE AGAIN \u00B7 48H';
+      wide = 'Jan 2, 17:00 KST/JST \u2013 Jan 4, 16:59 KST/JST \u00B7 48H \u00B7 JAN 2\u20133 PST';
+      mob = 'JAN 2, 17:00 KST \u00B7 JAN 2\u20133 PST';
       cd = 'Starts in ' + fmtCountdown(W2S - now);
     } else if (ph === 'w1') {
       chip = 'FREE NOW';
@@ -345,9 +345,9 @@
       mob = '$0.00 on Kindle \u00B7 24H only';
       cd = 'Ends in ' + fmtCountdown(W1E - now);
     } else { /* w2 */
-      chip = 'FREE NOW';
-      wide = '$0.00 on Kindle \u00B7 24 hours only \u2014 ends Jan 4, 16:59 KST/JST (Jan 3 PST)';
-      mob = '$0.00 on Kindle \u00B7 24H only';
+      chip = 'FREE NOW \u00B7 48H';
+      wide = '$0.00 on Kindle \u00B7 JAN 2\u20133 PST \u2014 48 hours only, ends Jan 4, 16:59 KST/JST';
+      mob = '$0.00 \u00B7 JAN 2\u20133 PST';
       cd = 'Ends in ' + fmtCountdown(W2E - now);
     }
     el('kpBChip').textContent = chip;
@@ -360,13 +360,19 @@
     var mode = state.modalMode;   /* 'live' | 'upcoming' */
     var ph = phaseAt(now);
     var live = (mode === 'live');
+    /* the window this modal refers to: 1 before/inside W1, otherwise the 48H W2 (Jan 2–3 PST) */
+    var tgt = (ph === 'pre' || ph === 'w1') ? 1 : 2;
+    var tgt48 = (tgt === 2);
 
     el('kpKicker').textContent = live
-      ? 'FREE TODAY \u00B7 24 HOURS ONLY \u00B7 $0.00 on Kindle'
-      : 'KINDLE FREE EVENT \u00B7 PREVIEW';
+      ? (tgt48 ? 'FREE NOW \u00B7 JAN 2\u20133 PST \u00B7 48H \u00B7 $0.00'
+               : 'FREE TODAY \u00B7 24 HOURS ONLY \u00B7 $0.00 on Kindle')
+      : (tgt48 ? 'KINDLE FREE EVENT \u00B7 JAN 2\u20133 PST \u00B7 48H'
+               : 'KINDLE FREE EVENT \u00B7 PREVIEW');
     el('kpTitle').textContent = live
-      ? 'FREE FOR 24 HOURS \u2014 $0.00 on Kindle'
-      : 'UPCOMING 24H FREE EVENT';
+      ? (tgt48 ? 'FREE FOR 48H \u2014 JAN 2\u20133 PST'
+               : 'FREE FOR 24 HOURS \u2014 $0.00 on Kindle')
+      : (tgt48 ? 'UPCOMING 48H FREE EVENT' : 'UPCOMING 24H FREE EVENT');
 
     /* the CTA only says "Free" while a free window is actually live */
     var ctaEl = modal.querySelector('.kp-cta');
@@ -384,9 +390,9 @@
     t2.textContent = '';
 
     if (live) {
-      /* active window: 1 during w1; 2 during w2; for ?previewPromo=1 outside a window, 1 */
+      /* active window: 1 during w1 (or before it); 2 during w2; for ?previewPromo=1 outside a window, the next one */
       var inLive = (ph === 'w1' || ph === 'w2');
-      var active = (ph === 'w2') ? 2 : 1;
+      var active = tgt;
       var wa = active === 1 ? w1 : w2;
       var ta = active === 1 ? t1 : t2;
       wa.classList.add('is-live');
@@ -401,7 +407,7 @@
         ta.textContent = 'ACTIVE';
       }
     } else {
-      /* upcoming preview: next window is 1 before W1, 2 between the windows */
+      /* upcoming preview: next window is 1 before W1, 2 between the windows (and after) */
       if (ph === 'pre') {
         w1.classList.add('is-next');
         t1.textContent = 'NEXT \u00B7 OPENS IN ' + fmtCountdown(W1S - now);
